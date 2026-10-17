@@ -12,6 +12,7 @@ export function Nav() {
             <li><a href="#problem">The problem</a></li>
             <li><a href="#founding">Founding members</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="/login">Sign in</a></li>
           </ul>
         </nav>
         <a className="btn sm" href="#audit">Check my inquiries</a>

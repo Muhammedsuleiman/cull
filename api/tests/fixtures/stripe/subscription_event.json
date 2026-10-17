@@ -1,0 +1,31 @@
+{
+  "id": "evt_{{evt}}",
+  "object": "event",
+  "api_version": "2026-09-30.clover",
+  "created": {{created}},
+  "livemode": false,
+  "type": "customer.subscription.{{action}}",
+  "data": {
+    "object": {
+      "id": "{{subscription}}",
+      "object": "subscription",
+      "customer": "{{customer}}",
+      "status": "{{status}}",
+      "cancel_at_period_end": {{cancel_at_period_end}},
+      "metadata": {{metadata}},
+      "items": {
+        "object": "list",
+        "data": [
+          {
+            "id": "si_test_1",
+            "object": "subscription_item",
+            "current_period_start": 1792200000,
+            "current_period_end": 1794878400,
+            "price": {"id": "{{price}}", "object": "price", "unit_amount": 3900, "currency": "usd", "recurring": {"interval": "month"}},
+            "quantity": 1
+          }
+        ]
+      }
+    }
+  }
+}

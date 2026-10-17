@@ -1,6 +1,6 @@
 # Cull website (Next.js)
 
-The Cull marketing site with the free in-browser lead audit, rebuilt in React. The static site in `../site/` is the reference it was matched against, and `../design/DESIGN.md` is the binding design spec.
+The Cull marketing site with the free in-browser lead audit, rebuilt in React, and the member app (sign-in, contact sheet, settings, forwarding set-up, admin) that runs on the API in `../api/`. The static site in `../site/` is the reference it was matched against, and `../design/DESIGN.md` is the binding design spec.
 
 Next.js 16 (App Router, TypeScript strict), plain CSS, npm. No Tailwind, no UI kit, no analytics.
 
@@ -24,7 +24,18 @@ Production build: `npm run build && npm start`.
 | `/sample`, `/privacy`, `/terms` | Redirects to `/sample-audit`, `/#privacy` and `/#terms`. Old static URLs (`/sample-audit.html`, `/index.html`) redirect too. |
 | anything else | Not-found page. |
 
-`app/(app)/` is reserved for the product app and is empty for now.
+The member app lives in `app/(app)/` and talks to the API in `../api/`:
+
+| Route | What it is |
+|---|---|
+| `/login`, `/login/verify` | Magic-link sign-in. `/login?plan=founding` is where every founding-member button goes. The emailed link opens `/login/verify`, whose button signs in (mail scanners don't press buttons, so they can't use up the token). |
+| `/dashboard` | The contact sheet: every inquiry of the month as a marked frame in arrival order, the reasons, the reply drafts with a copy button, the month's cost per real lead from the spend entered there, and the founding-member card with Stripe Checkout for accounts that haven't paid. |
+| `/settings` | Business details, tone, packages, past replies, sign-off, where results go, and the Stripe billing portal. |
+| `/setup` | The forwarding address and the Gmail and Outlook steps, with Gmail's confirmation code once it arrives. |
+| `/admin` | Accounts, the review queue (failed drafts or emails, unreadable mail) with retry, recent activity, model-call and email health. Only for `CULL_ADMIN_EMAILS`. |
+| `/api/*` | Same-origin proxy to `API_ORIGIN/cull/api/*` (`app/api/[...path]/route.ts`). |
+
+Server components read the API with the visitor's session cookie (`lib/api.ts`); the interactive parts are in `app/(app)/_components/client.tsx`. These routes get their own Content-Security-Policy in `next.config.ts` with `connect-src 'self'` and `form-action 'self'` for the proxy; the marketing pages keep `connect-src 'none'`.
 
 ## Layout
 
@@ -49,11 +60,10 @@ All optional at build time. Pages are prerendered, so a change needs a new build
 
 | Variable | Used for |
 |---|---|
-| `NEXT_PUBLIC_STRIPE_PAYMENT_LINK` | Both founding-member buttons, including the offer under an audit result (rendered in the browser, hence `NEXT_PUBLIC_`). |
+| `API_ORIGIN` | Server only: where the Cull API runs, for the member app and its `/api` proxy. Locally `http://localhost:8000`. |
 | `AUDIT_EMAIL` | The "check them by hand" line under the audit. |
 | `CONTACT_EMAIL` | FAQ, privacy, terms and footer. Never Subomi's monitored work address. |
 | `BUSINESS_ADDRESS` | Footer, on one line. |
-| `LAUNCH_DATE` | Founding terms, FAQ and terms, for example `November 14, 2026`. |
 | `SITE_URL` | Canonical links and `og:image`. Defaults to `https://usecull.com`. |
 
 A missing value shows a dashed "NAME not configured" marker where it would appear, and a link that needs it becomes plain text (a button turns grey and inert), so there is never a broken link. `npm run build` prints the list of missing settings.
@@ -77,8 +87,8 @@ npm run build       # type-checks and prerenders
 The page checks compare the React pages with the static ones. Build with the placeholders set to their literal text so the copy matches, start the server, run the script, then stop the server:
 
 ```sh
-NEXT_PUBLIC_STRIPE_PAYMENT_LINK='{{STRIPE_PAYMENT_LINK}}' AUDIT_EMAIL='{{AUDIT_EMAIL}}' \
-CONTACT_EMAIL='{{CONTACT_EMAIL}}' BUSINESS_ADDRESS='{{BUSINESS_ADDRESS}}' LAUNCH_DATE='{{LAUNCH_DATE}}' \
+AUDIT_EMAIL='{{AUDIT_EMAIL}}' \
+CONTACT_EMAIL='{{CONTACT_EMAIL}}' BUSINESS_ADDRESS='{{BUSINESS_ADDRESS}}' \
   npm run build
 npx next start -p 3123 &
 BASE=http://localhost:3123 npm run check:pages
@@ -86,6 +96,10 @@ kill %1
 ```
 
 It screenshots `/`, `/` after the sample audit and `/sample-audit` at 390 and 1440 px in light and dark next to the static pages, writes pixel diffs to `.checks/`, runs axe-core, checks for horizontal overflow and console errors, drives the audit every way in (sample, paste of each messy fixture, CSV upload, drag and drop, spend boxes, "check another batch") and requires the same result and status text as the static page with zero network requests. Rebuild without the placeholder values afterwards.
+
+The landing page's founding copy changed on 17 Oct 2026 (no launch-date refund, joining through `/login?plan=founding`), so those sections now differ from the static reference on purpose.
+
+The member app has its own end-to-end check, `scripts/check-app.mjs`: a real browser signs up by magic link, a signed Stripe webhook unlocks the account, the 30 sample inquiries arrive as simulated emails, and every app page is checked at 390 and 1440 px in light and dark with axe-core, overflow and console checks. Start the API and the built site first (`../api/README.md`, "Run the whole flow locally"), then `BASE=http://localhost:3123 API=http://127.0.0.1:8123 node scripts/check-app.mjs`.
 
 When you change the scorer, change `../demo/score.py` and `lib/scorer.ts` together and run `npm test` and `npm run parity`. The static page's copy in `../site/index.html` is kept for reference and is still checked by the parity script.
 

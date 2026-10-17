@@ -1,5 +1,5 @@
-import { MailLink, SettingText } from '@/components/Setting';
-import { CONTACT_EMAIL, LAUNCH_DATE } from '@/lib/config';
+import { MailLink } from '@/components/Setting';
+import { CONTACT_EMAIL } from '@/lib/config';
 import styles from './Faq.module.css';
 
 export function Faq() {
@@ -19,7 +19,7 @@ export function Faq() {
           <details><summary>Which kinds of vendors is this for?</summary><p>Photographers, venues, DJs and planners first. Videographers, florists and other wedding vendors are welcome to the free audit too. The checks adjust for your category, so a question about capacity sent to a venue doesn&apos;t count against it.</p></details>
           <details><summary>Which platforms?</summary><p>Anything that arrives by email: The Knot, WeddingWire, Zola, Here Comes The Guide, Thumbtack, your own website form. If your platform only shows inquiries inside its app, copy the messages across or send me screenshots for a hand audit.</p></details>
           <details><summary>Who is behind this?</summary><p>I&apos;m Subomi, an independent software developer. I built this after reading vendor complaints about paid leads on review sites and in the press. It&apos;s a small operation, and you&apos;ll be dealing with me directly at <MailLink s={CONTACT_EMAIL} />.</p></details>
-          <details><summary>Why should I pay before the automatic version exists?</summary><p>You don&apos;t have to. The audit is free and the founding plan has a refund guarantee. Founding members get the lowest price for as long as they stay, get the hand-checked version straight away, and shape what gets built. If it isn&apos;t live by <SettingText s={LAUNCH_DATE} />, you get everything back.</p></details>
+          <details><summary>What happens after I join?</summary><p>You get your own forwarding address straight away, with step-by-step instructions for Gmail and Outlook. From then on each forwarded inquiry comes back to you within a few minutes, marked with the reasons, and the real ones come with a first reply drafted from your packages and your past replies. The audit on this page stays free, and if the founding plan isn&apos;t worth $39 in your first 30 days, email me for a full refund.</p></details>
         </div>
       </div>
     </section>

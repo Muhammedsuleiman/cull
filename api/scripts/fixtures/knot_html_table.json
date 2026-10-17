@@ -1,0 +1,42 @@
+{
+  "FromName": "The Knot",
+  "From": "leads@member.theknot.com",
+  "FromFull": {
+    "Email": "leads@member.theknot.com",
+    "Name": "The Knot",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "New message from Olivia Bennett",
+  "MessageID": "fd325431-7074-4e86-b023-195b30df148a",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Tue, 13 Oct 2026 19:42:10 -0400",
+  "TextBody": "",
+  "HtmlBody": "<html><head><style>.x{color:red}</style></head><body>\n<table><tr><td><img alt=\"The Knot\"></td></tr>\n<tr><td><h1>You have a new inquiry!</h1></td></tr>\n<tr><td>Olivia Bennett sent you a message. Here are the details:</td></tr>\n<tr><td><table>\n<tr><td>Name</td><td>Olivia Bennett</td></tr>\n<tr><td>Event Date</td><td>Saturday, September 25, 2027</td></tr>\n<tr><td>Guest Count</td><td>120</td></tr>\n<tr><td>Budget</td><td>$4,000 - $5,000</td></tr>\n<tr><td>Location</td><td>Brookside Barn, Granville, OH</td></tr>\n<tr><td>Phone</td><td>(740) 555-0163</td></tr>\n<tr><td>Email</td><td>olivia.bennett@example.com</td></tr>\n</table></td></tr>\n<tr><td><h2>Message</h2></td></tr>\n<tr><td><p>Hi Dana! My fiance Sam and I saw your Brookside Barn gallery on Instagram and fell in love with the golden hour portraits.</p>\n<p>We're getting married there September 25, 2027. Do you have that date open, and could you send your full-day packages?</p></td></tr>\n<tr><td><a href=\"https://example.com\">Reply to Olivia</a></td></tr>\n<tr><td>Respond quickly: couples often book the first vendor who replies.</td></tr>\n<tr><td>You're receiving this email because you have a storefront on The Knot. &copy; 2026 The Knot Worldwide Inc. <a href=\"https://example.com\">Unsubscribe</a></td></tr>\n</table></body></html>",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Tue, 13 Oct 2026 19:42:10 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

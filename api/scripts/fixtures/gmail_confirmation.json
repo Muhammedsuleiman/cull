@@ -1,0 +1,42 @@
+{
+  "FromName": "Gmail Team",
+  "From": "forwarding-noreply@google.com",
+  "FromFull": {
+    "Email": "forwarding-noreply@google.com",
+    "Name": "Gmail Team",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "(#123456789) Gmail Forwarding Confirmation - Receive Mail from dana@example.com",
+  "MessageID": "7a9e67a1-53b5-4d47-86b3-5fa513c75955",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Sat, 17 Oct 2026 09:00:00 -0700",
+  "TextBody": "dana@example.com has requested to automatically forward mail to your email\naddress vendor@in.usecull.com.\nConfirmation code: 123456789\n\nTo allow dana@example.com to automatically forward mail to your address,\nplease click the link below to confirm the request:\n\nhttps://mail-settings.google.com/mail/vf-%5BANGjdJ8example%5D-example\n\nIf you click the link and it appears to be broken, please copy and paste it\ninto a new browser window.\n\nThanks for using Gmail!\nThe Gmail Team",
+  "HtmlBody": "",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Sat, 17 Oct 2026 09:00:00 -0700"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

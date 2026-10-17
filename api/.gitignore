@@ -1,0 +1,8 @@
+.venv/
+.env
+*.db
+*.db-shm
+*.db-wal
+outbox/
+.pytest_cache/
+__pycache__/

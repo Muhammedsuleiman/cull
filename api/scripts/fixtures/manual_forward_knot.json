@@ -1,0 +1,42 @@
+{
+  "FromName": "Dana Reyes",
+  "From": "dana@example.com",
+  "FromFull": {
+    "Email": "dana@example.com",
+    "Name": "Dana Reyes",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "Fwd: New message from Priya Shah",
+  "MessageID": "e7ffdaea-dd60-486b-8840-9e6394a75b4e",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Fri, 16 Oct 2026 14:02:00 -0400",
+  "TextBody": "Can you check this one?\n\n---------- Forwarded message ---------\nFrom: The Knot <leads@member.theknot.com>\nDate: Fri, Oct 16, 2026 at 1:47 PM\nSubject: New message from Priya Shah\nTo: <dana@example.com>\n\nYou have a new inquiry!\n\nName: Priya Shah\nEvent Date: October 7, 2028\nGuest Count: 300\nBudget: $8,000\nLocation: Hilton Columbus Downtown, Columbus, OH\nEmail: priya.shah@example.org\nMessage:\nHi Dana, we're planning a Hindu ceremony and reception at the Hilton downtown in October 2028. Do you have experience with multi-day South Asian weddings? We'd love to see a full gallery.\n\nReply to Priya in your inbox.",
+  "HtmlBody": "",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Fri, 16 Oct 2026 14:02:00 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

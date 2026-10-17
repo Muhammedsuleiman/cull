@@ -10,8 +10,8 @@
 <!--
   Cull: welcome email for a new founding member. Design spec: ../design/DESIGN.md (section 9, Email).
   Subject: welcome to Cull, here's your forwarding address
-  Send by hand from Subomi's inbox on the day they pay.
-  Placeholders: {{first_name}} {{forwarding_address}} {{LAUNCH_DATE}} {{CONTACT_EMAIL}} {{BUSINESS_ADDRESS}}
+  Sent by the API (api/cull/emails.py) when the Stripe payment goes through.
+  Placeholders: {{first_name}} {{forwarding_address}} {{settings_link}} {{dashboard_link}} {{CONTACT_EMAIL}} {{BUSINESS_ADDRESS}}
   Rules: no images, no tracking pixel. Keep it a personal note with one boxed fact (the address).
 -->
 <style>
@@ -50,7 +50,7 @@
 
   <tr><td class="px" style="padding:28px 32px 4px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
     <p class="ink" style="margin:0 0 14px 0;color:#17140F;">Hi {{first_name}},</p>
-    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">Thank you for joining Cull as a founding member. From today, every inquiry you forward is checked and marked, and the real ones come back to you with a first reply drafted. Here is everything you need to set it up.</p>
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">Thank you for joining Cull as a founding member. From now on, every inquiry you forward is checked and marked within a few minutes, and the real ones come back to you with a first reply drafted. Here is everything you need to set it up.</p>
   </td></tr>
 
   <!-- the one boxed fact -->
@@ -68,7 +68,7 @@
     <p class="ink2" style="margin:0 0 6px 0;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;"><span class="red" style="color:#C8321E;">1A</span> &nbsp;If you use Gmail</p>
     <ol class="ink" style="margin:0 0 18px 0;padding-left:20px;color:#17140F;">
       <li style="margin-bottom:6px;">Open Settings (the gear), then <b>See all settings</b>, then <b>Forwarding and POP/IMAP</b>.</li>
-      <li style="margin-bottom:6px;">Choose <b>Add a forwarding address</b> and paste the address above. Gmail sends me a confirmation, and I'll approve it on my side, usually within the hour.</li>
+      <li style="margin-bottom:6px;">Choose <b>Add a forwarding address</b> and paste the address above. Gmail sends a confirmation code to that address, and Cull emails the code straight back to you (it also shows on your contact sheet). Type it into Gmail to finish.</li>
       <li style="margin-bottom:6px;">Find one lead email from The Knot, WeddingWire or Zola, open the menu on it and choose <b>Filter messages like these</b>. Gmail fills in the sender for you.</li>
       <li>Click <b>Create filter</b>, tick <b>Forward it to</b>, pick your Cull address and save. Repeat for each platform you use.</li>
     </ol>
@@ -82,20 +82,20 @@
     <p class="ink2" style="margin:0 0 18px 0;font-size:14px;line-height:21px;color:#5B554A;">If Outlook says forwarding to outside addresses isn't allowed, your email provider has switched it off. Reply to this email and I'll set you up another way.</p>
 
     <p class="ink2" style="margin:0 0 6px 0;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;"><span class="red" style="color:#C8321E;">3A</span> &nbsp;Help me write like you</p>
-    <p class="ink" style="margin:0 0 18px 0;color:#17140F;">Reply with your pricing guide or packages and two or three first replies you've sent couples that you were happy with. The drafts are built from those, so they sound like you.</p>
+    <p class="ink" style="margin:0 0 18px 0;color:#17140F;">In <a class="red" href="{{settings_link}}" style="color:#B8301C;">your settings</a>, add your packages or pricing and two or three first replies you've sent couples that you were happy with, and pick a tone. The drafts are built from those, so they sound like you.</p>
   </td></tr>
 
   <tr><td class="px" style="padding:4px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
     <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">What happens next</p>
     <ul class="ink" style="margin:0 0 18px 0;padding-left:20px;color:#17140F;">
-      <li style="margin-bottom:6px;">Until {{LAUNCH_DATE}}, I check each forwarded inquiry by hand and send it back within 2 hours, between 9am and 9pm Eastern. After that it's automatic and takes under a minute.</li>
+      <li style="margin-bottom:6px;">Each forwarded inquiry is checked as it arrives, any time of day, and comes back to you by email within a few minutes. Every one also lands on <a class="red" href="{{dashboard_link}}" style="color:#B8301C;">your contact sheet</a>.</li>
       <li style="margin-bottom:6px;">Each one comes back marked looks real, unclear or likely fake, with the reasons. Real ones include a short first reply for you to edit and send.</li>
       <li style="margin-bottom:6px;">Nothing ever goes to a couple from me. You send every reply yourself.</li>
       <li>At the end of each month you get a report of real leads and cost per real lead for each platform.</li>
     </ul>
 
     <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Your terms, in one place</p>
-    <p class="ink" style="margin:0 0 18px 0;color:#17140F;">$39 a month for every platform, locked for as long as you stay. Month to month: reply "cancel" any time and there are no further charges. If in your first 30 days it isn't worth it, tell me and I'll refund the full amount. If the automatic version isn't live by {{LAUNCH_DATE}}, you get everything you've paid back without asking.</p>
+    <p class="ink" style="margin:0 0 18px 0;color:#17140F;">$39 a month for every platform, locked for as long as you stay. Month to month: cancel any time from your settings, or reply "cancel", and there are no further charges. If in your first 30 days it isn't worth it, tell me and I'll refund the full amount.</p>
 
     <p class="ink" style="margin:0 0 14px 0;color:#17140F;">If anything is unclear, just reply. It comes straight to me.</p>
     <p class="ink" style="margin:0;color:#17140F;">Subomi</p>
@@ -103,7 +103,7 @@
   </td></tr>
 
   <tr><td class="px" style="padding:20px 32px 26px 32px;">
-    <p class="ink2 rule" style="margin:0;border-top:1px solid #D6CFBF;padding-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5B554A;">You're getting this because you joined Cull as a founding member. Members' inquiries are deleted 90 days after they arrive, or within 7 days of cancelling. Cull is not connected to The Knot, WeddingWire or any lead platform.<br>{{BUSINESS_ADDRESS}} &middot; <a class="red" href="mailto:{{CONTACT_EMAIL}}" style="color:#B8301C;">{{CONTACT_EMAIL}}</a></p>
+    <p class="ink2 rule" style="margin:0;border-top:1px solid #D6CFBF;padding-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5B554A;">You're getting this because you joined Cull as a founding member. Members' inquiries are deleted 90 days after they arrive, or within 7 days of your membership ending. Cull is not connected to The Knot, WeddingWire or any lead platform.<br>{{BUSINESS_ADDRESS}} &middot; <a class="red" href="mailto:{{CONTACT_EMAIL}}" style="color:#B8301C;">{{CONTACT_EMAIL}}</a></p>
   </td></tr>
 
 </table>

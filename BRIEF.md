@@ -2,6 +2,8 @@
 
 Name: **Cull**, chosen 17 Oct 2026 (see `names.md`). Site domain `usecull.com`, sending domain `trycull.com`, neither bought yet. Nothing in this folder has been sent, posted, deployed, bought or registered. Every outward step below waits for Subomi's approval.
 
+**Update, 17 Oct 2026: the product is built.** `api/` is the working backend (forwarding address, Knot / WeddingWire / generic parsers, the same rubric as `demo/score.py`, Claude reply drafts, the verdict emailed to the vendor within minutes, Stripe Checkout, retention) and `web/app/(app)/` is the member app (magic-link sign-in, contact-sheet dashboard, settings, forwarding set-up, admin view). See `api/README.md`. Because the automatic version now exists, **the automatic full refund if it missed `{{LAUNCH_DATE}}` is no longer offered and has been removed from the site, the emails and this brief.** The 30-day refund on request stays. The hand-checked founding period and its 2-hour turnaround are gone too: every inquiry is checked automatically.
+
 Source research: `~/Desktop/web-niche-research/01_small_business.md`, candidate #1. Quotes and figures used on the site were re-checked against their sources on 16 to 17 October 2026.
 
 ## 1. The offer
@@ -24,27 +26,28 @@ Why $39 for the test: it is the bottom of the research range, under a third of t
 
 **On the site the audit is also instant.** The website (`web/`, which replaced the static `site/index.html`) runs the same rubric as `demo/score.py` in the visitor's browser: they paste or upload their inquiries and see their contact sheet straight away, with nothing uploaded. The hand-run audit by email stays for vendors who would rather forward than paste, and for the outreach emails. One consequence for the test: because nothing leaves the browser and the site has no analytics, in-browser audits cannot be counted. The kill/keep table counts hand-audit requests and payments only. If a count of in-browser runs is wanted, that needs an analytics decision first, and the privacy section must change to match.
 
-**Conversion: the paid founding-member plan with a refund guarantee.** Offered once the report has been delivered, and only if they respond positively. It is never pushed in the report itself.
+**Conversion: the paid founding-member plan with a refund guarantee.** Offered once the report has been delivered, and only if they respond positively. It is never pushed in the report itself. Joining is self-serve: the site's founding buttons go to `/login?plan=founding` (magic link, then Stripe Checkout created by the API, which ties the subscription to the account). The public Stripe Payment Link also works: its checkout creates or links the account by the buyer's email.
 
 ### Why this mechanic
 
 - **The audit gets past the trust gate.** These buyers are angry about paying for something that didn't work, and they are being pitched by a stranger. A free audit asks for two minutes and no card, and gives them something they keep. Their own numbers are far more convincing than anything on a landing page.
 - **The audit is also the research.** Each one tells us how much of a real vendor's inbox actually looks fake. If the audits show mostly real leads, the core claim is wrong, and we learn that in a week instead of after building.
 - **Only payment measures willingness to pay.** Waitlists and "I'd use that" replies don't predict revenue. A card payment does. Asking for money during the test is the whole point of a pre-sell.
-- **The refund guarantee makes paying early fair.** The automatic version doesn't exist yet, and these vendors have been locked into 12-month contracts that didn't deliver. A 30-day no-questions refund plus an automatic full refund if the automatic version misses `{{LAUNCH_DATE}}` removes their risk without weakening the signal. Someone who pays and doesn't ask for a refund is a real yes.
-- **The founding price and the cap of 20 give an honest reason to act now.** The cap is real: during the founding period every inquiry is checked by hand, and one person can't do that for more than about 20 vendors.
+- **The refund guarantee makes paying fair.** These vendors have been locked into 12-month contracts that didn't deliver. A 30-day no-questions refund removes their risk without weakening the signal. Someone who pays and doesn't ask for a refund is a real yes. (Until 17 Oct 2026 the offer also promised an automatic full refund if the automatic version missed `{{LAUNCH_DATE}}`. The automatic version is built, so that promise was retired.)
+- **The founding price and the cap of 20 give an honest reason to act now.** The cap is real: the API refuses a founding Checkout once 20 founding members are paying (`CULL_FOUNDING_CAP`), and Subomi keeps the group small enough to talk to every member. The Payment Link can't be capped by code, so deactivate it in Stripe at 20.
 - **Value comes before the ask.** The paid offer only appears after they have seen their report, which keeps the outreach credible and makes the conversion rate a clean read on the product.
 
 ## 3. What a founding member gets on day 1
 
 On the day they pay:
-1. **A welcome email from Subomi** with their own forwarding address (for example `dana@in.usecull.com`) and step-by-step forwarding-rule instructions for Gmail and Outlook. The forwarding address can be a plain mailbox or alias at first.
+1. **A welcome email**, sent automatically when Stripe confirms the payment, with their own forwarding address (for example `dana-7k2q@in.usecull.com`) and step-by-step forwarding-rule instructions for Gmail and Outlook. Gmail's forwarding confirmation code is relayed back to them automatically.
 2. **Their full audit**, if they haven't had one yet, plus a one-page cost-per-real-lead summary they can use at contract renewal or when asking a platform for credit.
-3. **Live scoring of new inquiries.** Every forwarded inquiry is scored with the reasons, and real ones come back with a short first-reply draft in the vendor's voice, built from their packages and a couple of their past replies. Until `{{LAUNCH_DATE}}` this is done by hand with `demo/score.py` plus a written check, returned within 2 hours between 9am and 9pm Eastern. After launch it is automatic and takes under a minute.
+3. **Live scoring of new inquiries.** Every forwarded inquiry is scored with the published rubric and emailed back within a few minutes, any time of day: the verdict with its reasons, and for looks real and unclear ones a first-reply draft written by Claude (`claude-sonnet-5-5`) from the packages, past replies and tone the vendor sets in Settings. Likely fakes get a one-line note. Every inquiry also lands on their contact-sheet dashboard with the month's cost per real lead.
 4. **Nothing is sent to couples automatically.** The vendor copies, edits and sends.
-5. **A monthly report** per platform: real, unclear, likely fake, and cost per real lead.
+5. **A monthly report** per platform: real, unclear, likely fake, and cost per real lead, emailed on the 1st and always on the dashboard.
+6. **Retention, as the site says:** members' inquiries and the raw emails are deleted 90 days after they arrive, or within 7 days of the membership ending. Cross-vendor duplicate fingerprints (keyed one-way hashes, no text) are deleted after 180 days. Hand-audit inquiries are still deleted 30 days after the report. The database is in the EU (Frankfurt).
 
-The automatic version (inbound email address, parser for The Knot, WeddingWire and Zola notification formats, the rubric, an LLM for borderline cases and drafts, SMS ping) is roughly 1 to 2 weeks of build. It only starts if the test hits the keep line.
+The automatic version is built (`api/`, 17 Oct 2026): inbound address per member (Postmark), parsers for The Knot and WeddingWire plus a generic fallback that also reads Zola and website-form emails, the rubric, Claude for the drafts. Not built: SMS ping, and an LLM second opinion on borderline cases (the verdict stays the published rubric, so it can be explained).
 
 ## 4. Kill / keep criteria (10 to 14 day test)
 
@@ -70,7 +73,7 @@ For scale: the research's own funnel (0.75% audit rate, 30% of audits converting
 **Before day 1 (setup, all needing Subomi's approval):**
 - Buy the brand domain (`usecull.com`) and the separate sending domain (`trycull.com`) so cold email can't damage the main one. Both were unregistered at the .com registry on 16 Oct 2026 (23:34 UTC).
 - Set up two inboxes on the sending domain under Subomi's name, with SPF, DKIM and DMARC. Send a few normal emails from each for several days before cold sending.
-- Fill the placeholders: `{{BUSINESS_ADDRESS}}`, `{{AUDIT_EMAIL}}`, `{{CONTACT_EMAIL}}`, `{{STRIPE_PAYMENT_LINK}}` (a $39/month subscription link in Subomi's Stripe), `{{LAUNCH_DATE}}`.
+- Fill the placeholders: `{{BUSINESS_ADDRESS}}`, `{{AUDIT_EMAIL}}`, `{{CONTACT_EMAIL}}`, `{{STRIPE_PAYMENT_LINK}}` (now exists: https://buy.stripe.com/8x2fZidR5d0J79m6Mc0gw03, price `price_1URLpmItIqiu5PpOYwDGfd6u`). `{{LAUNCH_DATE}}` is no longer needed.
 - Deploy `web/` (the Next.js site: landing page plus `/sample-audit`) to the brand domain. Steps are in `DEPLOY.md`.
 - Set up a simple tracker (a spreadsheet works): lead, sent dates, replies, audit requested, audit sent, paid, refunded, unsubscribed. Add `suppression.csv`.
 
@@ -122,11 +125,11 @@ Notes on `leads.csv`:
 
 1. **Name:** decided: Cull. Approve buying `usecull.com` and `trycull.com`, after the trademark check in `names.md`.
 2. **Postal address for CAN-SPAM:** a US virtual mailbox or PO box, or his real address. A US address will likely help trust with this audience.
-3. **Hand-checking hours:** the site promises a 2-hour turnaround between 9am and 9pm Eastern for founding members, which is 2pm to 2am in Lagos. Keep it, shorten the window, or change it to "same day".
-4. **`{{LAUNCH_DATE}}`:** the automatic version's go-live date, which triggers automatic refunds if missed. Suggest test end plus 3 weeks.
+3. **Hand-checking hours:** no longer needed. Checking is automatic and runs any time of day.
+4. **`{{LAUNCH_DATE}}`:** no longer needed. The launch-date refund promise was removed once the automatic version was built (see the update at the top).
 5. **Using his name:** the site and emails say "I'm Subomi, an independent software developer." Approve, or choose another sign-off.
-6. **LLM provider for reply drafts**, which must be one with no-training API terms, before the privacy section goes live.
+6. **LLM provider for reply drafts:** decided, Anthropic (Claude via the API, whose commercial terms don't allow training on inputs). The privacy section names it.
 7. **Facebook group posts** from his account (two in the plan). Optional.
-8. **Stripe payment link** for $39 a month.
+8. **Stripe:** the product, price and Payment Link exist (17 Oct 2026, The Meridian Intelligence account). Still needed: the webhook endpoint and its signing secret, created at deploy time, and the customer portal switched on.
 9. **Contact-form-only vendors (15 of 75):** skip them, or send the same short message through their website form by hand. Forms are their published business channel, but this is slower and harder to track.
 10. **Approve the copy** in `web/app/` and `outreach.md`, and the lead list, before anything is sent.

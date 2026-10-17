@@ -1,0 +1,42 @@
+{
+  "FromName": "",
+  "From": "someone@example.com",
+  "FromFull": {
+    "Email": "someone@example.com",
+    "Name": "",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "",
+  "MessageID": "f2e5ef2c-5a8d-4728-9712-5e6b8ea79563",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Sat, 17 Oct 2026 12:00:00 -0400",
+  "TextBody": "",
+  "HtmlBody": "",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Sat, 17 Oct 2026 12:00:00 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

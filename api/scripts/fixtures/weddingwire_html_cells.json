@@ -1,0 +1,42 @@
+{
+  "FromName": "WeddingWire",
+  "From": "messages@weddingwire.com",
+  "FromFull": {
+    "Email": "messages@weddingwire.com",
+    "Name": "WeddingWire",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "New request from Hannah Price",
+  "MessageID": "f70339d0-db6f-46c2-8879-12da21a91289",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Fri, 16 Oct 2026 12:30:00 -0400",
+  "TextBody": "",
+  "HtmlBody": "<div><p>Hannah Price is interested in your services.</p>\n<table><tr><th>Event date</th></tr><tr><td>April 22, 2028</td></tr>\n<tr><th>Guests</th></tr><tr><td>85</td></tr>\n<tr><th>Email</th></tr><tr><td>hannah.price@example.com</td></tr></table>\n<p><b>Request</b></p><p>Hi there, we're planning a spring wedding at Inniswood Metro Gardens, Westerville, OH and love your editorial style. Is April 22, 2028 available? We'd want about six hours.</p>\n<p><a href=\"https://example.com\">Go to inbox</a></p><p>WeddingWire, Inc. 2026</p></div>",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Fri, 16 Oct 2026 12:30:00 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

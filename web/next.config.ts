@@ -21,6 +21,14 @@ const csp = [
   "frame-ancestors 'none'",
 ].join('; ');
 
+// The member app (sign-in, contact sheet, settings, admin) talks to the API through the same-origin proxy in
+// app/api/[...path], so its pages allow connect-src 'self'. Nothing else changes, and the marketing pages and
+// the free audit keep connect-src 'none'.
+const appCsp = csp
+  .replace(isDev ? "connect-src 'self' ws: wss:" : "connect-src 'none'", isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'")
+  .replace("form-action 'none'", "form-action 'self'");
+const APP_ROUTES = ['/login/:path*', '/dashboard/:path*', '/settings/:path*', '/setup/:path*', '/admin/:path*'];
+
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: csp },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -45,6 +53,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // later entries win for the same header key
+      ...APP_ROUTES.map((source) => ({ source, headers: [{ key: 'Content-Security-Policy', value: appCsp }, { key: 'Cache-Control', value: 'no-store' }] })),
       { source: '/og.png', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
     ];
   },

@@ -1,0 +1,42 @@
+{
+  "FromName": "Dana Reyes",
+  "From": "dana@example.com",
+  "FromFull": {
+    "Email": "dana@example.com",
+    "Name": "Dana Reyes",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "Fwd: a few more",
+  "MessageID": "79570279-ee2f-4a13-944c-9d0a0c983815",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Sat, 17 Oct 2026 12:00:00 -0400",
+  "TextBody": "FYI, three more from this week. Can you check these?\n\n---------- Forwarded message ---------\nFrom: The Knot <leads@theknot.example.com>\nDate: Mon, Oct 5, 2026 at 9:14 AM\nSubject: New message from Megan Alvarez\nTo: <dana@example.com>\n\nYou have a new inquiry!\n\nName: Megan Alvarez\nEvent Date: Saturday, June 12, 2027\nGuest Count: 140\nBudget: $3,500 - $4,500\nLocation: Franklin Park Conservatory, Columbus, OH\nPhone: (614) 555-0142\nEmail: megan.alvarez@example.com\nMessage:\nHi Dana! We found you on The Knot and loved the Franklin Park gallery on your blog.\nWe're getting married there next June. What do your packages look like?\n\nReply to Megan in your inbox.\n\n---------- Forwarded message ---------\nFrom: WeddingWire <noreply@weddingwire.example.com>\nDate: Tue, Oct 6, 2026 at 3:02 AM\nSubject: You have a new lead\n\nName: Jennifer Smith\nEmail: jennsmith8841@mailinator.com\nWedding date: 05/15/2027\nMessage: Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability. Thank you so much.\n\n-----Original Message-----\nFrom: Ashley Brown <ashleybrown.wed2027@yopmail.com>\nSent: Tuesday, October 6, 2026 3:09 AM\nTo: Dana Reyes\nSubject: wedding\n\n> Hello Photographer, We are getting married and we need your service for our wedding.\n> Kindly get back to me with your price and availability. Thank you.\n\nBegin forwarded message:\n\nFrom: \"Brianna Castillo\" <brianna.castillo@example.com>\nDate: October 7, 2026 at 10:11:00 AM EDT\nSubject: August 14 at Hayes Hall\n\nHi Dana, a friend of ours (Lauren, married at Hayes Hall last year) recommended you.\nWe're getting married August 14, 2027, ceremony and reception both at Hayes Hall,\nabout 175 guests, budget around $4,500. Can we set up a call next week? 614.555.0184\n",
+  "HtmlBody": "",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Sat, 17 Oct 2026 12:00:00 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

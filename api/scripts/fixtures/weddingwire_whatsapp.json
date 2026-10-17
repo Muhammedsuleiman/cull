@@ -1,0 +1,42 @@
+{
+  "FromName": "WeddingWire",
+  "From": "noreply@weddingwire.com",
+  "FromFull": {
+    "Email": "noreply@weddingwire.com",
+    "Name": "WeddingWire",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "Grace Lee sent you a request",
+  "MessageID": "aae7f7f5-1df3-4e09-ab85-1f4e21d8402f",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Thu, 15 Oct 2026 02:51:00 -0400",
+  "TextBody": "You've received a new request\n\nName: Grace Lee\nEmail: gracelee448127@example.net\nEvent date: 11/14/2026\nMessage:\nHello dear, i need your service for my wedding. Kindly get back to me with your price. Please text me on whatsapp so we can talk better.\n\nAnswer now: https://example.com/inbox\n\u00a9 2026 WeddingWire, Inc.",
+  "HtmlBody": "",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Thu, 15 Oct 2026 02:51:00 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}

@@ -4,8 +4,7 @@
    Content-Security-Policy in next.config.ts (connect-src 'none', form-action 'none') forbids it anyway. */
 import { useEffect, useRef, useState, type DragEvent, type FormEvent, type ReactNode } from 'react';
 import { Report, type ReportOptions } from '@/components/Report';
-import { SettingButton } from '@/components/Setting';
-import { STRIPE_PAYMENT_LINK } from '@/lib/config';
+import { JOIN_HREF } from '@/lib/config';
 import { parseMoney, parseStates, period, platformName } from '@/lib/report';
 import { SAMPLE_CSV } from '@/lib/sample';
 import { parse, score, summary, type Result, type Spend } from '@/lib/scorer';
@@ -256,7 +255,7 @@ export function AuditTool({ hand }: { hand: ReactNode }) {
                 <h3 id="offer-h">Want this on every new inquiry, with a first reply drafted for the real ones?</h3>
                 <p>Forward new inquiries as they land and get each one marked with the reasons, plus a short first reply for the real couples, ready for you to edit and send. Month to month, with a full refund in your first 30 days. <a className={styles.more} href="#founding">How it works</a></p>
               </div>
-              <SettingButton s={STRIPE_PAYMENT_LINK} className="btn">Founding member, $39/month</SettingButton>
+              <a className="btn" href={JOIN_HREF}>Founding member, $39/month</a>
             </aside>
           </>
         )}

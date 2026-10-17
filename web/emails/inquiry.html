@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{verdict_word}}: {{couple}}</title>
+<!--
+Cull: one checked inquiry, sent to the vendor within minutes of it arriving. Design spec: ../../design/DESIGN.md (section 9).
+  Subject: built in api/cull/emails.py, e.g. "Looks real: Megan Alvarez, Jun 12, 2027 (The Knot)"
+  Placeholders: {{first_name}} {{intro}} {{frame}} {{platform}} {{verdict_glyph}} {{verdict_word}} {{couple}} {{meta}}
+  {{contact}} {{reasons_rows}} {{draft}} {{reply_where}} {{message}} {{dashboard_link}} {{CONTACT_EMAIL}} {{BUSINESS_ADDRESS}}
+  Blocks: IF:draft (the reply draft), IF:delayed (draft running late), IF:unclear (check note), IF:contact.
+  Nothing in this email is ever sent to the couple. The vendor copies the draft and sends it themselves.
+-->
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { margin: 0; padding: 0; }
+  a { color: #B8301C; }
+  @media (max-width: 480px) {
+    .px { padding-left: 18px !important; padding-right: 18px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .paper { background-color: #11100E !important; }
+    .card { background-color: #1B1915 !important; border-color: #38332C !important; }
+    .ink { color: #EEE8DC !important; }
+    .ink2 { color: #A69E90 !important; }
+    .red { color: #FF6B50 !important; }
+    .proof { border-color: #38332C !important; border-left-color: #FF6B50 !important; }
+    .rule { border-color: #38332C !important; }
+    .box { background-color: #11100E !important; border-color: #38332C !important; }
+    .btn-td { background-color: #EEE8DC !important; }
+    .btn-a { color: #11100E !important; }
+  }
+  [data-ogsc] .ink { color: #EEE8DC !important; }
+  [data-ogsc] .ink2 { color: #A69E90 !important; }
+  [data-ogsc] .red { color: #FF6B50 !important; }
+  [data-ogsb] .paper { background-color: #11100E !important; }
+  [data-ogsb] .card { background-color: #1B1915 !important; }
+</style>
+</head>
+<body class="paper" style="margin:0;padding:0;background-color:#F3EFE6;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3EFE6;">{{verdict_word}}: {{couple}}. {{preheader}}&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" class="paper" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#F3EFE6;">
+<tr><td align="center" style="padding:24px 12px;">
+
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;max-width:600px;background-color:#FBF9F4;border:1px solid #D6CFBF;">
+  <tr><td class="px" style="background-color:#1A1815;padding:10px 32px;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#E3A33F;">
+    Cull &middot; frame {{frame}}A &middot; {{platform}}
+  </td></tr>
+
+  <tr><td class="px" style="padding:28px 32px 4px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">Hi {{first_name}},</p>
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">{{intro}}</p>
+  </td></tr>
+
+  <!-- the one boxed fact: the verdict -->
+  <tr><td class="px" style="padding:6px 32px 8px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr><td class="proof" style="border:1px solid #D6CFBF;border-left:3px solid #C8321E;padding:14px 16px;">
+        <div class="ink2" style="font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;"><span class="red" style="color:#C8321E;font-weight:bold;font-size:15px;">{{verdict_glyph}}</span> &nbsp;<b class="ink" style="color:#17140F;">{{verdict_word}}</b> &middot; score {{score}}</div>
+        <div class="ink" style="font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:28px;font-weight:bold;color:#17140F;margin-top:6px;">{{couple}}</div>
+        <div class="ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#5B554A;margin-top:2px;">{{meta}}</div>
+        <!--IF:contact-->
+        <div class="ink2" style="font-family:'Courier New',Courier,monospace;font-size:13px;line-height:20px;color:#5B554A;margin-top:4px;word-break:break-all;">{{contact}}</div>
+        <!--END:contact-->
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <tr><td class="px" style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2" style="margin:0 0 6px 0;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Why</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+{{reasons_rows}}
+    </table>
+    <!--IF:unclear-->
+    <p class="ink" style="margin:10px 0 0 0;color:#17140F;">Worth a quick personal check before you spend much time on it. The draft below asks the kind of question a real couple answers easily.</p>
+    <!--END:unclear-->
+  </td></tr>
+
+  <!--IF:draft-->
+  <tr><td class="px" style="padding:22px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Your first reply, ready to edit</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr><td class="box" style="background-color:#F3EFE6;border:1px solid #D6CFBF;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#17140F;white-space:pre-wrap;"><span class="ink" style="color:#17140F;">{{draft}}</span></td></tr>
+    </table>
+    <p class="ink2" style="margin:10px 0 0 0;font-size:14px;line-height:21px;color:#5B554A;">Copy it, change anything that isn't right, and send it yourself {{reply_where}}. Nothing has been sent to the couple.</p>
+  </td></tr>
+  <!--END:draft-->
+
+  <!--IF:delayed-->
+  <tr><td class="px" style="padding:22px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Your first reply</p>
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">The reply draft for this one is running late. I'll email it to you as soon as it's ready, usually within the hour. If you'd rather not wait, the details above are everything it would be built from.</p>
+  </td></tr>
+  <!--END:delayed-->
+
+  <!--IF:message-->
+  <tr><td class="px" style="padding:22px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Their message</p>
+    <p class="ink2" style="margin:0 0 6px 0;font-size:15px;line-height:23px;color:#5B554A;white-space:pre-wrap;border-left:2px solid #D6CFBF;padding-left:12px;">{{message}}</p>
+  </td></tr>
+  <!--END:message-->
+
+  <tr><td style="height:16px;line-height:16px;font-size:1px;">&nbsp;</td></tr>
+  <tr><td class="px" style="padding:8px 32px 8px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr><td class="btn-td" bgcolor="#17140F" style="background-color:#17140F;border-radius:2px;">
+        <a class="btn-a" href="{{dashboard_link}}" style="display:inline-block;padding:14px 20px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#FBF9F4;text-decoration:none;">Open your contact sheet</a>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <tr><td class="px" style="padding:12px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2" style="margin:0;font-size:13px;line-height:19px;color:#5B554A;">This is a screening score from published warning signs, not proof about anyone. Think I got it wrong? Reply and tell me.</p>
+  </td></tr>
+  <tr><td class="px" style="padding:20px 32px 26px 32px;">
+    <p class="ink2 rule" style="margin:0;border-top:1px solid #D6CFBF;padding-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5B554A;">You're getting this because you're a Cull member. Inquiries are deleted 90 days after they arrive, or within 7 days of your membership ending. Cull is not connected to The Knot, WeddingWire or any lead platform.<br>{{BUSINESS_ADDRESS}} &middot; <a class="red" href="mailto:{{CONTACT_EMAIL}}" style="color:#B8301C;">{{CONTACT_EMAIL}}</a></p>
+  </td></tr>
+
+</table>
+
+</td></tr>
+</table>
+</body>
+</html>

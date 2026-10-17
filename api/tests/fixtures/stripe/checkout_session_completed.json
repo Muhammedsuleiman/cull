@@ -1,0 +1,26 @@
+{
+  "id": "evt_{{evt}}",
+  "object": "event",
+  "api_version": "2026-09-30.clover",
+  "created": {{created}},
+  "livemode": false,
+  "type": "checkout.session.completed",
+  "data": {
+    "object": {
+      "id": "cs_test_{{evt}}",
+      "object": "checkout.session",
+      "mode": "subscription",
+      "status": "complete",
+      "payment_status": "paid",
+      "client_reference_id": {{client_reference_id}},
+      "customer": "{{customer}}",
+      "customer_email": null,
+      "customer_details": {"email": "{{email}}", "name": "Dana Reyes", "address": {"country": "US"}},
+      "subscription": "{{subscription}}",
+      "payment_link": {{payment_link}},
+      "metadata": {{metadata}},
+      "amount_total": 3900,
+      "currency": "usd"
+    }
+  }
+}

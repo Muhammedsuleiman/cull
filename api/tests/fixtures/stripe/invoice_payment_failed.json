@@ -1,0 +1,19 @@
+{
+  "id": "evt_{{evt}}",
+  "object": "event",
+  "api_version": "2026-09-30.clover",
+  "created": {{created}},
+  "livemode": false,
+  "type": "invoice.payment_failed",
+  "data": {
+    "object": {
+      "id": "in_test_{{evt}}",
+      "object": "invoice",
+      "customer": "{{customer}}",
+      "attempt_count": 1,
+      "amount_due": 3900,
+      "currency": "usd",
+      "status": "open"
+    }
+  }
+}

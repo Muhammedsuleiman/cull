@@ -1,0 +1,42 @@
+{
+  "FromName": "Ella Martin",
+  "From": "ella.martin@example.com",
+  "FromFull": {
+    "Email": "ella.martin@example.com",
+    "Name": "Ella Martin",
+    "MailboxHash": ""
+  },
+  "To": "vendor@in.usecull.com",
+  "ToFull": [
+    {
+      "Email": "vendor@in.usecull.com",
+      "Name": "",
+      "MailboxHash": ""
+    }
+  ],
+  "Cc": "",
+  "CcFull": [],
+  "Bcc": "",
+  "BccFull": [],
+  "OriginalRecipient": "vendor@in.usecull.com",
+  "Subject": "Wedding photography for May 2028?",
+  "MessageID": "43c301b8-30c1-43d8-9993-38f71825f8cd",
+  "ReplyTo": "",
+  "MailboxHash": "",
+  "Date": "Sat, 17 Oct 2026 10:15:00 -0400",
+  "TextBody": "Hi Dana,\n\nMy partner Theo and I are getting married May 20, 2028 at Gallery Players in Columbus, about 90 guests. A friend sent us your blog post from the Franklin Park wedding. Are you free that day, and what does your 8-hour package cost?\n\nThanks!\nElla\n614-555-0177",
+  "HtmlBody": "",
+  "StrippedTextReply": "",
+  "Tag": "",
+  "Headers": [
+    {
+      "Name": "Date",
+      "Value": "Sat, 17 Oct 2026 10:15:00 -0400"
+    },
+    {
+      "Name": "X-Spam-Status",
+      "Value": "No"
+    }
+  ],
+  "Attachments": []
+}
