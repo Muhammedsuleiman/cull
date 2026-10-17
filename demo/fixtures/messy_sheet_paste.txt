@@ -1,0 +1,8 @@
+Date Received	Platform	First Name	Last Name	Email Address	Phone Number	Event Date	Venue	Number of Guests	Budget	Message
+10/01/2026 9:12 AM	theknot	Megan	Alvarez	megan.alvarez@example.com	614-555-0142	06/12/2027	Franklin Park Conservatory, Columbus, OH	140	$4,000	"Hi Dana! We loved your Franklin Park gallery.
+We are there June 12, 2027. What do your packages look like?"
+10/02/2026 3:10 AM	Wedding Wire	Ashley	Brown	ashley.b2027@yopmail.com						Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price.
+10/02/2026 3:14 AM	The Knot	Jen	Smith	jen.s@example.com						Hello Photographer, We are getting married and need your service for our wedding. Kindly get back to me with your price.
+10/03/2026 2:20 PM	Website	Tyler	Okafor	tyler.okafor@example.net	380-555-0177	9/18/27	Granville, OH	90	around $3k	"Hey, Jess and I are planning a smaller wedding in Granville next September. Is September 18 open? We saw your work at the Bryn Du Mansion, it is ""exactly"" what we want."
+
+10/04/2026 11:05 PM	The Knot	Lisa	Taylor	lisataylor.love@example.com		04/10/2027	Phoenix, AZ	200	no limit	Hello dear, money is not a problem. Please text me on six one four five five five zero one nine nine.

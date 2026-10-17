@@ -1,0 +1,30 @@
+New inquiry from WeddingWire
+Couple: Jordan Lee
+E-mail: jordan.lee@example.org
+Mobile: +1 614 555 0129
+Wedding Date: May 29th, 2027
+Wedding Location: Schiller Park, Columbus, OH
+Estimated Guests: 80
+Message: Hi there, we're having an elopement-style ceremony at Schiller Park with about 80 people at a restaurant after.
+Do you do half-day coverage?
+Name: Sarah Miller
+Platform: The Knot
+Email: sarah.miller.events@example.com
+Date: 8/21/2027
+City: Columbus, OH
+Guests: 150
+Message: Hi, does your venue have availability for 150 guests on August 21? Also do you provide in-house catering and tables and chairs?
+Received: 2026-10-08 07:59
+Name: Vanessa Reed
+Source: weddingwire.com
+Email: vanessa.reed@example.org
+Date: Feb 27 2027
+Location: Columbus, OH
+Guests: 250
+Budget: $30,000
+Comments: Greetings. I am contacting you on behalf of my daughter for her wedding. We need photography, florals, catering and the venue. Please let me know the menu options and price per plate. We can pay everything up front.
+Received: 2026-10-09 23:51
+Name: Courtney Evans
+Wedding date: 2026-07-19
+Location: Columbus, OH
+Message: Hi! We are getting married July 19 and still need a photographer. Is that date open? Text me at 614-555-0111.

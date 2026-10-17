@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Your lead audit is ready</title>
+<!--
+  Cull: "your audit is ready" email. Design spec: ../design/DESIGN.md (section 9, Email).
+  Subject: your lead audit is ready
+  Fill automatically with:  python3 demo/score.py THEIR_FILE --vendor-name ... --spend ... \
+                              --email-out out.html --report-link "https://..."
+  Placeholders score.py fills: {{first_name}} {{vendor_label}} {{period}} {{total}} {{real}} {{unclear}} {{fake}}
+                               {{cost_line}} {{contact_strip}} {{report_link}}
+  Placeholders you fill by hand: {{your_notes}} (two or three plain sentences on what stood out),
+                               {{BUSINESS_ADDRESS}}, {{CONTACT_EMAIL}}
+  Rules: no images, no tracking pixel, no paid-plan pitch in this email (see outreach.md).
+  The IF:spend block below is removed when no spend was entered.
+-->
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { margin: 0; padding: 0; }
+  a { color: #B8301C; }
+  @media (max-width: 480px) {
+    .px { padding-left: 18px !important; padding-right: 18px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .paper { background-color: #11100E !important; }
+    .card { background-color: #1B1915 !important; border-color: #38332C !important; }
+    .ink { color: #EEE8DC !important; }
+    .ink2 { color: #A69E90 !important; }
+    .red { color: #FF6B50 !important; }
+    .proof { border-color: #38332C !important; border-left-color: #FF6B50 !important; }
+    .rule { border-color: #38332C !important; }
+    .cs-frame { background-color: #34302A !important; color: #FF6B50 !important; }
+    .btn-td { background-color: #EEE8DC !important; }
+    .btn-a { color: #11100E !important; }
+  }
+  [data-ogsc] .ink { color: #EEE8DC !important; }
+  [data-ogsc] .ink2 { color: #A69E90 !important; }
+  [data-ogsc] .red { color: #FF6B50 !important; }
+  [data-ogsb] .paper { background-color: #11100E !important; }
+  [data-ogsb] .card { background-color: #1B1915 !important; }
+</style>
+</head>
+<body class="paper" style="margin:0;padding:0;background-color:#F3EFE6;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3EFE6;">{{real}} look real, {{unclear}} unclear, {{fake}} likely fake. The reasons for each are in the report.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" class="paper" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#F3EFE6;">
+<tr><td align="center" style="padding:24px 12px;">
+
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;max-width:600px;background-color:#FBF9F4;border:1px solid #D6CFBF;">
+
+  <!-- film rebate header -->
+  <tr><td style="background-color:#1A1815;padding:10px 24px;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#E3A33F;" class="px">
+    Roll {{total}} &middot; your lead audit &middot; {{period}}
+  </td></tr>
+
+  <tr><td class="px" style="padding:28px 32px 4px 32px;">
+    <p class="ink" style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">Hi {{first_name}},</p>
+    <p class="ink" style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">Your lead audit is ready. I went through all {{total}} inquiries and marked each one with the reasons.</p>
+    <p class="ink" style="margin:0 0 20px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">{{your_notes}}</p>
+  </td></tr>
+
+  <!-- proof box: the numbers -->
+  <tr><td class="px" style="padding:0 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr><td class="proof" style="border:1px solid #D6CFBF;border-left:3px solid #C8321E;padding:14px 16px;">
+        <div class="ink2" style="font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">{{vendor_label}} &middot; {{total}} inquiries</div>
+        <div class="ink" style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:26px;color:#17140F;margin-top:6px;">
+          <span class="red" style="color:#C8321E;font-weight:bold;">&#9675;</span> <b>{{real}}</b> look real &nbsp;
+          <span class="red" style="color:#C8321E;font-weight:bold;">?</span> <b>{{unclear}}</b> unclear &nbsp;
+          <span class="red" style="color:#C8321E;font-weight:bold;">&#10005;</span> <b>{{fake}}</b> likely fake
+        </div>
+        <!--IF:spend-->
+        <div class="ink" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17140F;margin-top:8px;"><b>{{cost_line}}</b>.</div>
+        <!--END:spend-->
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <!-- contact sheet strip -->
+  <tr><td class="px" style="padding:20px 32px 0 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#1A1815;">
+      <tr><td style="padding:10px 8px 4px 8px;font-family:'Courier New',Courier,monospace;font-size:10px;line-height:14px;letter-spacing:2px;text-transform:uppercase;color:#E3A33F;">Contact sheet &middot; in order of arrival</td></tr>
+      <tr><td style="padding:4px 6px 4px 6px;color:#E3A33F;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;table-layout:fixed;">
+{{contact_strip}}
+        </table>
+      </td></tr>
+      <tr><td style="padding:0 8px 10px 8px;font-family:'Courier New',Courier,monospace;font-size:10px;line-height:14px;letter-spacing:1px;text-transform:uppercase;color:#E3A33F;">&#9675; looks real &nbsp; ? unclear &nbsp; &#10005; likely fake</td></tr>
+    </table>
+  </td></tr>
+
+  <!-- button -->
+  <tr><td class="px" style="padding:24px 32px 8px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr><td class="btn-td" bgcolor="#17140F" style="background-color:#17140F;border-radius:2px;">
+        <a class="btn-a" href="{{report_link}}" style="display:inline-block;padding:14px 20px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#FBF9F4;text-decoration:none;">Open the full report</a>
+      </td></tr>
+    </table>
+    <p class="ink2" style="margin:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5B554A;">It lists every inquiry with the reasons beside it, the cost per real lead for each platform, and the full scoring rules.</p>
+  </td></tr>
+
+  <tr><td class="px" style="padding:20px 32px 8px 32px;">
+    <p class="ink" style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">A note on the marks: this is a screening score built from public warning signs, so treat "likely fake" as "check before you spend time on it". If you ask a platform for credit, describe the problem in their terms (duplicate, unreachable contact, wrong service, outside your area) rather than calling anyone a fake.</p>
+    <p class="ink" style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">Questions, or think I got one wrong? Just reply. I read every answer.</p>
+    <p class="ink" style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">Subomi</p>
+    <p class="ink2" style="margin:4px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Cull &middot; independent lead audits for wedding pros</p>
+  </td></tr>
+
+  <tr><td class="px" style="padding:20px 32px 26px 32px;">
+    <p class="ink2 rule" style="margin:0;border-top:1px solid #D6CFBF;padding-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5B554A;">Your inquiries are deleted 30 days after this report was sent. Cull is not connected to The Knot, WeddingWire or any lead platform.<br>{{BUSINESS_ADDRESS}} &middot; <a class="red" href="mailto:{{CONTACT_EMAIL}}" style="color:#B8301C;">{{CONTACT_EMAIL}}</a></p>
+  </td></tr>
+
+</table>
+
+</td></tr>
+</table>
+</body>
+</html>

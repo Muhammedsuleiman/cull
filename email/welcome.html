@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Welcome to Cull</title>
+<!--
+  Cull: welcome email for a new founding member. Design spec: ../design/DESIGN.md (section 9, Email).
+  Subject: welcome to Cull, here's your forwarding address
+  Send by hand from Subomi's inbox on the day they pay.
+  Placeholders: {{first_name}} {{forwarding_address}} {{LAUNCH_DATE}} {{CONTACT_EMAIL}} {{BUSINESS_ADDRESS}}
+  Rules: no images, no tracking pixel. Keep it a personal note with one boxed fact (the address).
+-->
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { margin: 0; padding: 0; }
+  a { color: #B8301C; }
+  @media (max-width: 480px) {
+    .px { padding-left: 18px !important; padding-right: 18px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .paper { background-color: #11100E !important; }
+    .card { background-color: #1B1915 !important; border-color: #38332C !important; }
+    .ink { color: #EEE8DC !important; }
+    .ink2 { color: #A69E90 !important; }
+    .red { color: #FF6B50 !important; }
+    .proof { border-color: #38332C !important; border-left-color: #FF6B50 !important; }
+    .rule { border-color: #38332C !important; }
+  }
+  [data-ogsc] .ink { color: #EEE8DC !important; }
+  [data-ogsc] .ink2 { color: #A69E90 !important; }
+  [data-ogsc] .red { color: #FF6B50 !important; }
+  [data-ogsb] .paper { background-color: #11100E !important; }
+  [data-ogsb] .card { background-color: #1B1915 !important; }
+</style>
+</head>
+<body class="paper" style="margin:0;padding:0;background-color:#F3EFE6;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3EFE6;">Your forwarding address, two minutes of setup, and what happens next.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" class="paper" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#F3EFE6;">
+<tr><td align="center" style="padding:24px 12px;">
+
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;max-width:600px;background-color:#FBF9F4;border:1px solid #D6CFBF;">
+
+  <tr><td class="px" style="background-color:#1A1815;padding:10px 32px;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#E3A33F;">
+    Cull &middot; founding member
+  </td></tr>
+
+  <tr><td class="px" style="padding:28px 32px 4px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">Hi {{first_name}},</p>
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">Thank you for joining Cull as a founding member. From today, every inquiry you forward is checked and marked, and the real ones come back to you with a first reply drafted. Here is everything you need to set it up.</p>
+  </td></tr>
+
+  <!-- the one boxed fact -->
+  <tr><td class="px" style="padding:6px 32px 8px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr><td class="proof" style="border:1px solid #D6CFBF;border-left:3px solid #C8321E;padding:14px 16px;">
+        <div class="ink2" style="font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Your forwarding address</div>
+        <div class="ink" style="font-family:'Courier New',Courier,monospace;font-size:18px;line-height:26px;font-weight:bold;color:#17140F;margin-top:4px;word-break:break-all;">{{forwarding_address}}</div>
+        <div class="ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5B554A;margin-top:4px;">Only you and I use it. Anything sent here is checked and comes back to you.</div>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <tr><td class="px" style="padding:18px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2" style="margin:0 0 6px 0;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;"><span class="red" style="color:#C8321E;">1A</span> &nbsp;If you use Gmail</p>
+    <ol class="ink" style="margin:0 0 18px 0;padding-left:20px;color:#17140F;">
+      <li style="margin-bottom:6px;">Open Settings (the gear), then <b>See all settings</b>, then <b>Forwarding and POP/IMAP</b>.</li>
+      <li style="margin-bottom:6px;">Choose <b>Add a forwarding address</b> and paste the address above. Gmail sends me a confirmation, and I'll approve it on my side, usually within the hour.</li>
+      <li style="margin-bottom:6px;">Find one lead email from The Knot, WeddingWire or Zola, open the menu on it and choose <b>Filter messages like these</b>. Gmail fills in the sender for you.</li>
+      <li>Click <b>Create filter</b>, tick <b>Forward it to</b>, pick your Cull address and save. Repeat for each platform you use.</li>
+    </ol>
+
+    <p class="ink2" style="margin:0 0 6px 0;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;"><span class="red" style="color:#C8321E;">2A</span> &nbsp;If you use Outlook</p>
+    <ol class="ink" style="margin:0 0 10px 0;padding-left:20px;color:#17140F;">
+      <li style="margin-bottom:6px;">Open Settings, then <b>Mail</b>, then <b>Rules</b>, and choose <b>Add new rule</b>.</li>
+      <li style="margin-bottom:6px;">Add the condition <b>From</b> and enter the sender address shown on one of your lead emails from each platform.</li>
+      <li>Add the action <b>Forward to</b>, paste your Cull address and save.</li>
+    </ol>
+    <p class="ink2" style="margin:0 0 18px 0;font-size:14px;line-height:21px;color:#5B554A;">If Outlook says forwarding to outside addresses isn't allowed, your email provider has switched it off. Reply to this email and I'll set you up another way.</p>
+
+    <p class="ink2" style="margin:0 0 6px 0;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;"><span class="red" style="color:#C8321E;">3A</span> &nbsp;Help me write like you</p>
+    <p class="ink" style="margin:0 0 18px 0;color:#17140F;">Reply with your pricing guide or packages and two or three first replies you've sent couples that you were happy with. The drafts are built from those, so they sound like you.</p>
+  </td></tr>
+
+  <tr><td class="px" style="padding:4px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#17140F;">
+    <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">What happens next</p>
+    <ul class="ink" style="margin:0 0 18px 0;padding-left:20px;color:#17140F;">
+      <li style="margin-bottom:6px;">Until {{LAUNCH_DATE}}, I check each forwarded inquiry by hand and send it back within 2 hours, between 9am and 9pm Eastern. After that it's automatic and takes under a minute.</li>
+      <li style="margin-bottom:6px;">Each one comes back marked looks real, unclear or likely fake, with the reasons. Real ones include a short first reply for you to edit and send.</li>
+      <li style="margin-bottom:6px;">Nothing ever goes to a couple from me. You send every reply yourself.</li>
+      <li>At the end of each month you get a report of real leads and cost per real lead for each platform.</li>
+    </ul>
+
+    <p class="ink2 rule" style="margin:0 0 10px 0;border-top:1px solid #D6CFBF;padding-top:18px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Your terms, in one place</p>
+    <p class="ink" style="margin:0 0 18px 0;color:#17140F;">$39 a month for every platform, locked for as long as you stay. Month to month: reply "cancel" any time and there are no further charges. If in your first 30 days it isn't worth it, tell me and I'll refund the full amount. If the automatic version isn't live by {{LAUNCH_DATE}}, you get everything you've paid back without asking.</p>
+
+    <p class="ink" style="margin:0 0 14px 0;color:#17140F;">If anything is unclear, just reply. It comes straight to me.</p>
+    <p class="ink" style="margin:0;color:#17140F;">Subomi</p>
+    <p class="ink2" style="margin:4px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#5B554A;">Cull &middot; independent lead audits for wedding pros</p>
+  </td></tr>
+
+  <tr><td class="px" style="padding:20px 32px 26px 32px;">
+    <p class="ink2 rule" style="margin:0;border-top:1px solid #D6CFBF;padding-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5B554A;">You're getting this because you joined Cull as a founding member. Members' inquiries are deleted 90 days after they arrive, or within 7 days of cancelling. Cull is not connected to The Knot, WeddingWire or any lead platform.<br>{{BUSINESS_ADDRESS}} &middot; <a class="red" href="mailto:{{CONTACT_EMAIL}}" style="color:#B8301C;">{{CONTACT_EMAIL}}</a></p>
+  </td></tr>
+
+</table>
+
+</td></tr>
+</table>
+</body>
+</html>

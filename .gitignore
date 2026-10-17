@@ -1,0 +1,21 @@
+# OS and editors
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python and Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Vercel
+.vercel/
+
+# Real vendor data never goes in git (privacy promise: deleted 30 days after the report)
+audits/
+inbox/
+*.private.*
+suppression.csv
+tracker.csv
+*.local.html

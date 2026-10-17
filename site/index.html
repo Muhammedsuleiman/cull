@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Cull · Lead audits for wedding vendors</title>
+<meta name="description" content="Paste your The Knot and WeddingWire inquiries and see in seconds which look real, which are unclear and which are likely fake, with the reasons and your cost per real lead. Free, and nothing leaves your browser.">
+<meta property="og:title" content="How many of last month's wedding inquiries were real?">
+<meta property="og:description" content="A free lead audit for wedding vendors. Paste your inquiries, get a contact sheet marked real, unclear and likely fake, with the reasons and your cost per real lead.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://usecull.com/og.png">
+<meta property="og:url" content="https://usecull.com/">
+<link rel="canonical" href="https://usecull.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11100E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%231A1815%22/%3E%3Cpath d=%22M44 20a16 16 0 1 0 0 24%22 fill=%22none%22 stroke=%22%23FBF9F4%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2226%22 ry=%2221%22 fill=%22none%22 stroke=%22%23E0472F%22 stroke-width=%223.5%22 transform=%22rotate(-10 32 32)%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=DM+Mono:wght@400;500&family=Permanent+Marker&display=swap">
+<!--
+  Cull landing page. Binding design spec: ../design/DESIGN.md (direction A, Contact Sheet).
+  Placeholders to fill before deploying (see ../DEPLOY.md):
+    {{STRIPE_PAYMENT_LINK}}  Stripe payment link for the $39/month founding plan
+    {{AUDIT_EMAIL}}          inbox that receives hand-audit requests and members' forwarded inquiries
+    {{CONTACT_EMAIL}}        general contact, cancellations and privacy requests
+    {{BUSINESS_ADDRESS}}     postal address (also used in outreach for CAN-SPAM)
+    {{LAUNCH_DATE}}          date the automatic version goes live, e.g. "November 14, 2026"
+  The report styles between REPORT-CSS markers and the sample data between SAMPLE-CSV markers must match
+  demo/score.py and demo/sample_inquiries.csv. The scorer between CULL-SCORER markers must give the same
+  results as demo/score.py. `node demo/parity.mjs` checks all three.
+-->
+<style>
+/* REPORT-CSS:START */
+:root{color-scheme:light dark;--bg:#F3EFE6;--card:#FBF9F4;--ink:#17140F;--ink2:#5B554A;--rule:#D6CFBF;--film:#1A1815;--frame:#FBF9F4;--edge:#E3A33F;--hole:#F3EFE6;--mark:#C8321E;--btn:#17140F;--btn-ink:#FBF9F4;
+--sans:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--mono:'DM Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:clamp(16px,4vw,56px)}
+@media (prefers-color-scheme:dark){:root{--bg:#11100E;--card:#221F1A;--ink:#EEE8DC;--ink2:#A69E90;--rule:#38332C;--film:#030303;--frame:#34302A;--edge:#E8A845;--hole:#4A443B;--mark:#FF6B50;--btn:#EEE8DC;--btn-ink:#11100E}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration-color:var(--mark);text-decoration-thickness:1.5px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--btn);color:var(--btn-ink);border:1.5px solid var(--btn);border-radius:2px;padding:14px 18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:10px 12px;font-size:12px}
+.kick{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 12px}
+.bar{border-bottom:1px solid var(--rule)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{font-weight:800;font-stretch:118%;font-size:22px;letter-spacing:-.01em;position:relative;padding:2px 8px;text-decoration:none;color:var(--ink)}
+.logo svg{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:calc(100% + 12px);overflow:visible;fill:none;stroke:var(--mark);stroke-width:2.2;stroke-linecap:round}
+.au{padding:clamp(20px,4vw,48px) 0 48px}
+.au h1{font-weight:800;font-stretch:112%;font-size:clamp(30px,4.4vw,52px);line-height:1;letter-spacing:-.025em;margin:20px 0 6px}
+.au-meta{color:var(--ink2);margin:0 0 4px}
+.au-head{background:var(--film);color:var(--edge);font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;border-radius:2px}
+.sample{font:400 13px/1.55 var(--mono);color:var(--ink2);border:1px dashed var(--ink2);padding:10px 12px;margin:16px 0 0}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin:32px 0 8px;align-items:end}
+.big.nospend{grid-template-columns:minmax(0,1fr)}
+.au-note{font-size:14px;line-height:1.5;color:var(--ink2);margin:16px 0 0;max-width:72ch}
+.num{position:relative;min-width:0}
+.num .k{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:10px}
+.num .v{font-weight:800;font-stretch:115%;font-size:clamp(46px,6.6vw,88px);line-height:.95;letter-spacing:-.035em;position:relative;display:inline-block;font-variant-numeric:tabular-nums}
+.num .v.dim{color:var(--ink2)}
+.num .v.empty{color:var(--ink2);font-size:clamp(28px,3.2vw,40px);letter-spacing:-.01em}
+.num .s{font-size:14px;line-height:1.5;color:var(--ink2);display:block;margin-top:12px}
+.strike{position:absolute;left:-4%;top:44%;width:108%;height:24px;overflow:visible;fill:none;stroke:var(--mark);stroke-width:3;stroke-linecap:round}
+.ring{position:absolute;left:-26px;top:-16px;width:calc(100% + 48px);height:calc(100% + 30px);overflow:visible;fill:none;stroke:var(--mark);stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+.count{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.count li{display:grid;grid-template-columns:30px 44px 1fr;align-items:center;gap:8px;font-size:15px}
+.count b{font-weight:800;font-stretch:112%;font-size:26px;font-variant-numeric:tabular-nums}
+.ico{width:26px;height:22px;overflow:visible;fill:none;stroke:var(--mark);stroke-width:2.4;stroke-linecap:round}
+.sheet{background:var(--film);padding:22px 12px;position:relative;border-radius:2px;margin:32px 0 0}
+.sheet::before,.sheet::after{content:"";position:absolute;left:10px;right:10px;height:7px;background:repeating-linear-gradient(90deg,var(--hole) 0 9px,transparent 9px 20px);opacity:.92}
+.sheet::before{top:7px}.sheet::after{bottom:7px}
+.edge{font:500 10px/1.3 var(--mono);letter-spacing:.12em;color:var(--edge);text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;padding:0 4px;margin:0 0 8px;white-space:nowrap;overflow:hidden}
+.edge span{overflow:hidden;text-overflow:ellipsis}
+.edge.b{margin:4px 0 0}
+.frames{list-style:none;margin:0;padding:6px 4px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:24px 10px}
+.fr{position:relative;background:var(--frame);color:var(--ink);aspect-ratio:3/2.4;padding:7px 8px 6px;display:flex;flex-direction:column;min-width:0}
+.fr a{position:absolute;inset:0;z-index:1}
+.fr .who{font:500 10px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .nm{font:600 12.5px/1.15 var(--sans);margin-top:auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fr .dt{font:400 10px/1.3 var(--mono);color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .no{position:absolute;bottom:-18px;left:0;font:500 10px/1 var(--mono);color:var(--edge);letter-spacing:.08em}
+.mark{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible;pointer-events:none;fill:none;stroke:var(--mark);stroke-width:2.6;stroke-linecap:round}
+.plat-wrap{overflow-x:auto;margin-top:32px}
+.plat{width:100%;border-collapse:collapse;font-size:15px;min-width:300px}
+.plat caption{text-align:left;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-bottom:8px}
+.plat th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+.plat tbody th{font:inherit;text-transform:none;letter-spacing:0;color:inherit;border-bottom:1px solid var(--rule);padding:11px 10px 11px 0;font-weight:600;vertical-align:top}
+.plat td{padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:top}
+.plat .r{text-align:right}
+.plat td b{font-weight:700}
+.plat small{display:block;color:var(--ink2);font-size:12.5px}
+.group{margin-top:48px}
+.group h2{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:clamp(24px,2.8vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.group > p{color:var(--ink2);margin:0 0 16px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.nt{border:1px solid var(--rule);background:var(--card);padding:14px 16px;min-width:0;scroll-margin-top:24px}
+.nt:target{outline:2px solid var(--mark);outline-offset:2px}
+.nt .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.nt .h b{color:var(--mark);font-weight:500;white-space:nowrap}
+.nt h3{font-weight:700;font-stretch:106%;font-size:18px;line-height:1.2;margin:6px 0 2px;overflow-wrap:anywhere}
+.nt .m{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+.nt ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.nt li{font:400 12.5px/1.45 var(--mono);display:grid;grid-template-columns:30px 1fr;gap:4px}
+.nt li .w{color:var(--mark);font-weight:500}
+.nt li .w.neg{color:var(--ink2)}
+.nt li span{overflow-wrap:anywhere}
+.nt details{margin-top:10px;font-size:14px}
+.nt summary{cursor:pointer;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:4px 0}
+.nt blockquote{margin:6px 0 0;padding:0 0 0 10px;border-left:2px solid var(--rule);white-space:pre-wrap;overflow-wrap:anywhere}
+.drafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
+.mailbox{background:var(--card);border:1.5px solid var(--ink);padding:16px 18px;font-size:15px;line-height:1.55;min-width:0}
+.mailbox .meta{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mailbox p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rubric-wrap{overflow-x:auto}
+.rubric{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
+.rubric th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:8px 12px 8px 0;border-bottom:1.5px solid var(--ink)}
+.rubric td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.rubric td.p{font:500 13px var(--mono);color:var(--mark);white-space:nowrap}
+.rubric td.p.neg{color:var(--ink2)}
+.fine{font:400 12.5px/1.6 var(--mono);color:var(--ink2);margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+.fine ul{margin:0;padding-left:18px}
+.foot{padding-top:20px;padding-bottom:28px;border-top:1px solid var(--rule);font:400 12px/1.5 var(--mono);color:var(--ink2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.big .count{grid-column:1/-1}}
+@media (max-width:480px){.big{grid-template-columns:minmax(0,1fr)}.ring{left:-10px;top:-12px;width:calc(100% + 24px);height:calc(100% + 24px)}.au-head span:nth-child(2),.sheet>.edge:first-child span:nth-child(2),.plat .hide{display:none}.plat{min-width:0}.frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 8px}.fr .nm{font-size:12px}}
+@media print{:root{--bg:#fff;--card:#fff;--frame:#fff;--film:#1A1815}body{background:#fff}.topbar .btn,.no-print{display:none!important}.nt details{display:none}.nt,.mailbox{break-inside:avoid}}
+/* REPORT-CSS:END */
+
+/* ---------- site ---------- */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.skip{position:absolute;left:8px;top:-60px;background:var(--btn);color:var(--btn-ink);padding:10px 14px;font:500 13px var(--mono);z-index:10;text-decoration:none}
+.skip:focus{top:8px}
+.nav{border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.nav ul a{color:var(--ink2);text-decoration:none;padding:8px 0}
+.nav ul a:hover{color:var(--ink)}
+.sec{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--rule)}
+.h2{font-weight:800;font-stretch:112%;font-size:clamp(30px,3.6vw,46px);line-height:1.03;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.55;max-width:60ch;margin:0 0 12px}
+.muted{color:var(--ink2)}
+p{max-width:68ch}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(40px,7vw,96px) 0 clamp(56px,7vw,96px)}
+.eye{font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px}
+.h1{font-weight:800;font-stretch:112%;font-size:clamp(38px,4.4vw,60px);line-height:.98;letter-spacing:-.025em;margin:0 0 22px}
+.h1 .ringed{position:relative;white-space:nowrap}
+.h1 .ringed svg{position:absolute;left:-12px;top:-6px;width:calc(100% + 26px);height:calc(100% + 16px);overflow:visible;fill:none;stroke:var(--mark);stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.ind{font:400 12.5px/1.6 var(--mono);color:var(--ink2);margin:24px 0 0;max-width:52ch}
+.hero-sheet{position:relative;padding:20px 0 28px;margin:0}
+.hero-sheet .sheet{margin:0}
+.hero-sheet .frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 10px}
+.hero-sheet .fr{aspect-ratio:3/2.15;padding:9px 10px 8px}
+.hero-sheet .fr .who{display:flex;justify-content:space-between;gap:6px}
+.hero-sheet .fr .who span{overflow:hidden;text-overflow:ellipsis}
+.hero-sheet .fr .msg{font:400 12px/1.35 var(--sans);margin-top:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.note{position:absolute;font-family:'Permanent Marker','Marker Felt','Chalkboard SE',cursive;color:var(--mark);font-size:clamp(17px,1.7vw,21px);line-height:1;white-space:nowrap;transform:rotate(-6deg);z-index:2;pointer-events:none}
+/* audit tool */
+.tool{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:32px;align-items:start}
+.field{display:grid;gap:7px;margin:0 0 18px}
+.field label,.lbl{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.field .hint{font-size:13.5px;line-height:1.45;color:var(--ink2);margin:0}
+.input,.select,.paste{font:400 16px/1.4 var(--sans);background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:12px;min-height:48px;width:100%}
+.select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.paste{font:400 14px/1.5 var(--mono);min-height:300px;resize:vertical}
+.paste::placeholder,.input::placeholder{color:var(--ink2);opacity:1}
+.paste.drag{outline:2px dashed var(--mark);outline-offset:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.file{position:relative;display:inline-flex}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.file:focus-within .btn{outline:2px solid var(--mark);outline-offset:3px}
+.linkbtn{font:500 13px/1.4 var(--mono);letter-spacing:.04em;background:none;border:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer;padding:12px 4px;min-height:44px}
+.privacy{border:1.5px solid var(--ink);background:var(--card);padding:16px 18px;margin:0 0 20px}
+.privacy b{display:block;font-weight:800;font-stretch:108%;font-size:18px;line-height:1.25;margin-bottom:6px}
+.privacy p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.help{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+.help summary{cursor:pointer;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:8px 0}
+.help ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.help li{margin-bottom:6px}
+.status{font:400 13px/1.5 var(--mono);color:var(--ink2);margin:10px 0 0;min-height:1.5em}
+.status.err{color:var(--mark)}
+.hand{margin-top:28px;font-size:15px;color:var(--ink2);max-width:70ch}
+.result{margin-top:56px;scroll-margin-top:16px}
+.result:empty{display:none}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:18px}
+.result-top h2{font-weight:800;font-stretch:112%;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;line-height:1.05;margin:0}
+.result-top h2:focus{outline:none}
+.spend{border:1px solid var(--rule);background:var(--card);padding:16px 18px;margin:20px 0 0}
+.spend h3{font-weight:700;font-stretch:106%;font-size:18px;margin:0 0 4px}
+.spend > p{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
+.spend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 16px}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink2);pointer-events:none}
+.money .input{padding-left:26px;font-variant-numeric:tabular-nums}
+.offer{margin-top:48px;background:var(--film);color:#F3EFE6;padding:clamp(24px,4vw,44px);border-radius:2px;display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 32px;align-items:center}
+.offer h3{font-weight:800;font-stretch:112%;font-size:clamp(24px,2.8vw,34px);line-height:1.08;letter-spacing:-.015em;margin:0 0 10px;color:#F3EFE6}
+.offer p{margin:0;color:#CFC7B8;font-size:15px}
+.offer .btn{background:#FBF9F4;color:#17140F;border-color:#FBF9F4}
+.offer a.more{color:#F3EFE6}
+.offer .edge{grid-column:1/-1;margin:0;padding:0}
+/* problem */
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:32px 0 0}
+.quote{margin:0;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--mark);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.quote p{margin:0;font-weight:600;font-stretch:104%;font-size:18px;line-height:1.35}
+.quote footer{font:400 12px/1.5 var(--mono);color:var(--ink2);margin-top:auto}
+.press{list-style:none;margin:28px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.press li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.press .d{font:500 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.h3{font-weight:700;font-stretch:108%;font-size:22px;line-height:1.2;margin:40px 0 8px}
+/* rules */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 0;padding:0;list-style:none}
+.chip{font:400 13px/1.3 var(--mono);border:1px solid var(--rule);padding:7px 9px;background:var(--card)}
+.chip b{color:var(--mark);font-weight:500}
+.chip.neg b{color:var(--ink2)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.step{background:var(--card);border:1px solid var(--rule);padding:20px 20px 22px;min-width:0}
+.step .n{font:500 12px var(--mono);color:var(--mark);letter-spacing:.1em;display:block;margin-bottom:26px}
+.step h3{font-weight:700;font-stretch:108%;font-size:19px;line-height:1.2;margin:0 0 8px}
+.step p{font-size:15px;line-height:1.5;margin:0;color:var(--ink2)}
+/* founding */
+.env{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.envcard{background:var(--card);border:1.5px solid var(--ink)}
+.envcard .flap{border-bottom:1.5px dashed var(--ink);padding:12px 20px;display:flex;justify-content:space-between;gap:12px;font:500 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.envcard .body{padding:20px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.price b{font-weight:800;font-stretch:115%;font-size:60px;letter-spacing:-.03em;line-height:1}
+.price span{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.tick{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:11px}
+.tick li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15.5px;line-height:1.5}
+.tick li i{width:16px;height:16px;border:1.5px solid var(--ink);margin-top:3px;position:relative}
+.tick li i::after{content:"";position:absolute;left:3px;top:-5px;width:7px;height:13px;border:solid var(--mark);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.terms p{margin:0 0 14px;font-size:15.5px;color:var(--ink2)}
+.terms b{color:var(--ink);font-weight:700}
+.smallprint{font:400 12.5px/1.6 var(--mono);color:var(--ink2);margin:14px 0 0}
+/* faq, legal */
+.faq{margin-top:24px;border-top:1.5px solid var(--ink);max-width:860px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;padding:18px 0;font-weight:700;font-stretch:104%;font-size:18px;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 22px/1 var(--mono);color:var(--mark);text-align:center}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 18px;color:var(--ink2)}
+.legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.legal ul{padding-left:18px;margin:0;font-size:15px;color:var(--ink2)}
+.legal li{margin-bottom:10px}
+.legal li b{color:var(--ink)}
+.sitefoot{border-top:1px solid var(--rule);padding:28px 0 40px;font:400 12.5px/1.7 var(--mono);color:var(--ink2)}
+.sitefoot p{margin:0 0 6px;max-width:none}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .tool{grid-template-columns:minmax(0,1fr)}
+  .env,.legal{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .offer{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .hero-sheet .frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-sheet .fr:nth-child(n+5){display:none}
+  .hero-sheet .edge span:nth-child(2){display:none}
+  .ctas .btn{flex:1 1 100%}
+  .press li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .price b{font-size:52px}
+  .nav .btn{padding:10px 10px;font-size:11.5px}
+}
+@media print{.nav,.hero,#problem,#rules,#founding,#faq,#legal,.sitefoot,.tool,.hand,.offer,.result-top .row,.spend{display:none!important}.sec{border:0;padding:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#audit">Skip to the free audit</a>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Cull<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 22 C 6 8, 40 3, 64 4 C 88 6, 98 14, 94 26 C 88 36, 50 39, 24 35 C 8 32, 4 24, 12 14" vector-effect="non-scaling-stroke"/></svg></a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#audit">Free audit</a></li>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#founding">Founding members</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="btn sm" href="#audit">Check my inquiries</a>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <section class="hero" aria-labelledby="hero-h">
+    <div>
+      <p class="eye">For wedding photographers, venues, DJs and planners</p>
+      <h1 class="h1" id="hero-h">How many of last month's wedding inquiries were <span class="ringed">real?<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 22 C 6 8, 40 3, 64 4 C 88 6, 98 14, 94 26 C 88 36, 50 39, 24 35 C 8 32, 4 24, 12 14" vector-effect="non-scaling-stroke"/></svg></span></h1>
+      <p class="lede">Paste your recent inquiries from The Knot, WeddingWire or anywhere else. In a few seconds you get a contact sheet that marks each one looks real, unclear or likely fake, gives the reason for each, and works out what each real lead cost you.</p>
+      <p class="muted" style="margin:0">It's free, there's no sign-up, and nothing you paste leaves this page.</p>
+      <div class="ctas">
+        <a class="btn" href="#audit">Check my inquiries</a>
+        <a class="btn ghost" href="sample-audit.html">See a sample report</a>
+      </div>
+      <p class="ind">Cull is independent. It has no connection to The Knot, WeddingWire, WeddingPro or any lead platform.</p>
+    </div>
+    <figure class="hero-sheet">
+      <figcaption class="sr">Sample contact sheet: six invented inquiries. Two are circled as looking real, three are crossed out as likely fake and one has a question mark.</figcaption>
+      <div class="sheet" aria-hidden="true">
+        <div class="edge"><span>Cull 30 · sample roll</span><span>Dana Reyes Photography (fictional)</span><span>&#9656; 1A</span></div>
+        <ol class="frames">
+          <li class="fr"><span class="who"><span>The Knot</span><span>Jun 12</span></span><span class="msg">We found you on The Knot and loved the gallery from the Franklin Park Conservatory wedding on your blog.</span><svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M14 40 C 8 18, 36 5, 60 6 C 86 8, 98 24, 94 42 C 89 60, 56 68, 30 63 C 10 58, 3 44, 10 28 C 14 20, 22 14, 30 11" vector-effect="non-scaling-stroke"/></svg><span class="no">1A</span></li>
+          <li class="fr"><span class="who"><span>The Knot</span><span>No date</span></span><span class="msg">Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability.</span><svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 8 C 35 26, 62 46, 92 64 M 90 6 C 62 26, 36 46, 8 63" vector-effect="non-scaling-stroke"/></svg><span class="no">2A</span></li>
+          <li class="fr"><span class="who"><span>The Knot</span><span>Apr 10</span></span><span class="msg">Hello dear, money is not a problem, we want the very best. Please text me on six one four five five five zero one nine nine.</span><svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 8 C 35 26, 62 46, 92 64 M 90 6 C 62 26, 36 46, 8 63" vector-effect="non-scaling-stroke"/></svg><span class="no">9A</span></li>
+          <li class="fr"><span class="who"><span>The Knot</span><span>Aug 14</span></span><span class="msg">A friend of ours (Lauren, married at Hayes Hall last year) recommended you.</span><svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M14 40 C 8 18, 36 5, 60 6 C 86 8, 98 24, 94 42 C 89 60, 56 68, 30 63 C 10 58, 3 44, 10 28 C 14 20, 22 14, 30 11" vector-effect="non-scaling-stroke"/></svg><span class="no">16A</span></li>
+          <li class="fr"><span class="who"><span>WeddingWire</span><span>May 15</span></span><span class="msg">Hello Photographer, We are getting married and need your service for our wedding. Kindly get back to me with your price and availability.</span><svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 8 C 35 26, 62 46, 92 64 M 90 6 C 62 26, 36 46, 8 63" vector-effect="non-scaling-stroke"/></svg><span class="no">5A</span></li>
+          <li class="fr"><span class="who"><span>The Knot</span><span>Aug 21</span></span><span class="msg">Does your venue have availability for 150 guests on August 21? Also do you provide in-house catering?</span><svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M78 20 C 78 10, 94 8, 94 19 C 94 27, 86 28, 86 35 M 86 43 L 86 44" vector-effect="non-scaling-stroke"/></svg><span class="no">7A</span></li>
+        </ol>
+        <div class="edge b"><span>Circled: looks real</span><span>?: unclear</span><span>Crossed: likely fake</span></div>
+      </div>
+      <span class="note" aria-hidden="true" style="left:2%;top:0">real!</span>
+      <span class="note" aria-hidden="true" style="right:3%;bottom:2px">same words &times;6</span>
+    </figure>
+  </section>
+</div>
+
+<section class="sec" id="audit" aria-labelledby="audit-h">
+  <div class="wrap">
+    <p class="kick">Free lead audit · runs in your browser</p>
+    <h2 class="h2" id="audit-h">Paste last month's inquiries. Get your contact sheet.</h2>
+    <p class="lede">Every inquiry is checked against the same published warning signs and marked with the reasons. Add what you pay each platform and you also get your cost per real lead.</p>
+
+    <form class="tool" id="audit-form" novalidate>
+      <div>
+        <div class="field">
+          <label for="paste">Your inquiries</label>
+          <textarea class="paste" id="paste" name="paste" spellcheck="false" autocomplete="off" aria-describedby="paste-hint" placeholder="Name: Megan Alvarez&#10;Email: megan@example.com&#10;Wedding date: June 12, 2027&#10;Location: Franklin Park Conservatory, Columbus, OH&#10;Guests: 140&#10;Message: Hi Dana! We loved your Franklin Park gallery...&#10;---&#10;Hello Photographer, We are getting married and we need your service..."></textarea>
+          <p class="hint" id="paste-hint">Paste the inquiry emails or messages one after another, with a line of three dashes (---) between them. A spreadsheet or CSV export with a Message column works too.</p>
+        </div>
+        <div class="row">
+          <span class="file"><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="Upload a CSV export of your inquiries"><span class="btn ghost sm" aria-hidden="true">Upload a CSV export</span></span>
+          <button type="button" class="linkbtn" id="try-sample">Try it with 30 sample inquiries</button>
+        </div>
+        <details class="help">
+          <summary>What can I paste?</summary>
+          <ul>
+            <li>Inquiry emails from The Knot, WeddingWire, Zola or your website form, copied and pasted one after another. Put a line of three dashes (---) between inquiries. If each inquiry is a single paragraph, a blank line between them is enough.</li>
+            <li>Labelled lines are read automatically: Name, Email, Phone, Wedding date, Location, Guests, Budget, Platform, Received and Message. Anything else is treated as the message.</li>
+            <li>A spreadsheet or CSV export with a header row and a Message column. You can copy the cells straight from Google Sheets or Excel and paste them here.</li>
+            <li>You can blank out names, emails and phone numbers first. The message checks still run; the email checks just won't.</li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <div class="privacy" role="note">
+          <b>Nothing is uploaded.</b>
+          <p>The check runs inside this page, on your device. What you paste or upload is never sent to me or anyone else, and it's gone when you close the tab.</p>
+        </div>
+        <div class="field">
+          <label for="vname">Your first name</label>
+          <input class="input" id="vname" name="vname" autocomplete="given-name" placeholder="Dana" aria-describedby="vname-hint">
+          <p class="hint" id="vname-hint">The name couples use when they write to you. Inquiries that use it count as more likely real.</p>
+        </div>
+        <div class="field">
+          <label for="cat">What you do</label>
+          <select class="select" id="cat" name="cat" aria-describedby="cat-hint">
+            <option value="photographer">Photographer</option>
+            <option value="venue">Venue</option>
+            <option value="dj">DJ</option>
+            <option value="planner">Planner</option>
+          </select>
+          <p class="hint" id="cat-hint">Used to spot inquiries meant for a different kind of vendor.</p>
+        </div>
+        <div class="field">
+          <label for="states">States you serve</label>
+          <input class="input" id="states" name="states" autocomplete="off" autocapitalize="characters" placeholder="OH, KY" aria-describedby="states-hint">
+          <p class="hint" id="states-hint">Two-letter codes, separated by commas. Leave blank to skip the service-area check.</p>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Run my audit</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <p class="hand">Would you rather I checked them by hand? Forward your last 30 inquiries to <a href="mailto:{{AUDIT_EMAIL}}?subject=Free%20lead%20audit">{{AUDIT_EMAIL}}</a>, tell me what you pay each platform, and I'll send a report back within 24 hours.</p>
+
+    <div class="result" id="result" tabindex="-1"></div>
+  </div>
+</section>
+
+<section class="sec" id="problem" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="kick">The problem</p>
+    <h2 class="h2" id="problem-h">In vendors' own words</h2>
+    <p class="lede">Listings cost roughly <a href="https://planning.wedding/is-the-knot-worth-it-for-vendors">$50 to $1,200 a month on The Knot</a> depending on the market, often on a 12-month contract, and <a href="https://planning.wedding/weddingwire-listing-cost">around $125 to $150 a month on WeddingWire</a>. Here is what some of the vendors paying those fees have written in public reviews.</p>
+    <div class="quotes">
+      <blockquote class="quote"><p>"All the inquiries are AI and scams and its been a year. Not 1 real lead."</p><footer>Vendor review of The Knot, June 2026, <a href="https://www.trustpilot.com/review/theknot.com">Trustpilot</a></footer></blockquote>
+      <blockquote class="quote"><p>"After nearly three months of paying for the membership, we have received only three inquiries, two of which turned out to be scams."</p><footer>Vendor review of The Knot, October 2026, <a href="https://www.trustpilot.com/review/theknot.com">Trustpilot</a></footer></blockquote>
+      <blockquote class="quote"><p>"I'm paying 129 dollars a month for NOTHING"</p><footer>Vendor review of WeddingWire, October 2026, <a href="https://www.trustpilot.com/review/www.weddingwire.com">Trustpilot</a></footer></blockquote>
+      <blockquote class="quote"><p>"The leads you get are mostly bots"</p><footer>Photographer's review of WeddingWire, September 2025, <a href="https://www.trustpilot.com/review/www.weddingwire.com">Trustpilot</a></footer></blockquote>
+      <blockquote class="quote"><p>"I have received numerous leads that appear to be spam, including suspicious messages with phone numbers spelled out in words"</p><footer>Vendor review of WeddingWire, October 2026, <a href="https://www.trustpilot.com/review/www.weddingwire.com">Trustpilot</a></footer></blockquote>
+    </div>
+
+    <h3 class="h3">It has gone well beyond reviews</h3>
+    <ul class="press">
+      <li><span class="d">Apr 2025</span><span>The New Yorker asked "Does The Knot Have a 'Fake Brides' Problem?". More than twenty vendors described inquiries as "robotic" and "eerily similar" (<a href="https://floranext.com/are-fake-brides-wasting-florists-time-what-you-need-to-know/">summary from Floranext</a>).</span></li>
+      <li><span class="d">Apr 2025</span><span>Vendors filed a proposed class action in California federal court alleging The Knot's leads were mostly fake (<a href="https://www.mealeys.com/mealeys/articles/2331884">Mealey's</a>).</span></li>
+      <li><span class="d">Mar and Oct 2025</span><span>Senator Chuck Grassley raised vendor complaints with the FTC in March and wrote again that October, saying his office had received nearly 200 allegations (<a href="https://www.aol.com/articles/republican-senator-wants-investigation-popular-145815916.html">report</a>, <a href="https://www.grassley.senate.gov/news/news-releases/grassley-presses-ftc-to-investigate-alleged-fraud-deceptive-business-practices-at-wedding-website-the-knot">Senator Grassley's release</a>).</span></li>
+      <li><span class="d">Apr 2025</span><span>The Knot denies sending fake leads. It says fewer than 1% of leads were marked as spam by vendors in 2024 and that it is investing more in spam detection (<a href="https://pros.weddingpro.com/blog/news-and-events/taking-action-on-feedback">WeddingPro, April 2025</a>).</span></li>
+    </ul>
+    <p class="lede" style="margin-top:24px">Neither side's numbers can be checked from outside. Your own inbox can, and that is what the audit is for.</p>
+
+    <h3 class="h3">And the real ones go to whoever answers first</h3>
+    <p class="muted">When most of the inbox is noise, the couple who did write in properly waits while you dig through it. Couples often contact several vendors at once, so a slow reply can cost you the booking.</p>
+  </div>
+</section>
+
+<section class="sec" id="rules" aria-labelledby="rules-h">
+  <div class="wrap">
+    <p class="kick">What gets checked</p>
+    <h2 class="h2" id="rules-h">The rules are published, so you can judge them yourself</h2>
+    <p class="lede">Each warning sign adds points and each sign of a genuine couple takes points away. Four points or more is marked likely fake, zero or less looks real, and anything in between is unclear.</p>
+    <ul class="chips" aria-label="Warning signs and their points">
+      <li class="chip" title="The email uses a known disposable inbox service (for example mailinator or yopmail)."><b>+3</b> Throwaway email address</li>
+      <li class="chip" title="A phone number written as words is a common way to dodge platform filters."><b>+3</b> Phone number spelled out in words</li>
+      <li class="chip" title="Mentions cheques, overpayment, paying another vendor from your fee, or asks for your bank or home details."><b>+3</b> Payment or personal-details request</li>
+      <li class="chip" title="Asks to move to WhatsApp, Telegram or a text thread before any real detail is shared."><b>+3</b> Pushes the chat off the platform</li>
+      <li class="chip" title="Asks you to download an app or a &#x27;secure meeting&#x27; tool, a known way to get malware onto vendors&#x27; computers."><b>+3</b> Asks you to install software</li>
+      <li class="chip" title="The message is nearly identical to another inquiry in this batch under a different name."><b>+3</b> Same text as another inquiry</li>
+      <li class="chip" title="Asks about things another kind of vendor provides (for example catering or &#x27;your venue&#x27; sent to a photographer)."><b>+2</b> Asks for services you don&#x27;t offer</li>
+      <li class="chip" title="The wedding date is before the date the inquiry arrived. Sometimes a typo, so check before discarding."><b>+2</b> Wedding date already passed</li>
+      <li class="chip" title="The month in the message is different from the date in the form."><b>+2</b> Dates don&#x27;t match</li>
+      <li class="chip" title="Says budget is no issue or offers to pay everything up front before asking anything about you."><b>+2</b> Money is &#x27;no object&#x27;</li>
+      <li class="chip" title="No email and no phone number."><b>+2</b> No way to contact them</li>
+      <li class="chip" title="Three or more of date, location, guest count and budget are blank."><b>+2</b> Missing most details</li>
+      <li class="chip" title="Two of date, location, guest count and budget are blank."><b>+1</b> Missing some details</li>
+      <li class="chip" title="Opens with &#x27;Hello Photographer&#x27;, &#x27;Dear vendor&#x27;, &#x27;Hello dear&#x27;, &#x27;Greetings&#x27; or similar."><b>+1</b> Generic greeting</li>
+      <li class="chip" title="Uses stock phrases common in mass inquiries, such as &#x27;kindly get back to me with your price&#x27; or &#x27;reply me&#x27;."><b>+1</b> Template phrasing</li>
+      <li class="chip" title="The email address contains four or more digits in a row, common in accounts created in bulk. Plenty of real people have these too, so it is a light signal."><b>+1</b> Email with a long number string</li>
+      <li class="chip" title="Fewer than 15 words."><b>+1</b> Very short</li>
+      <li class="chip" title="The wedding location is outside the states you serve. Destination weddings are real, so this is a light signal."><b>+1</b> Outside your service area</li>
+      <li class="chip neg" title="Addresses you by name, which bulk senders rarely do."><b>−2</b> Uses your name</li>
+      <li class="chip neg" title="Names a venue, mentions your blog, gallery or Instagram, or says who referred them."><b>−1</b> Specific, checkable detail</li>
+      <li class="chip neg" title="Date, location, guest count and budget are all present."><b>−1</b> All the basics filled in</li>
+    </ul>
+    <p class="muted" style="margin-top:22px">These are the same warning signs <a href="https://pros.weddingpro.com/blog/how-to-spot-fake-lead-wedding-scam">WeddingPro</a> and <a href="https://loverly.com/planning/how-to/how-wedding-vendors-can-spot-scammy-inquiries">Loverly</a> tell vendors to look for. The audit applies them to every inquiry the same way and adds up the cost. It is a screening score. It is not proof, and a real couple can trip a warning sign, so you see every inquiry and every reason and make the call yourself.</p>
+    <p><a href="sample-audit.html">See a full sample report</a>, including the reasons for each inquiry and example first replies.</p>
+  </div>
+</section>
+
+<section class="sec" id="founding" aria-labelledby="founding-h">
+  <div class="wrap">
+    <p class="kick">Founding members</p>
+    <h2 class="h2" id="founding-h">Every new inquiry checked as it arrives</h2>
+    <p class="lede">The audit shows you one month. Founding members get the same check on every new inquiry, as it arrives, plus a first reply ready to send to the real ones.</p>
+    <div class="env">
+      <div class="envcard">
+        <div class="flap"><span>Founding member</span><span>20 places</span></div>
+        <div class="body">
+          <div class="price"><b>$39</b><span>a month · every platform</span></div>
+          <ul class="tick">
+            <li><i aria-hidden="true"></i><span>Your own forwarding address. Set one forwarding rule in Gmail or Outlook so new lead emails from The Knot, WeddingWire, Zola and your website form go to it. I'll walk you through it.</span></li>
+            <li><i aria-hidden="true"></i><span>Every forwarded inquiry scored with the reasons, and the real ones sent back with a short, personal first reply drafted from your packages and your way of writing.</span></li>
+            <li><i aria-hidden="true"></i><span>Nothing is sent to a couple without your say-so. You copy the draft, edit it and send it yourself.</span></li>
+            <li><i aria-hidden="true"></i><span>A monthly report of real, unclear and likely fake per platform, and your cost per real lead, ready for contract renewal or when you ask a platform for credit.</span></li>
+          </ul>
+          <a class="btn" href="{{STRIPE_PAYMENT_LINK}}">Become a founding member</a>
+          <p class="smallprint">Payment is handled by Stripe. You can run the free audit first and decide afterwards.</p>
+        </div>
+      </div>
+      <div class="terms">
+        <p><b>How it works until {{LAUNCH_DATE}}.</b> Each forwarded inquiry is checked by hand and returned within 2 hours between 9am and 9pm Eastern. From {{LAUNCH_DATE}} it is automatic and takes under a minute, any time of day.</p>
+        <p><b>$39 a month, covering every platform you use.</b> That price stays for as long as you stay a member. The planned price after the founding period is $79 a month for more than one platform.</p>
+        <p><b>Month to month.</b> No contract. Cancel any time by email.</p>
+        <p><b>Refund guarantee.</b> If in your first 30 days you don't think it was worth $39, email me and I'll refund the full amount. And if the automatic version isn't live by {{LAUNCH_DATE}}, every founding member gets a full refund of everything they've paid, without asking.</p>
+        <p><b>Twenty places.</b> The founding period is checked by hand, so I'm capping it at twenty vendors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="kick">Questions</p>
+    <h2 class="h2" id="faq-h">Before you paste anything</h2>
+    <div class="faq">
+      <details><summary>Does what I paste get uploaded?</summary><p>No. The free audit on this page runs entirely in your browser. What you paste or upload stays on your device and is gone when you close the tab. The page is set up so it can't send it anywhere.</p></details>
+      <details><summary>Are you connected to The Knot or WeddingWire?</summary><p>No. Cull is independent and isn't paid by any lead platform. That matters here: the company selling you leads has a reason to grade them generously.</p></details>
+      <details><summary>Do I have to give you my Knot or WeddingWire login?</summary><p>No, never. You paste or forward messages that already land in your inbox. If anyone asks for your platform password, including someone claiming to be me, don't give it.</p></details>
+      <details><summary>Do you contact the couples?</summary><p>No. I don't email, call or message anyone who sent you an inquiry. Replies only go out when you send them.</p></details>
+      <details><summary>How can you tell an inquiry is fake?</summary><p>I can't prove it, and the report never says so. It adds up published warning signs and marks each inquiry looks real, unclear or likely fake, with the reasons. A real couple sometimes types the wrong year or contacts the wrong kind of vendor, which is why "unclear" exists and why you see everything.</p></details>
+      <details><summary>Will this get me refunds from the platforms?</summary><p>I can't promise that. Each platform decides its own credits. What you get is a dated, itemised record of what came in, which is better than a general complaint when you ask for credit or negotiate a renewal. If you do ask, describe the problem in the platform's own terms (duplicate, unreachable contact, wrong service, outside your area) rather than calling anyone a fake.</p></details>
+      <details><summary>What if most of my inquiries turn out to be real?</summary><p>Then you've learned your listing is working, for free, and you have a real cost per lead to plan with. The reply drafts may still be worth it to you, but I'd rather you knew before paying.</p></details>
+      <details><summary>Which kinds of vendors is this for?</summary><p>Photographers, venues, DJs and planners first. Videographers, florists and other wedding vendors are welcome to the free audit too. The checks adjust for your category, so a question about capacity sent to a venue doesn't count against it.</p></details>
+      <details><summary>Which platforms?</summary><p>Anything that arrives by email: The Knot, WeddingWire, Zola, Here Comes The Guide, Thumbtack, your own website form. If your platform only shows inquiries inside its app, copy the messages across or send me screenshots for a hand audit.</p></details>
+      <details><summary>Who is behind this?</summary><p>I'm Subomi, an independent software developer. I built this after reading vendor complaints about paid leads on review sites and in the press. It's a small operation, and you'll be dealing with me directly at <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p></details>
+      <details><summary>Why should I pay before the automatic version exists?</summary><p>You don't have to. The audit is free and the founding plan has a refund guarantee. Founding members get the lowest price for as long as they stay, get the hand-checked version straight away, and shape what gets built. If it isn't live by {{LAUNCH_DATE}}, you get everything back.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="legal" aria-label="Privacy and terms">
+  <div class="wrap legal">
+    <div id="privacy">
+      <p class="kick">Privacy</p>
+      <h2 class="h2" style="font-size:clamp(26px,2.8vw,34px)">What happens to the inquiries</h2>
+      <p class="muted">The inquiries you check contain other people's details, so here is exactly what happens to them.</p>
+      <ul>
+        <li><b>The free audit on this page:</b> runs in your browser. Nothing you paste or upload is sent to me or stored anywhere.</li>
+        <li><b>What I collect for hand audits and members:</b> the inquiries you forward, what you tell me about your business and spend, and your email address. Founding members' payments are handled by Stripe. I never see your card number.</li>
+        <li><b>What I use it for:</b> producing your report and reply drafts, and nothing else. I don't sell or share it, and I don't use it to contact the couples.</li>
+        <li><b>Duplicate checks across vendors:</b> to spot the same message sent to many vendors, I keep a fingerprint of each forwarded message's wording (a one-way hash of short word sequences). It can't be turned back into the message and contains no names, emails or phone numbers.</li>
+        <li><b>Who processes it:</b> my email provider, my hosting provider and Stripe. Reply drafts may be written with the help of an AI language model provider, which receives the inquiry text but not your payment details, under terms that don't allow it to train on your data.</li>
+        <li><b>How long I keep it:</b> hand-audit inquiries are deleted 30 days after your report is sent. Members' inquiries are deleted 90 days after they arrive, or within 7 days of you cancelling.</li>
+        <li><b>Your rights:</b> email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> to see, correct or delete anything I hold about you, and I'll do it within 7 days. California residents have the rights set out in the CCPA, and I'll honour them.</li>
+        <li><b>This website:</b> it uses no cookies, no ad pixels and no third-party analytics. Fonts are loaded from Google Fonts.</li>
+      </ul>
+    </div>
+    <div id="terms">
+      <p class="kick">Terms</p>
+      <h2 class="h2" style="font-size:clamp(26px,2.8vw,34px)">The short version</h2>
+      <ul>
+        <li><b>The service:</b> Cull scores wedding inquiries using the published rules above and drafts first replies. Scores are opinions based on warning signs. They are not statements of fact about any person and you shouldn't present them as such.</li>
+        <li><b>Your part:</b> only check inquiries you received for your own business. You decide what to reply to, what to send and what to tell any platform.</li>
+        <li><b>Billing:</b> the founding plan is $39 a month, charged monthly through Stripe until you cancel. Cancel by emailing <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>, and no further charges are made.</li>
+        <li><b>Refunds:</b> full refund on request within your first 30 days, and a full refund of all payments for every founding member if the automatic version isn't live by {{LAUNCH_DATE}}.</li>
+        <li><b>No guarantee of results:</b> I can't promise more bookings, platform credits or any particular outcome.</li>
+        <li><b>Liability:</b> to the extent the law allows, my total liability is limited to what you paid in the 3 months before a claim.</li>
+        <li><b>Changes:</b> if these terms change, members get 30 days' notice by email.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <p>Cull. {{BUSINESS_ADDRESS}}. <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+    <p>The Knot, WeddingWire, WeddingPro and Zola are trademarks of their owners. Cull is independent and is not affiliated with them. Quotes are from public reviews and are linked to their sources.</p>
+  </div>
+</footer>
+
+<script type="text/plain" id="sample-csv">id,received_at,source,name,email,phone,wedding_date,location,guest_count,budget,message
+1,2026-09-17 09:14,The Knot,Megan Alvarez,megan.alvarez@example.com,614-555-0142,2027-06-12,"Franklin Park Conservatory, Columbus, OH",140,"$3,500 to $4,500","Hi Dana! We found you on The Knot and loved the gallery from the Franklin Park Conservatory wedding on your blog. We're getting married there June 12, 2027, about 140 guests. Looking for 8 hours of coverage and maybe an engagement session in the spring. What do your packages look like for that?"
+2,2026-09-17 22:41,The Knot,Ashley Brown,ashleybrown.wed2027@yopmail.com,,,,,,"Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability. Thank you."
+3,2026-09-18 10:02,WeddingWire,Tyler Okafor,tyler.okafor@example.net,380-555-0177,2027-09-18,"Granville, OH",90,around $3k,"Hey, Jess and I are planning a smaller wedding in Granville next September. Ceremony at a church in town and the reception at her parents' farm. Mostly want getting ready through first dance. Is September 18 open?"
+4,2026-09-19 03:12,The Knot,Jennifer Smith,jennsmith8841@mailinator.com,,2027-05-15,,,,"Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability. Thank you so much."
+5,2026-09-19 03:19,WeddingWire,Emily Johnson,emily.johnson.0419@example.com,,2027-05-15,,,,"Hello Photographer, We are getting married and need your service for our wedding. Kindly get back to me with your price and availability. Thanks."
+6,2026-09-20 14:30,The Knot,Priya Natarajan,priya.n@example.org,614-555-0163,2027-05-01,"The Westin, Columbus, OH",220,"$5,000","Hello, I'm looking for a photographer for a two-day Indian wedding (sangeet Friday evening, ceremony and reception Saturday). Do you have experience with a baraat, and do you bring a second shooter? Date is May 1, 2027."
+7,2026-09-21 11:05,The Knot,Sarah Miller,sarah.miller.events@example.com,,2027-08-21,"Columbus, OH",150,,"Hi, does your venue have availability for 150 guests on August 21? Also do you provide in-house catering and tables and chairs?"
+8,2026-09-22 19:48,WeddingWire,Kaitlyn Moore,kmoore@example.net,614-555-0118,2027-10-09,"Columbus, OH",,,"Hi! Just wondering about your pricing for next fall."
+9,2026-09-23 02:56,The Knot,Lisa Taylor,lisataylor.love@example.com,,2027-04-10,"Columbus, OH",200,no limit,"Hello dear, our big day is coming soon and money is not a problem, we want the very best. Please text me on six one four five five five zero one nine nine so we can discuss quickly."
+10,2026-09-24 12:20,The Knot,Marcus and Dee Hill,marcus.hill@example.org,740-555-0135,2027-07-24,"Gorgeous Gardens, Delaware, OH",120,"$4,000","Dee and I got engaged in August and Gorgeous Gardens is booked for July 24, 2027. We like your candid style more than posed shots. Could you send your full-day pricing and let us know if you travel to Delaware?"
+11,2026-09-25 08:44,WeddingWire,Rachel Green,rachelgreen2027@guerrillamail.com,,2026-08-08,"Columbus, OH",,,"Hi, we are planning our wedding and would like to know your packages. Please reply."
+12,2026-09-26 16:09,The Knot,Hannah Kowalski,hannah.kowalski@example.com,330-555-0151,2027-06-26,"Akron, OH",100,"$2,500 to $3,500","Hi, my fiance and I are getting married in Akron on June 26, 2027. I know that's a bit of a drive for you. Would you consider it, and is there a travel fee?"
+13,2026-09-27 01:33,The Knot,Michelle Davis,michelledavis.planner@example.net,,2027-03-13,"Phoenix, AZ",300,"$20,000","Good day, I am a wedding planner for my client and she wants you for her wedding. Budget is not an issue. My client will send a certified check for the full amount plus the florist's fee and you can pay the florist from it. Please send your full name, address and phone so we can proceed."
+14,2026-09-28 13:57,WeddingWire,Jordan Lee,jordan.lee@example.org,614-555-0129,2027-05-29,"Columbus, OH",80,,"Hi there, we're having an elopement-style ceremony at Schiller Park with about 80 people at a restaurant after. Do you do half-day coverage?"
+15,2026-09-29 04:18,The Knot,Amanda Wilson,amanda.wilson.1990@example.com,,2027-06-05,,,,"Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability. Thank you."
+16,2026-09-30 10:11,The Knot,Brianna Castillo,brianna.castillo@example.com,614-555-0184,2027-08-14,"Hayes Hall, Columbus, OH",175,"$4,500","Hi Dana, a friend of ours (Lauren, married at Hayes Hall last year) recommended you. We're getting married August 14, 2027, ceremony and reception both at Hayes Hall. Can we set up a call next week?"
+17,2026-10-01 21:27,WeddingWire,Nicole Martin,nmartin4421@sharklasers.com,,2027-09-04,,,,"I need photographer for wedding. What is price? Reply me fast please."
+18,2026-10-02 09:36,The Knot,Courtney Evans,courtney.evans@example.net,,2026-07-19,"Columbus, OH",130,"$3,000","Hi! We are getting married July 19 and still need a photographer. Is that date open?"
+19,2026-10-03 15:02,The Knot,Danielle Thompson,danielle.t@example.org,614-555-0172,2027-10-16,"Columbus, OH",,,"Hi, we want to book a photographer for our wedding in Columbus. Our wedding is in April. Please send details."
+20,2026-10-04 11:48,WeddingWire,Olivia Grant,olivia.grant@example.com,614-555-0197,2027-04-24,"The Bluestone, Columbus, OH",160,"$3,800","Hello! We're at The Bluestone on April 24, 2027. We'd want two photographers since it's a big bridal party (10 on each side). Do you offer albums as well?"
+21,2026-10-05 02:14,The Knot,Stephanie Clark,stephanieclark77@example.com,,2027-05-22,,,,"Hello Photographer, we are getting married and we need your service for our wedding. Kindly get back to me with your price and availability. Thank you."
+22,2026-10-06 18:30,The Knot,Kelsey Wright,kelsey.wright@example.net,,2027-11-06,"Columbus, OH",,,"Hi Dana, we're just starting to look. Do you have a pricing guide you can share?"
+23,2026-10-07 07:59,WeddingWire,Vanessa Reed,vanessa.reed@example.org,,2027-02-27,"Columbus, OH",250,"$30,000","Greetings. I am contacting you on behalf of my daughter for her wedding. We need photography, florals, catering and the venue. Please let me know the menu options and price per plate. We can pay everything up front."
+24,2026-10-08 12:42,The Knot,Lauren Patel,lauren.patel@example.com,614-555-0106,2027-09-25,"Ohio Statehouse, Columbus, OH",110,"$4,000","Hi Dana! Saw your Ohio Statehouse wedding on Instagram. We're there September 25, 2027, 110 guests, ceremony at 4pm. Would love to know your availability and whether you include a sneak peek gallery."
+25,2026-10-09 23:51,WeddingWire,Melissa Young,,,2027-06-19,"Columbus, OH",,,"Hello, are you available? Kindly respond."
+26,2026-10-10 10:25,The Knot,Erin Walsh,erin.walsh@example.net,614-555-0148,2027-03-20,"Columbus, OH",60,"$2,000","Hi, we're doing a small winter-into-spring wedding with about 60 guests, probably at a restaurant downtown. Is 2,000 realistic for 4 hours with you, or should we adjust?"
+27,2026-10-11 03:07,The Knot,Amber Collins,amber.collins88@example.com,,2027-05-08,,,,"Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability. Thank you."
+28,2026-10-13 14:16,WeddingWire,Chris and Alex Romero,chris.romero@example.org,614-555-0190,2027-10-02,"Columbus, OH",95,"$3,000 to $4,000","Hi! We're a same-sex couple planning an October 2027 wedding in German Village. Your site mentions you love small, intimate weddings, which is exactly us. What's your availability for October 2?"
+29,2026-10-14 05:40,The Knot,Tiffany Morgan,tiffany.morgan@example.com,,2027-06-12,"Columbus, OH",,,"Hello, how much is your service for wedding? Please send me your WhatsApp number so we can talk there."
+30,2026-10-16 09:03,The Knot,Rebecca Foster,rebecca.foster@example.net,513-555-0123,2027-07-10,"Cincinnati, OH",140,,"Hi, our wedding is in Cincinnati July 10, 2027. Do you travel that far? Would also like to know if you shoot film or only digital."
+</script>
+
+<script id="cull-scorer">
+/* CULL-SCORER:START */
+/* Cull scorer: a line-for-line port of demo/score.py (parser, rubric, costs).
+   Keep the two in step. `node demo/parity.mjs` fails if they disagree. */
+(function (root) {
+  'use strict';
+  var RUBRIC = [
+    ['disposable_email', 3, 'Throwaway email address', 'The email uses a known disposable inbox service (for example mailinator or yopmail).'],
+    ['phone_in_words', 3, 'Phone number spelled out in words', 'A phone number written as words is a common way to dodge platform filters.'],
+    ['payment_scam', 3, 'Payment or personal-details request', 'Mentions cheques, overpayment, paying another vendor from your fee, or asks for your bank or home details.'],
+    ['off_platform', 3, 'Pushes the chat off the platform', 'Asks to move to WhatsApp, Telegram or a text thread before any real detail is shared.'],
+    ['software_request', 3, 'Asks you to install software', "Asks you to download an app or a 'secure meeting' tool, a known way to get malware onto vendors' computers."],
+    ['duplicate_text', 3, 'Same text as another inquiry', 'The message is nearly identical to another inquiry in this batch under a different name.'],
+    ['wrong_category', 2, "Asks for services you don't offer", "Asks about things another kind of vendor provides (for example catering or 'your venue' sent to a photographer)."],
+    ['date_in_past', 2, 'Wedding date already passed', 'The wedding date is before the date the inquiry arrived. Sometimes a typo, so check before discarding.'],
+    ['date_mismatch', 2, "Dates don't match", 'The month in the message is different from the date in the form.'],
+    ['money_bait', 2, "Money is 'no object'", 'Says budget is no issue or offers to pay everything up front before asking anything about you.'],
+    ['no_contact', 2, 'No way to contact them', 'No email and no phone number.'],
+    ['missing_most', 2, 'Missing most details', 'Three or more of date, location, guest count and budget are blank.'],
+    ['missing_some', 1, 'Missing some details', 'Two of date, location, guest count and budget are blank.'],
+    ['generic_greeting', 1, 'Generic greeting', "Opens with 'Hello Photographer', 'Dear vendor', 'Hello dear', 'Greetings' or similar."],
+    ['template_phrasing', 1, 'Template phrasing', "Uses stock phrases common in mass inquiries, such as 'kindly get back to me with your price' or 'reply me'."],
+    ['numeric_email', 1, 'Email with a long number string', 'The email address contains four or more digits in a row, common in accounts created in bulk. Plenty of real people have these too, so it is a light signal.'],
+    ['very_short', 1, 'Very short', 'Fewer than 15 words.'],
+    ['out_of_area', 1, 'Outside your service area', 'The wedding location is outside the states you serve. Destination weddings are real, so this is a light signal.'],
+    ['names_vendor', -2, 'Uses your name', 'Addresses you by name, which bulk senders rarely do.'],
+    ['specific_reference', -1, 'Specific, checkable detail', 'Names a venue, mentions your blog, gallery or Instagram, or says who referred them.'],
+    ['complete_details', -1, 'All the basics filled in', 'Date, location, guest count and budget are all present.']
+  ];
+  var WEIGHTS = {}, LABELS = {};
+  RUBRIC.forEach(function (r) { WEIGHTS[r[0]] = r[1]; LABELS[r[0]] = r[2]; });
+  var FAKE_AT = 4, REAL_AT = 0;
+
+  var DISPOSABLE = ['mailinator.com', 'yopmail.com', 'guerrillamail.com', 'guerrillamail.net',
+    'sharklasers.com', 'grr.la', '10minutemail.com', 'temp-mail.org',
+    'tempmail.com', 'tempmail.net', 'throwawaymail.com', 'getnada.com',
+    'dispostable.com', 'maildrop.cc', 'trashmail.com', 'fakeinbox.com',
+    'mintemail.com', 'emailondeck.com', 'mohmal.com', 'burnermail.io',
+    'spamgourmet.com', 'mailnesia.com', 'mytemp.email', 'tempr.email',
+    'discard.email', 'moakt.com', 'inboxkitten.com'];
+
+  // Python's re.ASCII \s
+  var WS = '[ \\t\\n\\r\\f\\v]';
+  var NW = '(zero|oh|one|two|three|four|five|six|seven|eight|nine)';
+  var PHONE_IN_WORDS = new RegExp('\\b' + NW + '(?:[ \\t\\n\\r\\f\\v,\\-]+' + NW + '\\b){6,}', 'i');
+
+  var GENERIC_OPENERS = ['hello photographer', 'hi photographer', 'dear photographer', 'hello vendor',
+    'dear vendor', 'dear sir', 'dear madam', 'hello dear', 'hi dear', 'greetings',
+    'good day', 'hello dj', 'dear dj', 'hello planner', 'dear planner'];
+  var TEMPLATE_PHRASES = ['kindly', 'reply me', 'get back to me with your price', 'your service for',
+    'how much is your service', 'need your service'];
+  var MONEY_BAIT = ['money is not a problem', 'money is no object', 'budget is not an issue',
+    'budget is no issue', 'price is not a problem', 'cost is not an issue',
+    'pay everything up front', 'pay everything upfront', 'pay in full up front',
+    'pay in full upfront', 'no budget limit'];
+  var PAYMENT_SCAM = ['certified check', "cashier's check", 'cashiers check', 'certified cheque',
+    'pay the florist', 'plus the florist', 'plus extra', 'bank details',
+    'routing number', 'account number', 'western union', 'money order',
+    'send your full name, address', 'your home address'];
+  var OFF_PLATFORM = ['whatsapp', 'whats app', 'telegram', 'text me on', 'text me at',
+    'google hangouts', 'signal app', 'wechat'];
+  var SOFTWARE_REQUEST = ['download the app', 'download our app', 'install the app', 'secure meeting',
+    'download this software', 'install this software', 'special version of zoom'];
+  var SPECIFIC_REFERENCES = ['blog', 'gallery', 'instagram', 'your site', 'your website', 'portfolio',
+    'recommended', 'referred', 'saw your', 'your work at'];
+  var OTHER_CATEGORY_WORDS = {
+    photographer: ['your venue', 'catering', 'menu', 'per plate', 'florals',
+      'flowers', 'tables and chairs', 'cake', 'bartend', 'dj '],
+    venue: ['your photos', 'photo package', 'engagement session', 'dj package',
+      'your playlist', 'florals'],
+    dj: ['your venue', 'catering', 'per plate', 'photo package',
+      'engagement session', 'florals'],
+    planner: ['photo package', 'engagement session', 'per plate', 'dj package']
+  };
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  var MONTH_NUM = {};
+  MONTHS.forEach(function (m, i) { MONTH_NUM[m.toLowerCase()] = i + 1; MONTH_NUM[m.slice(0, 3).toLowerCase()] = i + 1; });
+  MONTH_NUM.sept = 9;
+
+  function firstIn(list, low) { for (var i = 0; i < list.length; i++) if (low.indexOf(list[i]) !== -1) return list[i]; return null; }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  /* ---------- dates ---------- */
+  var WEEKDAY = new RegExp('^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?' + WS + '+', 'i');
+  var D_ISO = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
+  var D_US = /^(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})$/;
+  var D_MDY = new RegExp('^([A-Za-z]+)\\.?' + WS + '+(\\d{1,2})(?:st|nd|rd|th)?,?' + WS + '+(\\d{4})$', 'i');
+  var D_DMY = new RegExp('^(\\d{1,2})(?:st|nd|rd|th)?' + WS + '+([A-Za-z]+)\\.?,?' + WS + '+(\\d{4})$', 'i');
+  var D_TIME = new RegExp('^(.*?)(?:,?' + WS + '+(?:at' + WS + '+)?|T)(\\d{1,2}):(\\d{2})(?::(\\d{2}))?' + WS + '*(?:[ap]\\.?m\\.?)?(?:' + WS + '+(?:[A-Za-z]{2,5}|[+\\-]\\d{2}:?\\d{2}|\\([^)]*\\)))*$', 'i');
+
+  function ymd(y, m, d) {
+    if (y < 1 || y > 9999 || m < 1 || m > 12 || d < 1) return null;
+    var dim = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (d > dim[m - 1]) return null;
+    return { y: y, m: m, d: d, n: y * 10000 + m * 100 + d };
+  }
+  function parseDate(s) {
+    s = (s || '').trim().replace(WEEKDAY, '');
+    if (!s) return null;
+    var m = D_ISO.exec(s);
+    if (m) return ymd(+m[1], +m[2], +m[3]);
+    m = D_US.exec(s);
+    if (m) {
+      var y = +m[3];
+      if (m[3].length === 2) y += y < 69 ? 2000 : 1900;
+      return ymd(y, +m[1], +m[2]);
+    }
+    m = D_MDY.exec(s);
+    if (m && has(MONTH_NUM, m[1].toLowerCase())) return ymd(+m[3], MONTH_NUM[m[1].toLowerCase()], +m[2]);
+    m = D_DMY.exec(s);
+    if (m && has(MONTH_NUM, m[2].toLowerCase())) return ymd(+m[3], MONTH_NUM[m[2].toLowerCase()], +m[1]);
+    return null;
+  }
+  function parseReceived(s) {
+    s = (s || '').trim();
+    var m = D_TIME.exec(s);
+    return parseDate(m ? m[1] : s);
+  }
+  function monthsMentioned(text) {
+    var found = [];
+    MONTHS.forEach(function (m, i) {
+      if (m === 'May') {
+        if (new RegExp('\\bMay' + WS + '+\\d{1,2}\\b').test(text)) found.push(i + 1);
+      } else if (new RegExp('\\b' + m + '\\b', 'i').test(text)) found.push(i + 1);
+    });
+    return found;
+  }
+  function shingles(text) {
+    var words = text.toLowerCase().match(/[a-z']+/g) || [];
+    var out = new Set();
+    for (var i = 0; i < Math.max(0, words.length - 3 + 1); i++) out.add(words.slice(i, i + 3).join(' '));
+    return out;
+  }
+  function jaccard(a, b) {
+    if (!a.size || !b.size) return 0;
+    var inter = 0;
+    a.forEach(function (x) { if (b.has(x)) inter++; });
+    return inter / (a.size + b.size - inter);
+  }
+
+  /* ---------- input ---------- */
+  var FIELDS = ['id', 'received_at', 'source', 'name', 'email', 'phone',
+    'wedding_date', 'location', 'guest_count', 'budget', 'message'];
+  var KEY_ALIASES = {
+    'id': 'id', 'received at': 'received_at', 'received': 'received_at',
+    'date received': 'received_at', 'received date': 'received_at', 'sent': 'received_at',
+    'sent at': 'received_at', 'submitted': 'received_at', 'submitted at': 'received_at',
+    'inquiry date': 'received_at', 'created': 'received_at', 'created at': 'received_at',
+    'source': 'source', 'platform': 'source', 'lead source': 'source', 'via': 'source',
+    'name': 'name', 'from': 'name', 'full name': 'name', 'couple': 'name',
+    'contact name': 'name', 'client name': 'name', 'client': 'name',
+    'first name': '_first', 'last name': '_last',
+    'email': 'email', 'email address': 'email', 'e mail': 'email',
+    'phone': 'phone', 'phone number': 'phone', 'mobile': 'phone', 'cell': 'phone',
+    'tel': 'phone', 'telephone': 'phone',
+    'wedding date': 'wedding_date', 'date': 'wedding_date', 'event date': 'wedding_date',
+    'location': 'location', 'venue': 'location', 'city': 'location',
+    'wedding location': 'location', 'event location': 'location',
+    'guest count': 'guest_count', 'guests': 'guest_count', 'number of guests': 'guest_count',
+    'estimated guests': 'guest_count', 'headcount': 'guest_count',
+    'budget': 'budget', 'estimated budget': 'budget',
+    'message': 'message', 'inquiry': 'message', 'comments': 'message', 'notes': 'message',
+    'details': 'message', 'body': 'message'
+  };
+  var START_FIELDS = { id: 1, received_at: 1, source: 1, name: 1 };
+  var SEPARATOR = /^\s*(?:-{3,}|={3,}|\*{3,}|_{3,}|-*\s*(?:forwarded message|original message)\s*-*|begin forwarded message:?)\s*$/i;
+  var FORWARD = /forwarded message|original message/i;
+  var PLATFORMS = ['The Knot', 'WeddingWire', 'Zola', 'Here Comes The Guide', 'Thumbtack'];
+  var KEYLINE = /^\s*([A-Za-z][A-Za-z _\-]{0,30}?)\s*:\s*(.*)$/;
+  var EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/;
+  var PHONE_RE = /(?:^|[^\d])((?:\+?1[ \t\n\r\f\v.\-]?)?\(?\d{3}\)?[ \t\n\r\f\v.\-]?\d{3}[ \t\n\r\f\v.\-]?\d{4})(?!\d)/;
+
+  function normalize(raw) {
+    raw = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').replace(/[\u200b\u200c\u200d\ufeff]/g, '');
+    // quoted replies ("> text") lose their quote markers
+    return raw.replace(/^[ \t]*>+[ \t]?/gm, '');
+  }
+  function canonKey(key) {
+    return key.toLowerCase().replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function fieldFor(key) {
+    var k = canonKey(key);
+    if (has(KEY_ALIASES, k)) return KEY_ALIASES[k];
+    var u = k.replace(/ /g, '_');
+    return FIELDS.indexOf(u) !== -1 ? u : null;
+  }
+  function canonSource(s) {
+    s = (s || '').trim();
+    var k = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!k) return '';
+    if (k.indexOf('theknot') !== -1 || k === 'knot') return 'The Knot';
+    if (k.indexOf('weddingwire') !== -1) return 'WeddingWire';
+    if (k.indexOf('zola') !== -1) return 'Zola';
+    if (k.indexOf('herecomestheguide') !== -1) return 'Here Comes The Guide';
+    if (k.indexOf('thumbtack') !== -1) return 'Thumbtack';
+    if (k.indexOf('website') !== -1 || k.indexOf('contactform') !== -1 || k === 'site' || k === 'form' || k === 'webform') return 'Website form';
+    return s;
+  }
+  function finishRow(raw, context, labelled) {
+    var first = raw._first || '', last = raw._last || '';
+    var row = {};
+    FIELDS.forEach(function (k) { row[k] = (raw[k] || '').trim(); });
+    if (!row.name && (first || last)) row.name = (first.trim() + ' ' + last.trim()).trim();
+    var any = FIELDS.some(function (k) { return k !== 'id' && row[k]; });
+    if (!row.message && !any) return null;
+    var hay = row.message + '\n' + context, m;
+    if (!row.email) { m = EMAIL_RE.exec(hay); if (m) row.email = m[0]; }
+    if (!row.phone) { m = PHONE_RE.exec(hay); if (m) row.phone = m[1].trim(); }
+    row.source = canonSource(row.source);
+    if (!row.source) {
+      var low = hay.toLowerCase();
+      if (low.indexOf('the knot') !== -1 || low.indexOf('theknot') !== -1) row.source = 'The Knot';
+      else if (low.indexOf('weddingwire') !== -1) row.source = 'WeddingWire';
+    }
+    row.labelled = labelled !== false;
+    return row;
+  }
+  function parseCsvRecords(text, delim) {
+    var records = [], field = '', rec = [], q = false, n = text.length;
+    for (var i = 0; i < n; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') {
+          if (i + 1 < n && text[i + 1] === '"') { field += '"'; i++; } else q = false;
+        } else field += c;
+      } else if (c === '"' && field === '') q = true;
+      else if (c === delim) { rec.push(field); field = ''; }
+      else if (c === '\n') { rec.push(field); records.push(rec); field = ''; rec = []; }
+      else field += c;
+    }
+    if (field !== '' || rec.length) { rec.push(field); records.push(rec); }
+    return records.filter(function (r) { return r.some(function (x) { return x.trim(); }); });
+  }
+  function csvDelimiter(text) {
+    var lines = text.split('\n'), first = '';
+    for (var i = 0; i < lines.length; i++) if (lines[i].trim()) { first = lines[i]; break; }
+    var ds = ['\t', ','];
+    for (var j = 0; j < ds.length; j++) {
+      if (first.indexOf(ds[j]) !== -1) {
+        var cells = parseCsvRecords(first, ds[j]);
+        if (cells.length && cells[0].some(function (c) { return fieldFor(c) === 'message'; })) return ds[j];
+      }
+    }
+    return null;
+  }
+  function loadCsvText(text, delim) {
+    var records = parseCsvRecords(text, delim || ',');
+    if (!records.length) return [];
+    var keys = records[0].map(function (h) { return fieldFor(h) || ''; });
+    var rows = [];
+    for (var r = 1; r < records.length; r++) {
+      var rec = records[r], raw = {};
+      for (var i = 0; i < Math.min(keys.length, rec.length); i++) {
+        if (keys[i] && !raw[keys[i]]) raw[keys[i]] = rec[i];
+      }
+      var row = finishRow(raw, '');
+      if (!row) continue;
+      row.id = row.id || String(rows.length + 1);
+      rows.push(row);
+    }
+    return rows;
+  }
+  function headerKind(key, value) {
+    var k = canonKey(key);
+    if (k === 'from') return value.indexOf('@') !== -1 ? 'from' : null;
+    if (k === 'date') return D_TIME.test(value.trim()) ? 'date' : null;
+    if (['sent', 'subject', 'to', 'cc', 'bcc', 'reply to'].indexOf(k) !== -1) return k;
+    return null;
+  }
+  function newCur() { return { row: {}, msg: null, text: [], hdr: {}, subj: [] }; }
+  function parseBlock(lines) {
+    var out = [];
+    var cur = newCur();
+    function flush() {
+      var row = Object.assign({}, cur.row), context;
+      if (cur.msg !== null) { row.message = cur.msg.join('\n').trim(); context = cur.text.join('\n'); }
+      else { row.message = cur.text.join('\n').trim(); context = ''; }
+      if (!Object.keys(row).some(function (k) { return row[k]; })) return; // only email headers
+      ['received_at', 'name', 'email', 'source'].forEach(function (f) { if (!row[f] && cur.hdr[f]) row[f] = cur.hdr[f]; });
+      var done = finishRow(row, [context].concat(cur.subj).join('\n'), Object.keys(cur.row).length > 0);
+      if (done) out.push(done);
+    }
+    lines.forEach(function (line) {
+      var m = KEYLINE.exec(line);
+      var inMsg = cur.msg !== null;
+      var hk = m ? headerKind(m[1], m[2]) : null;
+      if (hk && (!inMsg || ['from', 'date', 'sent', 'subject'].indexOf(hk) !== -1)) {
+        var started = Object.keys(cur.row).length > 0 || cur.text.some(function (t) { return t.trim(); });
+        if (inMsg || (hk === 'from' && started)) { flush(); cur = newCur(); }
+        var v = m[2].trim();
+        if (hk === 'from') {
+          var addr = EMAIL_RE.exec(v);
+          var display = v.split('<')[0].trim().replace(/^["']+|["']+$/g, '').trim();
+          var plat = display ? canonSource(display) : '';
+          if (PLATFORMS.indexOf(plat) === -1 && addr) plat = canonSource(addr[0].split('@').pop());
+          if (PLATFORMS.indexOf(plat) !== -1) cur.hdr.source = plat;
+          else {
+            if (display && display.indexOf('@') === -1) cur.hdr.name = display;
+            if (addr) cur.hdr.email = addr[0];
+          }
+        } else if (hk === 'date' || hk === 'sent') cur.hdr.received_at = v;
+        else if (hk === 'subject') cur.subj.push(v);
+        return;
+      }
+      var f = m ? fieldFor(m[1]) : null;
+      if (f && ((has(START_FIELDS, f) && (inMsg || cur.row[f])) || (f === 'message' && inMsg))) {
+        flush();
+        cur = newCur();
+        inMsg = false;
+      }
+      if (f === 'message') cur.msg = [m[2]];
+      else if (inMsg) cur.msg.push(line);
+      else if (f) cur.row[f] = m[2].trim();
+      else cur.text.push(line);
+    });
+    flush();
+    return out;
+  }
+  function loadTextText(raw) {
+    var lines = raw.split('\n'), blocks = [[]], hasSep = false, firstSep = null;
+    lines.forEach(function (line) {
+      if (SEPARATOR.test(line)) { blocks.push([]); hasSep = true; if (firstSep === null) firstSep = line; } else blocks[blocks.length - 1].push(line);
+    });
+    if (firstSep !== null && FORWARD.test(firstSep)) {
+      // a cover note above the first forwarded email ("FYI, three more") is not an inquiry
+      var keyed = blocks[0].some(function (line) { var m = KEYLINE.exec(line); return !!(m && (fieldFor(m[1]) || headerKind(m[1], m[2]))); });
+      if (!keyed) blocks = blocks.slice(1);
+    }
+    var anyKey = lines.some(function (line) { var m = KEYLINE.exec(line); return !!(m && fieldFor(m[1])); });
+    if (!hasSep && !anyKey) {
+      blocks = []; var chunk = [];
+      lines.forEach(function (line) {
+        if (line.trim()) chunk.push(line);
+        else if (chunk.length) { blocks.push(chunk); chunk = []; }
+      });
+      if (chunk.length) blocks.push(chunk);
+    }
+    var rows = [];
+    blocks.forEach(function (b) {
+      parseBlock(b).forEach(function (row) { row.id = row.id || String(rows.length + 1); rows.push(row); });
+    });
+    return rows;
+  }
+  function parse(raw, forceCsv) {
+    raw = normalize(raw || '');
+    var delim = csvDelimiter(raw);
+    if (delim || forceCsv) return loadCsvText(raw, delim || ',');
+    return loadTextText(raw);
+  }
+
+  /* ---------- scoring ---------- */
+  function stateOf(location) {
+    var m = /,\s*([A-Z]{2})\s*$/.exec(location || '');
+    return m ? m[1] : null;
+  }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
+
+  function score(rows, vendorName, category, states) {
+    vendorName = vendorName || '';
+    states = states || [];
+    var sh = rows.map(function (r) { return shingles(r.message); });
+    var vendorRe = vendorName.trim() ? new RegExp('(^|[^A-Za-z0-9_])' + escRe(vendorName.trim()) + '(?![A-Za-z0-9_])', 'i') : null;
+    return rows.map(function (r, idx) {
+      var msg = r.message, low = msg.toLowerCase(), hits = [], p;
+      var email = r.email.toLowerCase();
+      var at = email.lastIndexOf('@');
+      var domain = email.indexOf('@') !== -1 ? email.slice(at + 1) : '';
+      if (DISPOSABLE.indexOf(domain) !== -1) hits.push(['disposable_email', domain]);
+      if (PHONE_IN_WORDS.test(msg)) hits.push(['phone_in_words', null]);
+      if ((p = firstIn(PAYMENT_SCAM, low))) hits.push(['payment_scam', p]);
+      if ((p = firstIn(OFF_PLATFORM, low))) hits.push(['off_platform', p]);
+      if ((p = firstIn(SOFTWARE_REQUEST, low))) hits.push(['software_request', p]);
+      var local = email.indexOf('@') !== -1 ? email.split('@')[0] : '';
+      if (/\d{4,}/.test(local)) hits.push(['numeric_email', null]);
+
+      var dups = [];
+      for (var j = 0; j < rows.length; j++) if (j !== idx && jaccard(sh[idx], sh[j]) >= 0.5) dups.push(rows[j].id);
+      if (dups.length) hits.push(['duplicate_text', 'matches #' + dups.join(', #')]);
+
+      var other = OTHER_CATEGORY_WORDS[category] || [];
+      var wrong = other.filter(function (w) { return (low + ' ').indexOf(w) !== -1; }).map(function (w) { return w.trim(); });
+      if (wrong.length) hits.push(['wrong_category', wrong.join(', ')]);
+
+      var wd = parseDate(r.wedding_date), rcv = parseReceived(r.received_at);
+      if (wd && rcv && wd.n < rcv.n) hits.push(['date_in_past', r.wedding_date]);
+      if (wd) {
+        var mentioned = monthsMentioned(msg);
+        if (mentioned.length && mentioned.indexOf(wd.m) === -1) {
+          hits.push(['date_mismatch', 'form says ' + MONTHS[wd.m - 1] + ', message says ' +
+            mentioned.slice().sort(function (a, b) { return a - b; }).map(function (x) { return MONTHS[x - 1]; }).join('/')]);
+        }
+      }
+      var budgetLow = r.budget.toLowerCase();
+      if (firstIn(MONEY_BAIT, low) || budgetLow === 'no limit' || budgetLow === 'unlimited' || budgetLow === 'no budget') hits.push(['money_bait', null]);
+      var labelled = r.labelled !== false;
+      if (labelled && !r.email && !r.phone) hits.push(['no_contact', null]);
+
+      var missing = ['wedding_date', 'location', 'guest_count', 'budget'].filter(function (b) { return !r[b]; });
+      if (!labelled) { /* plain pasted message: the form fields were never there to check */ }
+      else if (missing.length >= 3) hits.push(['missing_most', missing.map(function (m) { return m.replace(/_/g, ' '); }).join(', ')]);
+      else if (missing.length === 2) hits.push(['missing_some', missing.map(function (m) { return m.replace(/_/g, ' '); }).join(', ')]);
+      else if (!missing.length) hits.push(['complete_details', null]);
+
+      var opener = low.trim().slice(0, 40);
+      if (GENERIC_OPENERS.some(function (g) { return opener.indexOf(g) === 0; })) hits.push(['generic_greeting', null]);
+      if ((p = firstIn(TEMPLATE_PHRASES, low))) hits.push(['template_phrasing', p]);
+      if ((msg.match(/\S+/g) || []).length < 15) hits.push(['very_short', null]);
+
+      var st = stateOf(r.location);
+      if (states.length && st && states.indexOf(st) === -1) hits.push(['out_of_area', st]);
+      if (vendorRe && vendorRe.test(msg)) hits.push(['names_vendor', null]);
+      var namedPlace = (r.location || '').split(',').length - 1 >= 2;
+      if (namedPlace || firstIn(SPECIFIC_REFERENCES, low)) hits.push(['specific_reference', null]);
+
+      var total = hits.reduce(function (a, h) { return a + WEIGHTS[h[0]]; }, 0);
+      var label = total >= FAKE_AT ? 'Likely fake' : total <= REAL_AT ? 'Looks real' : 'Unclear';
+      var out = {};
+      FIELDS.forEach(function (k) { out[k] = r[k]; });
+      out.labelled = r.labelled !== false;
+      out.score = total; out.label = label;
+      out.signals = hits.map(function (h) { return { signal: h[0], weight: WEIGHTS[h[0]], label: LABELS[h[0]], detail: h[1] }; });
+      return out;
+    });
+  }
+
+  /* ---------- costs ---------- */
+  function srcKey(r) { return r.source || 'Unknown'; }
+  function summary(results, spend) {
+    var keys = Object.keys(spend || {});
+    var count = function (rs, l) { return rs.filter(function (r) { return r.label === l; }).length; };
+    var totalSpend = keys.length ? keys.reduce(function (a, k) { return a + spend[k]; }, 0) : null;
+    var paid = results.filter(function (r) { return keys.indexOf(srcKey(r)) !== -1; });
+    var paidReal = count(paid, 'Looks real'), paidUnclear = count(paid, 'Unclear');
+    return {
+      total: results.length, real: count(results, 'Looks real'), unclear: count(results, 'Unclear'), fake: count(results, 'Likely fake'),
+      spend: totalSpend, paid: paid.length, paid_real: paidReal,
+      per_inquiry: totalSpend !== null && paid.length ? totalSpend / paid.length : null,
+      per_real: totalSpend !== null && paidReal ? totalSpend / paidReal : null,
+      per_real_if_unclear_real: totalSpend !== null && paidUnclear ? totalSpend / (paidReal + paidUnclear) : null
+    };
+  }
+  function costTable(results, spend) {
+    spend = spend || {};
+    var set = {};
+    results.forEach(function (r) { set[srcKey(r)] = 1; });
+    Object.keys(spend).forEach(function (k) { set[k] = 1; });
+    return Object.keys(set).sort().map(function (source) {
+      var rs = results.filter(function (r) { return srcKey(r) === source; });
+      var real = rs.filter(function (r) { return r.label === 'Looks real'; }).length;
+      var unclear = rs.filter(function (r) { return r.label === 'Unclear'; }).length;
+      var fake = rs.filter(function (r) { return r.label === 'Likely fake'; }).length;
+      var cost = has(spend, source) ? spend[source] : null;
+      return {
+        source: source, total: rs.length, real: real, unclear: unclear, fake: fake, spend: cost,
+        per_inquiry: cost !== null && rs.length ? cost / rs.length : null,
+        per_real: cost !== null && real ? cost / real : null,
+        per_real_if_unclear_real: cost !== null && (real + unclear) ? cost / (real + unclear) : null
+      };
+    });
+  }
+  function money(x) {
+    if (x === null || x === undefined) return 'n/a';
+    var s = x.toFixed(2).split('.');
+    return '$' + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + s[1];
+  }
+  function money0(x) {
+    if (x === null || x === undefined) return 'n/a';
+    return Number.isInteger(x) ? '$' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : money(x);
+  }
+
+  root.CullScorer = {
+    RUBRIC: RUBRIC, FAKE_AT: FAKE_AT, REAL_AT: REAL_AT, MONTHS: MONTHS, FIELDS: FIELDS,
+    parse: parse, score: score, summary: summary, costTable: costTable,
+    money: money, money0: money0, parseDate: parseDate, parseReceived: parseReceived, canonSource: canonSource
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+/* CULL-SCORER:END */
+</script>
+
+<script>
+/* In-browser audit. Renders the same report markup as demo/score.py (render_report_body).
+   Nothing here makes a network request; the page's Content-Security-Policy forbids it anyway. */
+(function () {
+  'use strict';
+  var C = window.CullScorer;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('audit-form'), paste = $('paste'), file = $('file'), status = $('status'), result = $('result');
+  var SAMPLE = ($('sample-csv').textContent || '').replace(/^\s+/, '');
+  var forceCsv = false, state = null;
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c];
+    });
+  }
+
+  var VERDICT = { 'Looks real': 'real', 'Unclear': 'check', 'Likely fake': 'fake' };
+  var GROUP_TITLE = { 'Looks real': 'Circled: looks real', 'Unclear': 'Question mark: unclear', 'Likely fake': 'Crossed out: likely fake' };
+  var GROUP_NOTE = {
+    'Looks real': 'Reply to these first.',
+    'Unclear': 'Worth a quick personal check before you spend time on a reply.',
+    'Likely fake': 'Each one shows the signs that put it here. A real couple can trip a sign, so skim before you delete.'
+  };
+  var RING = 'M14 40 C 8 18, 36 5, 60 6 C 86 8, 98 24, 94 42 C 89 60, 56 68, 30 63 C 10 58, 3 44, 10 28 C 14 20, 22 14, 30 11';
+  var MARK = {
+    real: '<svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + RING + '" vector-effect="non-scaling-stroke"/></svg>',
+    fake: '<svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 8 C 35 26, 62 46, 92 64 M 90 6 C 62 26, 36 46, 8 63" vector-effect="non-scaling-stroke"/></svg>',
+    check: '<svg class="mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M78 20 C 78 10, 94 8, 94 19 C 94 27, 86 28, 86 35 M 86 43 L 86 44" vector-effect="non-scaling-stroke"/></svg>'
+  };
+  var ICON = {
+    real: '<svg class="ico" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><ellipse cx="13" cy="11" rx="11" ry="8.5" transform="rotate(-8 13 11)"/></svg>',
+    check: '<svg class="ico" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><path d="M8 7 C 8 2, 18 1, 18 7 C 18 11, 13 11, 13 15 M13 19.5 L13 20"/></svg>',
+    fake: '<svg class="ico" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><path d="M4 3 L 22 19 M 22 3 L 4 19"/></svg>'
+  };
+  var STRIKE = '<svg class="strike" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 14 C 30 9, 60 7, 98 4" vector-effect="non-scaling-stroke"/></svg>';
+  var RING_BIG = '<svg class="ring" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + RING + '" vector-effect="non-scaling-stroke"/></svg>';
+  var SHORT = { 'The Knot': 'Knot', 'WeddingWire': 'WeddingWire', 'Website form': 'Website', 'Unknown': 'Not given', 'Here Comes The Guide': 'HCTG' };
+
+  function platformShort(s) { s = s || 'Unknown'; return SHORT[s] || s; }
+  function platformName(s) { return (s || 'Unknown') === 'Unknown' ? 'Platform not given' : s; }
+  function shortName(n) {
+    n = (n || '').trim();
+    if (!n) return 'No name';
+    var p = n.split(/\s+/);
+    if (p.length > 2) return n.replace(/ and /, ' & ').split(/\s+/).slice(0, 3).join(' ');
+    if (p.length === 2) return p[0] + ' ' + p[1][0] + '.';
+    return p[0];
+  }
+  function shortDate(s) { var d = C.parseDate(s); return d ? C.MONTHS[d.m - 1].slice(0, 3) + ' ' + d.d + ', ' + d.y : null; }
+  function frameNo(r, i) { var id = String(r.id); return id.length <= 4 ? id : String(i + 1); }
+  function reasonItems(r) {
+    var out = r.signals.map(function (s) {
+      var w = (s.weight > 0 ? '+' : '−') + Math.abs(s.weight);
+      return '<li><span class="w' + (s.weight > 0 ? '' : ' neg') + '">' + w + '</span><span>' + esc(s.label) + (s.detail ? ': ' + esc(s.detail) : '') + '</span></li>';
+    }).join('');
+    return out || '<li><span class="w neg">0</span><span>No warning signs</span></li>';
+  }
+  function groupOrder(results, label) {
+    var g = [];
+    results.forEach(function (r, i) { if (r.label === label) g.push([i, r]); });
+    var rev = label === 'Likely fake';
+    return g.sort(function (a, b) {
+      var sa = rev ? -a[1].score : a[1].score, sb = rev ? -b[1].score : b[1].score;
+      if (sa !== sb) return sa - sb;
+      return a[1].received_at < b[1].received_at ? -1 : a[1].received_at > b[1].received_at ? 1 : 0;
+    });
+  }
+
+  function renderReport(results, spend, o) {
+    var s = C.summary(results, spend), hasSpend = Object.keys(spend).length > 0, h = [];
+    var states = o.states.slice().sort().join(', ') || 'all areas';
+    h.push('<div class="au-head"><span>Roll ' + s.total + ' · ' + esc(o.title) + '</span><span>' + esc(o.vendorLabel) + ' · ' + esc(o.category) + ' · ' + esc(states) + '</span><span>' + esc(o.period) + '</span></div>');
+    if (o.sample) h.push('<p class="sample">Sample data. Every inquiry, name, email and phone number here is invented to show what an audit looks like. The vendor, Dana Reyes Photography, is fictional.</p>');
+    var counts = '<ul class="count" aria-label="Results">' +
+      '<li>' + ICON.real + '<b>' + s.real + '</b><span>look real</span></li>' +
+      '<li>' + ICON.check + '<b>' + s.unclear + '</b><span>unclear, worth a quick check</span></li>' +
+      '<li>' + ICON.fake + '<b>' + s.fake + '</b><span>likely fake</span></li></ul>';
+    if (hasSpend) {
+      var alt = s.per_real_if_unclear_real !== null ? ' (' + C.money(s.per_real_if_unclear_real) + ' if every unclear one is real)' : '';
+      h.push('<div class="big">' +
+        '<div class="num"><span class="k">What the platforms quote</span><span class="v dim">' + C.money(s.per_inquiry) + STRIKE + '</span><span class="s">per inquiry: ' + C.money0(s.spend) + ' ÷ ' + s.paid + '</span></div>' +
+        '<div class="num"><span class="k">What a real lead cost you</span><span class="v">' + C.money(s.per_real) + (s.per_real !== null ? RING_BIG : '') + '</span><span class="s">per real lead: ' + C.money0(s.spend) + ' ÷ ' + s.paid_real + alt + '</span></div>' +
+        counts + '</div>');
+    } else {
+      h.push('<div class="big">' +
+        '<div class="num"><span class="k">What the platforms quote</span><span class="v empty">Add your spend</span><span class="s">Enter what you paid above to see the cost per inquiry.</span></div>' +
+        '<div class="num"><span class="k">What a real lead cost you</span><span class="v empty">Add your spend</span><span class="s">Your listing fee divided by the inquiries that look real.</span></div>' +
+        counts + '</div>');
+    }
+    var unl = results.filter(function (r) { return r.labelled === false; }).length;
+    if (unl) h.push('<p class="au-note">' + (unl > 1 ? unl + ' of these were' : 'One of these was') + ' pasted as a plain message with no form fields, so the missing-details and no-contact checks were skipped for ' + (unl > 1 ? 'them' : 'it') + '.</p>');
+    h.push('<figure class="sheet" aria-labelledby="sheet-cap"><div class="edge"><span id="sheet-cap">All ' + s.total + ' inquiries, in order of arrival</span><span aria-hidden="true">Cull ' + s.total + '</span></div><ol class="frames">');
+    results.forEach(function (r, i) {
+      var v = VERDICT[r.label], no = frameNo(r, i);
+      h.push('<li class="fr"><a href="#q' + esc(no) + '"><span class="sr">Frame ' + esc(no) + ', ' + esc(r.name || 'no name') + ': ' + esc(r.label) + '</span></a>' +
+        '<span class="who" aria-hidden="true">' + esc(platformShort(r.source)) + '</span><span class="nm" aria-hidden="true">' + esc(shortName(r.name)) + '</span>' +
+        '<span class="dt" aria-hidden="true">' + esc(shortDate(r.wedding_date) || 'No date') + '</span>' + MARK[v] + '<span class="no" aria-hidden="true">' + esc(no) + 'A</span></li>');
+    });
+    h.push('</ol><div class="edge b" aria-hidden="true"><span>&#9675; looks real</span><span>? unclear</span><span>&#10005; likely fake</span></div></figure>');
+
+    var hide = hasSpend ? ' hide' : '';
+    h.push('<div class="plat-wrap" role="region" aria-label="By platform" tabindex="0"><table class="plat"><caption>By platform</caption><thead><tr><th scope="col">Platform</th><th scope="col" class="r">Inquiries</th><th scope="col" class="r">Real</th><th scope="col" class="r' + hide + '">Unclear</th><th scope="col" class="r' + hide + '">Likely fake</th>');
+    if (hasSpend) h.push('<th scope="col" class="r hide">Spend</th><th scope="col" class="r hide">Per inquiry</th><th scope="col" class="r">Per real lead</th>');
+    h.push('</tr></thead><tbody>');
+    C.costTable(results, spend).forEach(function (c) {
+      h.push('<tr><th scope="row">' + esc(platformName(c.source)) + '</th><td class="r">' + c.total + '</td><td class="r">' + c.real + '</td><td class="r' + hide + '">' + c.unclear + '</td><td class="r' + hide + '">' + c.fake + '</td>');
+      if (hasSpend) {
+        var pr = '<b>' + C.money(c.per_real) + '</b>';
+        if (c.unclear && c.per_real_if_unclear_real !== null && c.spend !== null) pr += '<small>' + C.money(c.per_real_if_unclear_real) + ' if unclear are real</small>';
+        h.push('<td class="r hide">' + C.money(c.spend) + '</td><td class="r hide">' + C.money(c.per_inquiry) + '</td><td class="r">' + pr + '</td>');
+      }
+      h.push('</tr>');
+    });
+    h.push('</tbody></table></div>');
+
+    ['Looks real', 'Unclear', 'Likely fake'].forEach(function (label) {
+      var g = groupOrder(results, label);
+      if (!g.length) return;
+      var v = VERDICT[label];
+      h.push('<section class="group" aria-labelledby="g-' + v + '"><h2 id="g-' + v + '">' + ICON[v] + esc(GROUP_TITLE[label]) + ' (' + g.length + ')</h2><p>' + esc(GROUP_NOTE[label]) + '</p><div class="cards">');
+      g.forEach(function (t) {
+        var i = t[0], r = t[1], no = frameNo(r, i);
+        var meta = [platformName(r.source), 'wedding ' + (shortDate(r.wedding_date) || r.wedding_date || 'date not given')];
+        if (r.received_at) meta.push('received ' + r.received_at);
+        h.push('<article class="nt" id="q' + esc(no) + '"><div class="h"><span>Frame ' + esc(no) + 'A · score ' + (r.score > 0 ? '+' : '') + r.score + '</span><b>' + esc(r.label) + '</b></div>' +
+          '<h3>' + esc(r.name || 'No name given') + '</h3><p class="m">' + esc(meta.join(' · ')) + '</p><ul>' + reasonItems(r) + '</ul>' +
+          '<details><summary>Read the message</summary><blockquote>' + esc(r.message || '(no message)') + '</blockquote></details></article>');
+      });
+      h.push('</div></section>');
+    });
+    h.push('<div class="fine"><ul>' +
+      '<li>This is a screening score built from public warning signs. It is not proof that any inquiry is fake, and a real couple can trip a sign.</li>' +
+      "<li>If you ask a platform for credit, describe the problem in the platform's own terms (duplicate, unreachable contact, wrong service, outside your area). Don't call a person a fake.</li>" +
+      '<li>Cost per real lead counts only the platforms you entered a spend for. It does not tell you how many leads became bookings.</li>' +
+      '</ul></div>');
+    return h.join('');
+  }
+
+  function period(results) {
+    var ds = results.map(function (r) { return C.parseReceived(r.received_at); }).filter(Boolean);
+    if (!ds.length) return results.length + ' pasted inquiries';
+    ds.sort(function (a, b) { return a.n - b.n; });
+    var a = ds[0], b = ds[ds.length - 1], M = function (d) { return C.MONTHS[d.m - 1].slice(0, 3); };
+    if (a.n === b.n) return a.d + ' ' + M(a) + ' ' + a.y;
+    return a.d + ' ' + M(a) + (a.y !== b.y ? ' ' + a.y : '') + ' to ' + b.d + ' ' + M(b) + ' ' + b.y;
+  }
+  function parseMoney(v) {
+    v = (v || '').replace(/[$,\s]/g, '');
+    if (!v) return null;
+    var n = Number(v);
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+
+  function draw() {
+    var spend = {};
+    state.sources.forEach(function (src, i) {
+      var el = $('spend-' + i);
+      var n = el ? parseMoney(el.value) : null;
+      if (n !== null) spend[src] = n;
+    });
+    $('report-body').innerHTML = renderReport(state.results, spend, state.opts);
+  }
+
+  function run() {
+    var raw = paste.value;
+    if (!raw.trim()) { setStatus('Paste some inquiries first, or try the sample.', true); paste.focus(); return; }
+    var rows = C.parse(raw, forceCsv);
+    if (!rows.length) { setStatus("I couldn't find any inquiries in that. See “What can I paste?” below the box.", true); return; }
+    var name = $('vname').value.trim(), cat = $('cat').value;
+    var states = $('states').value.toUpperCase().split(/[\s,;\/]+/).map(function (s) { return s.trim(); }).filter(function (s) { return /^[A-Z]{2}$/.test(s); });
+    states = states.filter(function (s, i) { return states.indexOf(s) === i; });
+    var results = C.score(rows, name, cat, states);
+    var isSample = raw === SAMPLE;
+    var seen = {}, sources = [];
+    results.forEach(function (r) { var k = r.source || 'Unknown'; if (!seen[k]) { seen[k] = 1; sources.push(k); } });
+    sources.sort();
+    var catLabel = { photographer: 'photographer', venue: 'venue', dj: 'DJ', planner: 'planner' }[cat];
+    state = {
+      results: results, sources: sources,
+      opts: {
+        title: 'Your lead audit', vendorLabel: isSample ? 'Dana Reyes Photography (fictional)' : (name || 'Your business'),
+        category: catLabel, states: states, period: period(results), sample: isSample
+      }
+    };
+    var preset = isSample ? { 'The Knot': '450', 'WeddingWire': '129' } : {};
+    var s = C.summary(results, {});
+    result.innerHTML =
+      '<div class="result-top"><h2 id="result-h" tabindex="-1">Your contact sheet</h2><div class="row no-print">' +
+      '<button type="button" class="btn ghost sm" id="print">Print or save as PDF</button>' +
+      '<button type="button" class="linkbtn" id="again">Check another batch</button></div></div>' +
+      '<div class="spend no-print"><h3>What did you pay for these inquiries?</h3><p>Enter what each platform cost you for the same stretch of time, usually one month. The numbers below update as you type.</p><div class="spend-grid">' +
+      state.sources.map(function (src, i) {
+        return '<div class="field" style="margin:0"><label for="spend-' + i + '">' + esc(platformName(src)) + '</label><div class="money"><span aria-hidden="true">$</span>' +
+          '<input class="input" id="spend-' + i + '" inputmode="decimal" autocomplete="off" placeholder="0" value="' + esc(preset[src] || '') + '"></div></div>';
+      }).join('') + '</div></div>' +
+      '<div id="report-body" class="au" style="padding-top:28px"></div>' +
+      '<aside class="offer no-print" aria-labelledby="offer-h"><div class="edge" aria-hidden="true"><span>Cull · founding members</span><span>20 places</span></div>' +
+      '<div><h3 id="offer-h">Want this on every new inquiry, with a first reply drafted for the real ones?</h3>' +
+      '<p>Forward new inquiries as they land and get each one marked with the reasons, plus a short first reply for the real couples, ready for you to edit and send. Month to month, with a full refund in your first 30 days. <a class="more" href="#founding">How it works</a></p></div>' +
+      '<a class="btn" href="{{STRIPE_PAYMENT_LINK}}">Founding member, $39/month</a></aside>';
+    state.sources.forEach(function (_, i) { $('spend-' + i).addEventListener('input', draw); });
+    $('print').addEventListener('click', function () { window.print(); });
+    $('again').addEventListener('click', function () {
+      result.innerHTML = ''; state = null; paste.value = ''; forceCsv = false; setStatus('');
+      paste.focus();
+    });
+    draw();
+    setStatus('Checked ' + s.total + (s.total === 1 ? ' inquiry: ' : ' inquiries: ') + s.real + (s.real === 1 ? ' looks real, ' : ' look real, ') + s.unclear + ' unclear, ' + s.fake + ' likely fake.');
+    var head = $('result-h');
+    result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    head.focus({ preventScroll: true });
+  }
+
+  function setStatus(msg, err) { status.textContent = msg; status.className = 'status' + (err ? ' err' : ''); }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  paste.addEventListener('input', function () { forceCsv = false; });
+  $('try-sample').addEventListener('click', function () {
+    paste.value = SAMPLE; forceCsv = false;
+    $('vname').value = 'Dana'; $('cat').value = 'photographer'; $('states').value = 'OH';
+    run();
+  });
+  function readFile(f) {
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { setStatus('That file is over 5 MB. Export a shorter date range and try again.', true); return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      paste.value = String(rd.result || '');
+      forceCsv = /\.(csv|tsv)$/i.test(f.name);
+      setStatus('Loaded ' + f.name + '. Nothing was uploaded; the file was read on your device.');
+      run();
+    };
+    rd.onerror = function () { setStatus("That file couldn't be read. Try copying its contents into the box instead.", true); };
+    rd.readAsText(f);
+  }
+  file.addEventListener('change', function () { readFile(file.files && file.files[0]); file.value = ''; });
+  paste.addEventListener('dragover', function (e) { e.preventDefault(); paste.classList.add('drag'); });
+  paste.addEventListener('dragleave', function () { paste.classList.remove('drag'); });
+  paste.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    paste.classList.remove('drag');
+    if (f) { e.preventDefault(); readFile(f); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cull Directions</title>
+<meta name="description" content="Three visual directions for Cull, the wedding lead checker, applied to the landing page, the sample lead audit and the first outreach email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=DM+Mono:wght@400;500&family=Permanent+Marker&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Libre+Franklin:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- page chrome tokens ---------- */
+:root{
+  color-scheme: light;
+  --pg-bg:#FFFFFF; --pg-tint:#F4F4F1; --pg-ink:#151515; --pg-ink2:#595959; --pg-rule:#E1E1DC; --pg-hi:#151515; --pg-hi-ink:#FFFFFF;
+  --mail-bg:#FFFFFF; --mail-ink:#1F1F1F; --mail-ink2:#5F6368; --mail-rule:#E3E3E3; --mail-side:#F6F6F4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --pg-bg:#101010; --pg-tint:#191919; --pg-ink:#ECECEA; --pg-ink2:#A4A4A0; --pg-rule:#2C2C2A; --pg-hi:#ECECEA; --pg-hi-ink:#101010;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --pg-bg:#101010; --pg-tint:#191919; --pg-ink:#ECECEA; --pg-ink2:#A4A4A0; --pg-rule:#2C2C2A; --pg-hi:#ECECEA; --pg-hi-ink:#101010;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pg-bg);color:var(--pg-ink);font:16px/1.55 'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+.wrap{max-width:1272px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--pg-rule)}
+.top b{font-weight:600}
+.toggle{display:flex;gap:6px}
+.toggle button{font:500 13px 'Instrument Sans',sans-serif;background:transparent;color:var(--pg-ink);border:1px solid var(--pg-rule);border-radius:4px;padding:6px 10px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--pg-hi);color:var(--pg-hi-ink);border-color:var(--pg-hi)}
+.intro{padding:40px 0 8px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.intro h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.intro p{color:var(--pg-ink2);margin:0 0 12px;max-width:62ch}
+.rec{border-left:3px solid var(--pg-ink);padding:2px 0 2px 20px}
+.rec h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--pg-ink2);font-weight:600}
+.rec p{color:var(--pg-ink)}
+.jump{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.jump li{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:15px}
+.jump b{font-weight:600}
+.jump .L{font-weight:600;display:inline-grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--pg-ink);border-radius:50%;font-size:13px}
+.dir-head{margin:88px 0 20px;padding-top:24px;border-top:2px solid var(--pg-ink);display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:start}
+.dir-head .big{font-size:72px;line-height:.85;font-weight:600;letter-spacing:-.04em}
+.dir-head h2{font-size:clamp(26px,3.6vw,36px);margin:0;letter-spacing:-.015em;font-weight:600;line-height:1.1}
+.dir-head .one{margin:6px 0 0;font-size:18px;color:var(--pg-ink)}
+.dir-head .why{margin:10px 0 0;color:var(--pg-ink2);max-width:80ch}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 8px}
+.spec .box{border:1px solid var(--pg-rule);padding:16px;min-width:0}
+.spec .box.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
+.spec .box.wide h3{grid-column:1/-1}
+.spec .pal{min-width:0}
+.spec h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pg-ink2);margin:0 0 10px;font-weight:600}
+.spec p,.spec li{font-size:14px;margin:0 0 8px}
+.spec ul{margin:0;padding-left:18px}
+.sw-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sw{width:64px;font:500 10px/1.25 'DM Mono',ui-monospace,monospace;color:var(--pg-ink2);word-break:break-all}
+.sw i{display:block;height:30px;border:1px solid var(--pg-rule);margin-bottom:3px}
+.sw-l{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--pg-ink2);margin:4px 0 6px}
+.scale{display:grid;gap:6px}
+.scale div{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;font-size:12px;color:var(--pg-ink2)}
+.scale span:last-child{color:var(--pg-ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pg-ink2);font-weight:600;margin:36px 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lbl em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0}
+.verdict{margin:96px 0 0;padding:24px 0;border-top:2px solid var(--pg-ink)}
+.verdict h2{margin:0 0 12px;font-size:28px;letter-spacing:-.01em}
+.verdict ol{padding-left:20px;color:var(--pg-ink2);max-width:82ch}
+.verdict li{margin-bottom:8px}
+.verdict li b{color:var(--pg-ink)}
+footer.pg{padding:28px 0 56px;color:var(--pg-ink2);font-size:13px;border-top:1px solid var(--pg-rule);margin-top:48px}
+
+/* frames */
+.browser{border:1px solid var(--pg-rule);border-radius:10px;overflow:hidden;background:var(--pg-tint)}
+.browser .bar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--pg-rule)}
+.browser .dots{display:flex;gap:6px}
+.browser .dots i{width:10px;height:10px;border-radius:50%;background:var(--pg-rule);display:block}
+.browser .url{flex:1;max-width:420px;margin:0 auto;font:500 12px 'DM Mono',monospace;color:var(--pg-ink2);background:var(--pg-bg);border:1px solid var(--pg-rule);border-radius:6px;padding:4px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:24px;justify-content:space-between}
+.phones.two{grid-template-columns:minmax(0,1fr) minmax(0,390px)}
+.phone{width:100%;max-width:390px;border:1px solid var(--pg-rule);border-radius:30px;overflow:hidden;background:var(--pg-tint);padding:8px}
+.phone .scr{height:780px;overflow-y:auto;overflow-x:hidden;border-radius:23px;scrollbar-width:none}
+.phone .scr::-webkit-scrollbar{display:none}
+.cap{font-size:13px;color:var(--pg-ink2);margin:8px 2px 0}
+.cap b{color:var(--pg-ink);font-weight:600}
+@media (max-width:1240px){ .phones{grid-template-columns:repeat(2,minmax(0,390px));justify-content:start} }
+@media (max-width:900px){
+  .intro{grid-template-columns:minmax(0,1fr);gap:24px}
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .spec .box.wide{grid-template-columns:minmax(0,1fr)}
+  .phones,.phones.two{grid-template-columns:minmax(0,1fr)}
+  .phones > div{width:100%;max-width:390px;margin:0 auto}
+  .phones.two > div:first-child{max-width:none}
+}
+@media (max-width:560px){ .dir-head .big{font-size:52px} .dir-head{gap:4px 14px} }
+
+/* every mock is its own container */
+.mk{container-type:inline-size;background:var(--bg);color:var(--ink);min-width:0;overflow:hidden}
+
+/* =========================================================
+   A  CONTACT SHEET
+   ========================================================= */
+.dA{font-family:'Archivo',system-ui,sans-serif;font-stretch:100%}
+.dA .mono{font-family:'DM Mono',ui-monospace,monospace}
+.a-pad{padding:0 clamp(16px,4cqi,56px)}
+.a-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4cqi,56px);border-bottom:1px solid var(--rule)}
+.a-logo{font-weight:800;font-stretch:118%;font-size:20px;letter-spacing:-.01em;position:relative;padding:2px 6px}
+.a-logo svg{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:calc(100% + 12px);color:var(--mark);overflow:visible}
+.a-links{display:flex;gap:22px;font:500 12px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.a-btn{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--btn);color:var(--btnink);border:1.5px solid var(--btn);border-radius:2px;padding:14px 18px;text-decoration:none;white-space:nowrap}
+.a-btn.sm{padding:9px 12px;font-size:12px}
+.a-btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.a-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4cqi,56px);padding:clamp(28px,6cqi,72px) clamp(16px,4cqi,56px);align-items:center}
+.a-eye{font:500 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px}
+.a-h1{font-weight:800;font-stretch:112%;font-size:clamp(34px,5.1cqi,66px);line-height:.98;letter-spacing:-.025em;margin:0 0 20px}
+.a-h1 .ring{position:relative;white-space:nowrap}
+.a-h1 .ring svg{position:absolute;left:-10px;right:-12px;top:-6px;bottom:-10px;width:calc(100% + 22px);height:calc(100% + 16px);color:var(--mark);overflow:visible;pointer-events:none}
+.a-sub{font-size:clamp(16px,1.5cqi,18px);line-height:1.55;color:var(--ink);margin:0 0 10px;max-width:46ch}
+.a-sub2{font-size:16px;margin:0 0 26px;color:var(--ink2)}
+.a-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.a-ind{font:400 12px/1.5 'DM Mono',monospace;color:var(--ink2);margin:22px 0 0;max-width:52ch}
+/* film strip */
+.a-strip{background:var(--film);padding:22px 14px;position:relative;border-radius:2px}
+.a-strip::before,.a-strip::after{content:"";position:absolute;left:10px;right:10px;height:7px;background:repeating-linear-gradient(90deg,var(--hole) 0 9px,transparent 9px 20px);opacity:.92}
+.a-strip::before{top:7px}.a-strip::after{bottom:7px}
+.a-edge{font:500 9.5px 'DM Mono',monospace;letter-spacing:.12em;color:var(--edge);text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;padding:0 4px;white-space:nowrap;overflow:hidden}
+.a-edge.b{margin-top:6px}.a-edge.t{margin-bottom:6px}
+.a-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 8px}
+.a-fr{position:relative;background:var(--frame);color:var(--ink);aspect-ratio:3/2.15;padding:9px 10px 8px;display:flex;flex-direction:column;min-width:0}
+.a-fr .who{font:500 10px 'DM Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between;gap:6px}
+.a-fr .msg{font:400 11.5px/1.35 'Archivo',sans-serif;margin-top:5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.a-fr .no{position:absolute;bottom:-15px;left:2px;font:500 9px 'DM Mono',monospace;color:var(--edge);letter-spacing:.08em}
+.a-mark{position:absolute;inset:-6px;color:var(--mark);pointer-events:none;overflow:visible;width:calc(100% + 12px);height:calc(100% + 12px)}
+.a-note{position:absolute;font-family:'Permanent Marker',cursive;color:var(--mark);font-size:clamp(14px,1.6cqi,19px);line-height:1;white-space:nowrap;transform:rotate(-6deg);z-index:2}
+.a-sheetwrap{position:relative;padding:18px 0 26px}
+/* sections */
+.a-sec{padding:clamp(36px,6cqi,72px) clamp(16px,4cqi,56px);border-top:1px solid var(--rule)}
+.a-h2{font-weight:800;font-stretch:112%;font-size:clamp(26px,3.2cqi,40px);line-height:1.04;letter-spacing:-.02em;margin:0 0 8px}
+.a-kick{font:500 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 12px}
+.a-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.a-step{background:var(--card);border:1px solid var(--rule);padding:20px 20px 22px;position:relative;min-width:0}
+.a-step .n{font:500 11px 'DM Mono',monospace;color:var(--mark);letter-spacing:.1em;display:block;margin-bottom:28px}
+.a-step h3{font-weight:700;font-stretch:108%;font-size:19px;line-height:1.2;margin:0 0 8px}
+.a-step p{font-size:15px;line-height:1.5;margin:0;color:var(--ink2)}
+.a-rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.a-chip{font:400 12px 'DM Mono',monospace;border:1px solid var(--rule);padding:5px 8px;color:var(--ink);background:var(--bg)}
+.a-chip b{color:var(--mark);font-weight:500}
+/* envelope pricing */
+.a-env{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4cqi,48px);align-items:start;margin-top:24px}
+.a-envcard{background:var(--card);border:1.5px solid var(--ink);position:relative}
+.a-envcard .flap{border-bottom:1.5px dashed var(--ink);padding:12px 18px;display:flex;justify-content:space-between;font:500 11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.a-envcard .body{padding:18px}
+.a-price{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.a-price b{font-weight:800;font-stretch:115%;font-size:56px;letter-spacing:-.03em;line-height:1}
+.a-price span{font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.a-tick{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:9px}
+.a-tick li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14.5px;line-height:1.45}
+.a-tick li i{width:16px;height:16px;border:1.5px solid var(--ink);margin-top:2px;position:relative}
+.a-tick li i::after{content:"";position:absolute;left:3px;top:-4px;width:7px;height:13px;border:solid var(--mark);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.a-terms{font-size:14.5px;line-height:1.55;color:var(--ink2);margin:0}
+.a-terms p{margin:0 0 10px}
+.a-terms b{color:var(--ink);font-weight:600}
+.a-foot{padding:22px clamp(16px,4cqi,56px);border-top:1px solid var(--rule);font:400 11.5px 'DM Mono',monospace;color:var(--ink2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* field (form) */
+.a-field{display:grid;gap:6px;margin-bottom:12px}
+.a-field label{font:500 11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.a-field input{font:400 15px 'Archivo',sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:11px 12px}
+/* audit (proof sheet) */
+.a-au{padding:clamp(18px,4cqi,48px)}
+.a-auhead{background:var(--film);color:var(--edge);font:500 10.5px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.a-sample{font:400 12px/1.5 'DM Mono',monospace;color:var(--ink2);border:1px dashed var(--ink2);padding:8px 12px;margin:14px 0 0}
+.a-big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(14px,3cqi,36px);margin:28px 0 8px;align-items:end}
+.a-num{position:relative}
+.a-num .k{font:500 11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:8px}
+.a-num .v{font-weight:800;font-stretch:115%;font-size:clamp(42px,7cqi,84px);line-height:.95;letter-spacing:-.035em;position:relative;display:inline-block}
+.a-num .v.dim{color:var(--ink2)}
+.a-num .s{font-size:14px;color:var(--ink2);display:block;margin-top:10px}
+.a-strike{position:absolute;left:-4%;top:46%;width:108%;height:24px;color:var(--mark);overflow:visible}
+.a-count{display:grid;gap:8px}
+.a-count div{display:grid;grid-template-columns:30px 40px 1fr;align-items:center;gap:8px;font-size:15px}
+.a-count b{font-weight:800;font-stretch:112%;font-size:24px}
+.a-count svg{width:26px;height:22px;color:var(--mark);overflow:visible}
+.a-contact{margin-top:30px}
+.a-contact .a-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:18px 8px}
+.a-contact .a-fr{aspect-ratio:3/2.4;padding:6px 6px 5px}
+.a-contact .a-fr .who{font-size:8.5px}
+.a-contact .a-fr .nm{font:600 11px/1.15 'Archivo',sans-serif;margin-top:auto}
+.a-contact .a-fr .dt{font:400 9px 'DM Mono',monospace;color:var(--ink2);margin-top:2px}
+.a-plat{width:100%;border-collapse:collapse;margin-top:28px;font-size:14px}
+.a-plat th{font:500 10.5px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:8px 8px 8px 0;border-bottom:1.5px solid var(--ink);font-weight:500}
+.a-plat td{padding:10px 8px 10px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.a-plat td.r,.a-plat th.r{text-align:right}
+.a-plat td b{font-weight:700}
+.a-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.a-nt{border:1px solid var(--rule);background:var(--card);padding:14px;min-width:0}
+.a-nt .h{display:flex;justify-content:space-between;gap:8px;font:500 10.5px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.a-nt .h b{color:var(--mark);font-weight:500}
+.a-nt q{display:block;font-size:14px;line-height:1.45;margin:10px 0;quotes:none}
+.a-nt ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.a-nt li{font:400 11.5px/1.4 'DM Mono',monospace;color:var(--ink)}
+.a-nt li b{color:var(--mark);font-weight:500}
+.a-draft{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3cqi,32px);align-items:start}
+.a-draft .a-mailbox{background:var(--card);border:1.5px solid var(--ink);padding:16px 18px;font-size:14.5px;line-height:1.55}
+.a-draft .a-mailbox p{margin:0 0 10px}
+.a-draft .a-mailbox .meta{font:500 10.5px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.a-fine{font:400 11.5px/1.55 'DM Mono',monospace;color:var(--ink2);margin-top:26px;border-top:1px solid var(--rule);padding-top:14px}
+@container (max-width:700px){
+  .a-links{display:none}
+  .a-hero{grid-template-columns:minmax(0,1fr);padding-top:28px}
+  .a-steps{grid-template-columns:minmax(0,1fr)}
+  .a-env{grid-template-columns:minmax(0,1fr)}
+  .a-big{grid-template-columns:1fr 1fr}
+  .a-big .a-count{grid-column:1/-1}
+  .a-contact .a-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .a-auhead span:nth-child(2){display:none}
+  .a-notes{grid-template-columns:minmax(0,1fr)}
+  .a-draft{grid-template-columns:minmax(0,1fr)}
+  .a-plat .hide{display:none}
+  .a-btn{padding:13px 14px}
+  .a-strip{padding:20px 10px}
+  .a-grid{gap:16px 6px}
+}
+@container (max-width:420px){
+  .a-hero .a-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-hero .a-grid .a-fr:nth-child(n+5){display:none}
+  .a-ctas .a-btn{flex:1 1 100%;justify-content:center}
+  .a-big{grid-template-columns:minmax(0,1fr)}
+  .a-num .v{font-size:56px}
+  .a-edge span:nth-child(n+3){display:none}
+  .a-hero .a-edge span:nth-child(2){display:none}
+  .a-contact .a-edge.t span:nth-child(2){display:none}
+  .a-edge span{overflow:hidden;text-overflow:ellipsis}
+  .a-contact .a-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .a-contact .a-fr .nm{font-size:13px}
+  .a-contact .a-fr .who{font-size:9.5px}
+  .a-contact .a-fr .dt{font-size:10px}
+}
+
+/* =========================================================
+   B  REGRETS ONLY (the invitation suite)
+   ========================================================= */
+.dB{font-family:'Jost',system-ui,sans-serif;font-variant-numeric:lining-nums}
+.dB .serif{font-family:'Cormorant Garamond',Garamond,'Times New Roman',serif}
+.b-caps{font:500 11.5px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.b-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px clamp(16px,4cqi,56px);gap:12px}
+.b-nav .l{display:flex;gap:26px}
+.b-nav .r{display:flex;justify-content:flex-end}
+.b-logo{font:italic 500 30px/1 'Cormorant Garamond',serif;letter-spacing:.01em;text-align:center}
+.b-btn{display:inline-flex;align-items:center;justify-content:center;font:500 12px/1 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;background:var(--btn);color:var(--btnink);border:1px solid var(--btn);padding:16px 26px;text-decoration:none;white-space:nowrap;outline:1px solid var(--btn);outline-offset:3px}
+.b-btn.sm{padding:10px 14px;font-size:11px;outline:none}
+.b-btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);outline:none}
+.b-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5cqi,72px);padding:clamp(24px,5cqi,64px) clamp(16px,4cqi,56px) clamp(40px,7cqi,88px);align-items:center}
+.b-rule{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.b-rule::before,.b-rule::after{content:"";height:1px;background:var(--foil);flex:0 0 36px}
+.b-h1{font:500 clamp(38px,5.6cqi,72px)/1.02 'Cormorant Garamond',serif;letter-spacing:-.01em;margin:0 0 22px}
+.b-h1 em{font-style:italic;color:var(--ink)}
+.b-sub{font-size:clamp(16px,1.5cqi,18px);line-height:1.65;margin:0 0 10px;max-width:44ch;font-weight:400}
+.b-sub2{margin:0 0 30px;color:var(--ink2)}
+.b-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.b-ind{font-size:13px;color:var(--ink2);margin:26px 0 0;max-width:46ch;line-height:1.55}
+/* suite flat lay */
+.b-lay{position:relative;padding-bottom:12px}
+.b-card{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(30,25,15,.35);position:relative}
+.b-card.main{position:relative;z-index:2;width:70%;margin-top:196px;padding:14px}
+.b-card .in{border:1px solid var(--foil);outline:1px solid var(--foil);outline-offset:-6px;padding:30px 26px;text-align:center}
+.b-card .ttl{font:italic 500 26px/1.1 'Cormorant Garamond',serif;margin:8px 0 4px}
+.b-card .for{font-size:13px;color:var(--ink2);margin:0 0 18px}
+.b-card .num{font:500 clamp(54px,8cqi,96px)/.95 'Cormorant Garamond',serif;letter-spacing:-.02em;margin:6px 0 2px}
+.b-card .num small{font-size:.5em}
+.b-card .per{font:italic 400 20px 'Cormorant Garamond',serif;margin:0 0 14px}
+.b-card .vs{font-size:13px;color:var(--ink2);margin:0 0 18px}
+.b-orn{display:block;width:7px;height:7px;background:var(--foil);transform:rotate(45deg);margin:14px auto}
+.b-three{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);padding-top:14px}
+.b-three div{display:grid;gap:2px}
+.b-three b{font:500 32px/1 'Cormorant Garamond',serif}
+.b-three span{font:500 10px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.b-card.reply{position:absolute;z-index:3;right:0;top:0;width:44%;padding:12px;transform:rotate(3deg)}
+.b-card.reply .in{padding:18px 16px;text-align:left}
+.b-card.env{position:absolute;z-index:1;right:2%;top:30%;width:50%;height:46%;background:var(--env);transform:rotate(-4deg);box-shadow:0 18px 40px -26px rgba(30,25,15,.4)}
+.b-card.env::before{content:"";position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(to bottom right,transparent 49.6%,var(--rule) 50%,transparent 50.4%),linear-gradient(to bottom left,transparent 49.6%,var(--rule) 50%,transparent 50.4%);background-size:50% 100%;background-position:left top,right top;background-repeat:no-repeat}
+.b-seal{position:absolute;width:78px;height:78px;z-index:4;color:var(--wax)}
+.b-seal svg{width:100%;height:100%;display:block}
+.b-seal-hero{left:-18px;top:170px}
+.b-rc{display:grid;gap:7px;margin:12px 0 0}
+.b-rc div{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center;font-size:13.5px}
+.b-box{width:15px;height:15px;border:1px solid var(--ink);position:relative;display:inline-block}
+.b-box.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid var(--ink);border-width:0 1.6px 1.6px 0;transform:rotate(40deg)}
+.b-line{border-bottom:1px solid var(--ink2);font:italic 500 20px/1.2 'Cormorant Garamond',serif;padding:0 2px 2px;margin:6px 0 2px}
+/* sections */
+.b-sec{padding:clamp(48px,7cqi,96px) clamp(16px,4cqi,56px);text-align:center;border-top:1px solid var(--rule)}
+.b-h2{font:500 clamp(30px,4cqi,48px)/1.08 'Cormorant Garamond',serif;margin:0 0 10px}
+.b-h2 em{font-style:italic}
+.b-lede{max-width:56ch;margin:0 auto;color:var(--ink2);line-height:1.65}
+.b-prog{max-width:880px;margin:36px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--foil);border-bottom:1px solid var(--foil)}
+.b-prog > div{padding:28px 22px;min-width:0}
+.b-prog > div + div{border-left:1px solid var(--rule)}
+.b-prog .rn{font:italic 500 34px/1 'Cormorant Garamond',serif;color:var(--foil);display:block;margin-bottom:12px}
+.b-prog h3{font:500 12px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+.b-prog p{font-size:15px;line-height:1.6;margin:0;color:var(--ink2)}
+.b-menu{max-width:560px;margin:36px auto 0;background:var(--card);padding:14px}
+.b-menu .in{border:1px solid var(--foil);outline:1px solid var(--foil);outline-offset:-6px;padding:36px clamp(18px,4cqi,40px)}
+.b-menu .pr{font:500 64px/1 'Cormorant Garamond',serif;margin:10px 0 2px}
+.b-menu .pr small{font:italic 400 22px 'Cormorant Garamond',serif;color:var(--ink2)}
+.b-menu ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:0}
+.b-menu li{font-size:15px;line-height:1.55;padding:10px 0;color:var(--ink)}
+.b-menu li + li{border-top:1px solid var(--rule)}
+.b-menu .t{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:20px 0 0}
+.b-foot{padding:26px clamp(16px,4cqi,56px);text-align:center;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--rule)}
+.b-field{display:grid;gap:6px;margin-bottom:14px;text-align:left}
+.b-field label{font:500 10.5px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.b-field input{font:italic 500 20px 'Cormorant Garamond',serif;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--ink);padding:6px 2px}
+/* audit (suite) */
+.b-au{padding:clamp(20px,5cqi,64px) clamp(14px,4cqi,56px);display:grid;gap:28px}
+.b-au .b-card.main{width:auto;max-width:640px;margin:0 auto}
+.b-sampleline{text-align:center;font-size:12.5px;color:var(--ink2);max-width:62ch;margin:0 auto;line-height:1.6}
+.b-plat{max-width:640px;margin:0 auto;width:100%;border-collapse:collapse;font-size:14px}
+.b-plat caption{font:500 11px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px}
+.b-plat td,.b-plat th{padding:11px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.b-plat th{font:500 10px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.b-plat td:first-child,.b-plat th:first-child{text-align:left;font:italic 500 19px 'Cormorant Garamond',serif}
+.b-plat th:first-child{font:500 10px 'Jost',sans-serif}
+.b-replies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.b-rcard{background:var(--card);padding:10px;box-shadow:0 1px 0 var(--rule)}
+.b-rcard .in{border:1px solid var(--rule);padding:16px 16px 14px;height:100%;display:flex;flex-direction:column}
+.b-rcard .nm{font:italic 500 21px/1.15 'Cormorant Garamond',serif;margin:2px 0 2px}
+.b-rcard .dt{font-size:12px;color:var(--ink2)}
+.b-rcard q{display:block;quotes:none;font:italic 400 16px/1.4 'Cormorant Garamond',serif;margin:12px 0;color:var(--ink)}
+.b-rcard .why{font-size:12px;line-height:1.5;color:var(--ink2);margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.b-rcard .stamp{font:500 10px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.b-dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid currentColor}
+.b-dot.real{background:currentColor}
+.b-dot.check{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.b-guest{max-width:900px;margin:0 auto;width:100%;columns:2;column-gap:40px}
+.b-guest div{break-inside:avoid;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule);font-size:13.5px}
+.b-guest .n{font-size:11px;color:var(--ink2)}
+.b-guest .g{font:italic 500 17px/1.2 'Cormorant Garamond',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-guest .g.fk{text-decoration:line-through;text-decoration-thickness:1px;color:var(--ink2)}
+.b-guest .v{font:500 10px 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.b-note{max-width:640px;margin:0 auto;background:var(--card);padding:12px;box-shadow:0 1px 0 var(--rule)}
+.b-note .in{border:1px solid var(--rule);padding:22px 24px}
+.b-note p{margin:0 0 10px;font-size:15px;line-height:1.65}
+.b-fine{text-align:center;font-size:12.5px;color:var(--ink2);max-width:64ch;margin:0 auto;line-height:1.6}
+.real-c{color:var(--real)}.check-c{color:var(--check)}.fake-c{color:var(--fake)}
+@container (max-width:700px){
+  .b-nav{grid-template-columns:auto 1fr}
+  .b-nav .l{display:none}
+  .b-logo{text-align:left}
+  .b-hero{grid-template-columns:minmax(0,1fr);text-align:center}
+  .b-rule{justify-content:center}
+  .b-sub{margin-left:auto;margin-right:auto}
+  .b-ctas{justify-content:center}
+  .b-ind{margin-left:auto;margin-right:auto}
+  .b-lay{padding-bottom:170px}
+  .b-card.main{width:94%;margin:0 auto}
+  .b-card.reply{width:72%;right:0;top:auto;bottom:0}
+  .b-seal-hero{left:-6px;top:-18px}
+  .b-au .b-seal{right:-4px!important;top:-24px!important;width:70px!important;height:70px!important}
+  .b-card.env{display:none}
+  .b-prog{grid-template-columns:minmax(0,1fr)}
+  .b-prog > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .b-replies{grid-template-columns:minmax(0,1fr)}
+  .b-guest{columns:1}
+  .b-plat .hide{display:none}
+}
+@container (max-width:420px){
+  .b-btn{padding:15px 18px;letter-spacing:.14em}
+  .b-ctas .b-btn{flex:1 1 100%}
+  .b-card .in{padding:24px 14px}
+  .b-three b{font-size:28px}
+}
+
+/* =========================================================
+   C  COVER STORY (the magazine)
+   ========================================================= */
+.dC{font-family:'Libre Franklin',system-ui,sans-serif}
+.dC .bod{font-family:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif}
+.c-folio{display:flex;justify-content:space-between;gap:12px;padding:10px clamp(16px,4cqi,56px);border-bottom:1px solid var(--hair);font:600 10.5px 'Libre Franklin',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.c-nav{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px clamp(16px,4cqi,56px) 12px;border-bottom:3px solid var(--rule)}
+.c-mast{font:700 40px/.9 'Bodoni Moda',serif;letter-spacing:-.02em;font-optical-sizing:auto}
+.c-links{display:flex;gap:22px;font:600 11.5px 'Libre Franklin',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 12px/1 'Libre Franklin',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--btn);color:var(--btnink);border:2px solid var(--btn);padding:16px 22px;text-decoration:none;white-space:nowrap}
+.c-btn.sm{padding:10px 14px;font-size:11px}
+.c-btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.c-link{font:700 12px 'Libre Franklin',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px}
+.c-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4cqi,56px);padding:clamp(28px,5cqi,64px) clamp(16px,4cqi,56px);align-items:start}
+.c-kick{font:700 11.5px 'Libre Franklin',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.c-h1{font:500 clamp(40px,5.9cqi,86px)/.95 'Bodoni Moda',serif;letter-spacing:-.025em;margin:0 0 24px;font-optical-sizing:auto}
+.c-h1 i{font-weight:400}
+.c-deck{font:italic 400 clamp(18px,1.9cqi,23px)/1.45 'Bodoni Moda',serif;margin:0 0 12px;max-width:40ch}
+.c-sub2{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0 0 28px;max-width:52ch}
+.c-ctas{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.c-ind{font-size:12.5px;line-height:1.55;color:var(--ink2);margin:24px 0 0;max-width:56ch;border-top:1px solid var(--hair);padding-top:12px}
+/* the cover */
+.c-cover{background:var(--paper);border:1px solid var(--hair);padding:18px 18px 16px;position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;overflow:hidden}
+.c-cover .m{font:800 clamp(40px,6.6cqi,76px)/.85 'Bodoni Moda',serif;letter-spacing:-.03em;text-align:center;margin:2px 0 4px}
+.c-cover .iss{display:flex;justify-content:space-between;font:700 8.5px 'Libre Franklin',sans-serif;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:10px}
+.c-cover .img{flex:1;display:flex;flex-direction:column;justify-content:center;gap:9px;overflow:hidden;position:relative;padding:10px 0}
+.c-cover .img p{margin:0;font:italic 400 clamp(15px,1.9cqi,22px)/1.12 'Bodoni Moda',serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.c-cover .img p s{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.c-cover .img p span{display:block;font:700 8.5px/1.3 'Libre Franklin',sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:3px}
+.c-cover .x6{position:absolute;right:-2px;bottom:4px;font:800 clamp(56px,8.4cqi,104px)/.8 'Bodoni Moda',serif;color:var(--accent);background:var(--paper);padding:6px 0 0 10px;letter-spacing:-.03em}
+.c-cover .lines{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;border-top:1px solid var(--ink);padding-top:10px}
+.c-cover .ln b{display:block;font:600 clamp(22px,3cqi,34px)/1 'Bodoni Moda',serif}
+.c-cover .ln span{font:600 9.5px/1.3 'Libre Franklin',sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:4px}
+.c-cover .ln.acc b{color:var(--accent)}
+.c-cap{font:400 11.5px/1.45 'Libre Franklin',sans-serif;color:var(--ink2);margin-top:8px}
+/* sections */
+.c-sec{padding:clamp(40px,6cqi,80px) clamp(16px,4cqi,56px);border-top:3px solid var(--rule)}
+.c-sechead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4cqi,56px);align-items:end;margin-bottom:28px}
+.c-h2{font:500 clamp(32px,4.6cqi,60px)/.98 'Bodoni Moda',serif;letter-spacing:-.02em;margin:0}
+.c-h2 i{font-weight:400}
+.c-contents{display:grid;gap:0;border-top:1px solid var(--rule)}
+.c-row{display:grid;grid-template-columns:110px minmax(0,4fr) minmax(0,7fr);gap:clamp(14px,3cqi,40px);padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.c-row .pg{font:500 64px/.8 'Bodoni Moda',serif;letter-spacing:-.03em}
+.c-row h3{font:700 13px 'Libre Franklin',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.c-row p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink2)}
+.c-row p:first-letter{}
+.c-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--rule)}
+.c-sub > div{padding:clamp(20px,3.4cqi,40px)}
+.c-sub > div + div{border-left:2px solid var(--rule)}
+.c-sub .pr{font:500 clamp(64px,9cqi,112px)/.85 'Bodoni Moda',serif;letter-spacing:-.04em;margin:10px 0 6px}
+.c-sub .pr small{font:italic 400 .26em 'Bodoni Moda',serif;letter-spacing:0;color:var(--ink2)}
+.c-sub ul{margin:16px 0 24px;padding:0;list-style:none;display:grid;gap:10px}
+.c-sub li{font-size:15px;line-height:1.5;padding-left:18px;position:relative}
+.c-sub li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--accent)}
+.c-sub .terms p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0 0 12px}
+.c-sub .terms b{color:var(--ink)}
+.c-drop:first-letter{float:left;font:500 58px/.8 'Bodoni Moda',serif;padding:5px 3px 0 0}
+.c-foot{padding:18px clamp(16px,4cqi,56px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 10.5px 'Libre Franklin',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border-top:3px solid var(--rule)}
+.c-field{display:grid;gap:6px;margin-bottom:14px}
+.c-field label{font:700 10.5px 'Libre Franklin',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.c-field input{font:400 16px 'Libre Franklin',sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:0;padding:12px}
+/* audit (spread) */
+.c-au{padding:0 clamp(16px,4cqi,56px) clamp(24px,4cqi,48px)}
+.c-spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4cqi,56px);padding-top:clamp(20px,4cqi,44px)}
+.c-big{font:500 clamp(64px,11cqi,150px)/.85 'Bodoni Moda',serif;letter-spacing:-.045em;margin:6px 0 12px}
+.c-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--rule);border-bottom:1px solid var(--hair);margin:20px 0}
+.c-stat div{padding:12px 10px 12px 0}
+.c-stat div + div{padding-left:12px;border-left:1px solid var(--hair)}
+.c-stat b{display:block;font:500 42px/1 'Bodoni Moda',serif}
+.c-stat span{font:700 10px/1.3 'Libre Franklin',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.c-pull{font:italic 400 clamp(20px,2.3cqi,27px)/1.3 'Bodoni Moda',serif;margin:26px 0 8px;padding-top:16px;border-top:2px solid var(--accent)}
+.c-pull small{display:block;font:700 10.5px 'Libre Franklin',sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-top:10px}
+.c-list h4{font:700 11px 'Libre Franklin',sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0;padding:10px 0;border-top:2px solid var(--rule);display:flex;justify-content:space-between}
+.c-it{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-top:1px solid var(--hair);align-items:baseline}
+.c-it .n{font:500 18px 'Bodoni Moda',serif;color:var(--ink2)}
+.c-it .nm{font:600 14.5px 'Libre Franklin',sans-serif}
+.c-it .q{display:block;font:italic 400 15px/1.4 'Bodoni Moda',serif;color:var(--ink2);margin-top:2px}
+.c-it .w{font:700 10px 'Libre Franklin',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:right;white-space:nowrap}
+.c-it.fk .nm,.c-it.fk .q{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
+.c-it .why{display:block;font:500 11.5px/1.4 'Libre Franklin',sans-serif;color:var(--accent);margin-top:4px}
+.c-plat{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+.c-plat th{font:700 10px 'Libre Franklin',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:right;padding:8px 0 8px 8px;border-bottom:2px solid var(--rule)}
+.c-plat td{text-align:right;padding:10px 0 10px 8px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.c-plat td:first-child,.c-plat th:first-child{text-align:left;padding-left:0}
+.c-plat td:first-child{font:500 17px 'Bodoni Moda',serif}
+.c-letter{margin-top:24px;background:var(--paper);padding:20px 22px;border-left:3px solid var(--rule)}
+.c-letter p{margin:0 0 10px;font-size:14.5px;line-height:1.65}
+.c-letter .h{font:700 10.5px 'Libre Franklin',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c-fine{font-size:12px;line-height:1.55;color:var(--ink2);border-top:1px solid var(--hair);padding-top:12px;margin-top:24px}
+@container (max-width:700px){
+  .c-links{display:none}
+  .c-mast{font-size:32px}
+  .c-hero{grid-template-columns:minmax(0,1fr)}
+  .c-cover{aspect-ratio:auto;min-height:440px}
+  .c-sechead{grid-template-columns:minmax(0,1fr)}
+  .c-row{grid-template-columns:64px minmax(0,1fr)}
+  .c-row .pg{font-size:46px;grid-row:span 2}
+  .c-sub{grid-template-columns:minmax(0,1fr)}
+  .c-sub > div + div{border-left:0;border-top:2px solid var(--rule)}
+  .c-spread{grid-template-columns:minmax(0,1fr)}
+  .c-folio span:nth-child(2){display:none}
+  .c-plat .hide{display:none}
+}
+@container (max-width:420px){
+  .c-ctas .c-btn{flex:1 1 100%}
+  .c-stat b{font-size:34px}
+}
+
+/* =========================================================
+   Mail client: neutral chrome, no real brand
+   ========================================================= */
+.mail{background:var(--mail-bg);color:var(--mail-ink);border:1px solid var(--pg-rule);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:640px;font:14px/1.45 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+.mail .side{background:var(--mail-side);border-right:1px solid var(--mail-rule);padding:12px 0}
+.mail .side .it{padding:10px 14px;border-bottom:1px solid var(--mail-rule);font-size:12.5px;color:var(--mail-ink2)}
+.mail .side .it b{display:block;color:var(--mail-ink);font-weight:600;font-size:13px}
+.mail .side .it.on{background:#E8EAED}
+.mail .side .it.on b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1A73E8;margin-left:6px;vertical-align:middle}
+.mail .pane{padding:22px 28px;min-width:0}
+.mail .subj{font-size:20px;font-weight:500;margin:0 0 14px;color:var(--mail-ink)}
+.mail .from{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;margin-bottom:22px}
+.mail .av{width:40px;height:40px;border-radius:50%;background:#5F6368;color:#fff;display:grid;place-items:center;font-weight:600}
+.mail .from b{font-weight:600}
+.mail .from small{color:var(--mail-ink2);font-size:12px}
+.mphone{background:#000;color:#F2F2F2;font:15px/1.45 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;min-height:100%;padding:14px 16px 30px;color-scheme:dark}
+.mphone .bar{display:flex;justify-content:space-between;font-size:13px;color:#9A9A9F;margin-bottom:14px}
+.mphone .subj{font-size:20px;font-weight:600;margin:0 0 10px}
+.mphone .from{display:flex;gap:10px;align-items:center;border-bottom:1px solid #2A2A2C;padding-bottom:12px;margin-bottom:16px}
+.mphone .av{width:34px;height:34px;border-radius:50%;background:#48484A;display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff;flex:none}
+.mphone small{color:#9A9A9F;font-size:12px;display:block}
+@media (max-width:760px){ .mail{grid-template-columns:minmax(0,1fr)} .mail .side{display:none} .mail .pane{padding:18px 16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><b>Cull</b> <span style="color:var(--pg-ink2)">· design pass · three directions</span></div>
+    <div class="toggle" role="group" aria-label="Theme">
+      <button type="button" data-t="system" aria-pressed="true">Match system</button>
+      <button type="button" data-t="light" aria-pressed="false">Light</button>
+      <button type="button" data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <section class="intro">
+    <div>
+      <h1>Cull: three directions for the lead checker</h1>
+      <p>Each direction takes one real object from a wedding vendor's week and builds the whole brand from it: the photographer's contact sheet, the invitation suite, and the wedding magazine. Every mockup uses the kit's own copy (<code>site/index.html</code>) and the kit's sample audit: Dana Reyes Photography, a fictional Columbus photographer, 30 invented inquiries, $450 a month to The Knot and $129 to WeddingWire. 13 look real, 4 unclear, 13 likely fake, $44.54 per real lead.</p>
+      <p>Each direction shows the landing page at desktop and at 390 px in light and dark, the audit report, and the first outreach email in an inbox. The desktop mockups follow the theme switch above; the phones are pinned to the theme on their caption. "Cull" is the chosen name, recorded in <code>names.md</code>.</p>
+    </div>
+    <aside class="rec">
+      <h2>Recommendation</h2>
+      <p><b>A, Contact Sheet.</b> Culling is exactly what the product does, and every photographer has done it thousands of times: circle the keepers, cross out the rest. The red marker circle is honest, quick to read and impossible to mistake for directory marketing. <b>B</b> is the safer pick if the first outreach list leans to venues and planners, who live in stationery rather than film. <b>C</b> makes the most shareable report, but it is the furthest from a working tool.</p>
+      <ul class="jump">
+        <li><span class="L">A</span><span><a href="#dir-a"><b>Contact Sheet</b></a>: your inbox, culled like a wedding shoot.</span></li>
+        <li><span class="L">B</span><span><a href="#dir-b"><b>Regrets Only</b></a>: the audit as an invitation suite.</span></li>
+        <li><span class="L">C</span><span><a href="#dir-c"><b>Cover Story</b></a>: your inquiries as a magazine feature.</span></li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ===================== A ===================== -->
+  <section id="dir-a">
+    <div class="dir-head">
+      <div class="big">A</div>
+      <div>
+        <h2>Contact Sheet <span class="tag">Recommended</span></h2>
+        <p class="one">Your inquiries, culled like a wedding shoot: each one a numbered frame, circled in red marker or crossed out.</p>
+        <p class="why">Photographers already triage for a living. In Lightroom it is P for pick and X for reject; before that it was a contact sheet, a loupe and a red china marker. Aftershoot, the AI tool photographers do trust, sells on the same verb ("learns how you cull"). A lead audit is a cull of the inbox, so the report looks like one: proof paper, black film rebate with amber edge print, frame numbers, and the marker doing the judging. The verdict is carried by the shape of the mark (circle, question mark, cross), so it reads without colour.</p>
+      </div>
+    </div>
+    <div class="spec" data-spec="A"></div>
+    <div class="lbl">Landing page · desktop <em>follows the theme switch</em></div>
+    <div class="browser"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">usecull.com</div></div><div class="mk dA" data-view="landing"></div></div>
+    <div class="lbl">Phone · 390 px</div>
+    <div class="phones">
+      <div><div class="phone"><div class="scr"><div class="mk dA light" data-view="landing"></div></div></div><p class="cap"><b>Landing, light</b> (proof paper)</p></div>
+      <div><div class="phone"><div class="scr"><div class="mk dA dark" data-view="landing"></div></div></div><p class="cap"><b>Landing, dark</b> (the darkroom: lit frames on black)</p></div>
+      <div><div class="phone"><div class="scr"><div class="mk dA" data-view="audit"></div></div></div><p class="cap"><b>Audit report</b>, follows the switch</p></div>
+    </div>
+    <div class="lbl">The sample audit · desktop <em>the key artefact</em></div>
+    <div class="browser"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">usecull.com/sample</div></div><div class="mk dA" data-view="audit"></div></div>
+    <div class="lbl">First outreach email <em>desktop inbox (light) · phone mail app forcing dark mode</em></div>
+    <div class="phones two"><div class="mailmount" data-dir="A"></div><div><div class="phone"><div class="scr"><div class="mphonemount" data-dir="A"></div></div></div></div></div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section id="dir-b">
+    <div class="dir-head">
+      <div class="big">B</div>
+      <div>
+        <h2>Regrets Only</h2>
+        <p class="one">The audit as an invitation suite: one number on the main card, a reply card for every inquiry, sealed in wax.</p>
+        <p class="why">Every wedding vendor, whatever their trade, handles invitation suites: the main card, the details card, the reply card that says "joyfully accepts" or "regretfully declines". That gives a polite, wedding-native way to say "not a real couple": regrets. Letterpress navy on cotton, a thin foil rule, Cormorant for the engraved voice and Jost for the plain facts. It avoids the cheap end of wedding design (blush, gold script) by keeping the palette to ink, paper and wax, and by making the numbers do the work.</p>
+      </div>
+    </div>
+    <div class="spec" data-spec="B"></div>
+    <div class="lbl">Landing page · desktop <em>follows the theme switch</em></div>
+    <div class="browser"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">usecull.com</div></div><div class="mk dB" data-view="landing"></div></div>
+    <div class="lbl">Phone · 390 px</div>
+    <div class="phones">
+      <div><div class="phone"><div class="scr"><div class="mk dB light" data-view="landing"></div></div></div><p class="cap"><b>Landing, light</b> (cotton and navy ink)</p></div>
+      <div><div class="phone"><div class="scr"><div class="mk dB dark" data-view="landing"></div></div></div><p class="cap"><b>Landing, dark</b> (the evening suite: navy paper, ivory ink)</p></div>
+      <div><div class="phone"><div class="scr"><div class="mk dB" data-view="audit"></div></div></div><p class="cap"><b>Audit report</b>, follows the switch</p></div>
+    </div>
+    <div class="lbl">The sample audit · desktop <em>the key artefact</em></div>
+    <div class="browser"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">usecull.com/sample</div></div><div class="mk dB" data-view="audit"></div></div>
+    <div class="lbl">First outreach email <em>desktop inbox (light) · phone mail app forcing dark mode</em></div>
+    <div class="phones two"><div class="mailmount" data-dir="B"></div><div><div class="phone"><div class="scr"><div class="mphonemount" data-dir="B"></div></div></div></div></div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section id="dir-c">
+    <div class="dir-head">
+      <div class="big">C</div>
+      <div>
+        <h2>Cover Story</h2>
+        <p class="one">Your inquiries as a magazine feature: the true cost of a real lead is the cover line.</p>
+        <p class="why">Being published is status in this trade: vendors submit styled shoots to wedding blogs and put "as featured in" strips on their sites. This direction treats the audit as the issue about their own inbox. Bodoni for the headlines, Libre Franklin for the reporting, heavy black rules, one lipstick accent. The cover image is the bot message itself, set six times under six names and struck through. It is the boldest of the three and the most likely to be screenshotted into a Facebook group.</p>
+      </div>
+    </div>
+    <div class="spec" data-spec="C"></div>
+    <div class="lbl">Landing page · desktop <em>follows the theme switch</em></div>
+    <div class="browser"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">usecull.com</div></div><div class="mk dC" data-view="landing"></div></div>
+    <div class="lbl">Phone · 390 px</div>
+    <div class="phones">
+      <div><div class="phone"><div class="scr"><div class="mk dC light" data-view="landing"></div></div></div><p class="cap"><b>Landing, light</b> (white stock, black rules)</p></div>
+      <div><div class="phone"><div class="scr"><div class="mk dC dark" data-view="landing"></div></div></div><p class="cap"><b>Landing, dark</b> (reversed out, accent lifted)</p></div>
+      <div><div class="phone"><div class="scr"><div class="mk dC" data-view="audit"></div></div></div><p class="cap"><b>Audit report</b>, follows the switch</p></div>
+    </div>
+    <div class="lbl">The sample audit · desktop <em>the key artefact</em></div>
+    <div class="browser"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">usecull.com/sample</div></div><div class="mk dC" data-view="audit"></div></div>
+    <div class="lbl">First outreach email <em>desktop inbox (light) · phone mail app forcing dark mode</em></div>
+    <div class="phones two"><div class="mailmount" data-dir="C"></div><div><div class="phone"><div class="scr"><div class="mphonemount" data-dir="C"></div></div></div></div></div>
+  </section>
+
+  <section class="verdict">
+    <h2>Pick one letter</h2>
+    <p style="max-width:82ch"><b>Chosen on 17 October 2026: A, Contact Sheet.</b> The binding spec is <code>design/DESIGN.md</code>; this page stays as the record of the options.</p>
+    <ol>
+      <li><b>A, Contact Sheet</b> if the first wave is photographers (the biggest group and the kit's sample). Most distinctive, closest to how the product actually works.</li>
+      <li><b>B, Regrets Only</b> if the first wave is venues, planners and DJs. Speaks to every wedding trade, softest in tone, highest risk of looking like a vendor's own pricing guide.</li>
+      <li><b>C, Cover Story</b> if the audit report is mainly a sharing device for Facebook groups. Loudest, and weakest as a daily tool.</li>
+    </ol>
+    <p style="color:var(--pg-ink2);max-width:82ch">After the pick, the follow-up step writes the binding <code>design/DESIGN.md</code> and restyles the landing page, the demo report and an email template. Research behind these choices: <code>design/RESEARCH.md</code>.</p>
+  </section>
+  <footer class="pg">All mockups use invented sample data from the kit (fictional vendor, reserved example domains, 555-01xx phone numbers). The vendor quotes on the kit's landing page are real public reviews and are not reproduced here. No logos, testimonials or user numbers appear in any direction.</footer>
+</div>
+
+<script>
+/* ---------------- theme switch ---------------- */
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.toggle button');
+  function set(t){ if(t==='system'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',t)}
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});
+    try{localStorage.setItem('vs-theme',t)}catch(e){} }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.t)})});
+  try{var s=localStorage.getItem('vs-theme'); if(s) set(s)}catch(e){}
+})();
+
+/* ---------------- tokens (single source for CSS + swatches) ---------------- */
+const T={
+ A:{light:{bg:'#F3EFE6',card:'#FBF9F4',ink:'#17140F',ink2:'#5B554A',rule:'#D6CFBF',film:'#1A1815',frame:'#FBF9F4',edge:'#E3A33F',hole:'#F3EFE6',mark:'#C8321E',btn:'#17140F',btnink:'#FBF9F4'},
+    dark:{bg:'#11100E',card:'#221F1A',ink:'#EEE8DC',ink2:'#A69E90',rule:'#38332C',film:'#030303',frame:'#34302A',edge:'#E8A845',hole:'#4A443B',mark:'#FF5B3F',btn:'#EEE8DC',btnink:'#11100E'}},
+ B:{light:{bg:'#EEE7DA',card:'#FBF8F1',env:'#E4DACA',ink:'#1E2740',ink2:'#595D6C',rule:'#D9CEBB',foil:'#A88651',real:'#3B6A4C',check:'#85600F',fake:'#8C2B36',wax:'#8C2B36',btn:'#1E2740',btnink:'#FBF8F1'},
+    dark:{bg:'#0E1322',card:'#182037',env:'#141B2E',ink:'#F2EBDD',ink2:'#B4AD9F',rule:'#323B58',foil:'#CDAE78',real:'#93C0A1',check:'#DDB466',fake:'#E8828C',wax:'#A8343F',btn:'#F2EBDD',btnink:'#0E1322'}},
+ C:{light:{bg:'#FFFFFF',paper:'#F3F1EC',ink:'#0E0E0E',ink2:'#555555',rule:'#0E0E0E',hair:'#DAD7D0',accent:'#C61C48',btn:'#0E0E0E',btnink:'#FFFFFF'},
+    dark:{bg:'#0B0B0B',paper:'#171716',ink:'#F3F1EC',ink2:'#A39F98',rule:'#F3F1EC',hair:'#2E2D2B',accent:'#FF6A8F',btn:'#F3F1EC',btnink:'#0B0B0B'}}
+};
+(function(){
+  let css='';
+  const decl=o=>Object.entries(o).map(([k,v])=>'--'+k+':'+v).join(';');
+  for(const d of ['A','B','C']){
+    css+=`.d${d}{${decl(T[d].light)};color-scheme:light}`;
+    css+=`.d${d}.dark,:root[data-theme="dark"] .d${d}:not(.light){${decl(T[d].dark)};color-scheme:dark}`;
+    css+=`@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .d${d}:not(.light){${decl(T[d].dark)};color-scheme:dark}}`;
+  }
+  const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
+})();
+
+/* ---------------- kit copy (site/index.html) ---------------- */
+const S={
+  h1:"How many of last month's wedding inquiries were real?",
+  sub:"Send me your last 30 inquiries from The Knot, WeddingWire or anywhere else. Within 24 hours you get back a report that sorts them into looks real, unclear and likely fake, gives the reason for each, and works out what each real lead cost you.",
+  sub2:"It's free, there's no card, and you keep the report.",
+  cta:"Get a free lead audit", cta2:"Become a founding member",
+  ind:"Cull is independent. It has no connection to The Knot, WeddingWire, WeddingPro or any lead platform.",
+  steps:[
+    ["Send me your last 30 inquiries","Forward the notification emails, or paste them into one email. Screenshots are fine too. Include every platform you use and your own website form."],
+    ["Tell me three things","What you pay each platform per month, what kind of vendor you are, and the area you serve."],
+    ["Within 24 hours you get your report","Every inquiry marked looks real, unclear or likely fake, with the reasons next to it, and your true cost per real lead set beside the cost per inquiry the platforms quote."]
+  ],
+  rules:["Throwaway email addresses","Phone numbers spelled out in words","The same message under different names","Services you don't offer","Dates already passed","\"Hello Photographer\" openers","WhatsApp pushes","Check or overpayment schemes"],
+  member:{title:"Become a founding member",price:"$39",per:"a month",lede:"The audit shows you one month. Founding members get the same check on every new inquiry, as it arrives, plus a first reply ready to send to the real ones.",
+    items:["Your own forwarding address for The Knot, WeddingWire, Zola and your website form","Every inquiry scored with the reasons, and a short personal first reply drafted for the real ones","Nothing is sent to a couple without your say-so","A monthly report of real leads and cost per real lead, per platform"],
+    terms:[["$39 a month, covering every platform you use."," That price stays for as long as you stay a member."],["Month to month."," No contract. Cancel any time by email."],["Refund guarantee."," If in your first 30 days you don't think it was worth $39, email me and I'll refund the full amount."],["Twenty places."," The founding period is checked by hand, so it is capped at twenty vendors."]]}
+};
+
+/* ---------------- kit sample (demo/sample_inquiries.csv + audit_report.html) ---------------- */
+const HP="Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price and availability.";
+const Q=[
+ [1,"Megan Alvarez","The Knot","Jun 12, 2027","real","Uses your name · names the venue · all basics filled in","We found you on The Knot and loved the gallery from the Franklin Park Conservatory wedding on your blog."],
+ [2,"Ashley Brown","The Knot","No date","fake","Throwaway inbox (yopmail) · same text as 5 others · no date, place, guests or budget",HP],
+ [3,"Tyler Okafor","WeddingWire","Sep 18, 2027","real","All basics filled in","Jess and I are planning a smaller wedding in Granville next September. Is September 18 open?"],
+ [4,"Jennifer Smith","The Knot","May 15, 2027","fake","Throwaway inbox (mailinator) · same text as 5 others",HP],
+ [5,"Emily Johnson","WeddingWire","May 15, 2027","fake","Same text as 5 others · generic greeting",HP],
+ [6,"Priya Natarajan","The Knot","May 1, 2027","real","Names the venue · all basics filled in","A two-day Indian wedding. Do you have experience with a baraat, and do you bring a second shooter?"],
+ [7,"Sarah Miller","The Knot","Aug 21, 2027","check","Asks about a venue and catering","Does your venue have availability for 150 guests on August 21? Also do you provide in-house catering?"],
+ [8,"Kaitlyn Moore","WeddingWire","Oct 9, 2027","check","Very short · no guest count or budget","Hi! Just wondering about your pricing for next fall."],
+ [9,"Lisa Taylor","The Knot","Apr 10, 2027","fake","Phone number spelled out in words · pushes to text · money no object","Hello dear, money is not a problem, we want the very best. Please text me on six one four five five five zero one nine nine."],
+ [10,"Marcus and Dee Hill","The Knot","Jul 24, 2027","real","Names the venue · all basics filled in","We like your candid style more than posed shots. Could you send your full-day pricing?"],
+ [11,"Rachel Green","WeddingWire","Aug 8, 2026","fake","Throwaway inbox · date already passed","Hi, we are planning our wedding and would like to know your packages. Please reply."],
+ [12,"Hannah Kowalski","The Knot","Jun 26, 2027","real","All basics filled in","I know that's a bit of a drive for you. Would you consider it, and is there a travel fee?"],
+ [13,"Michelle Davis","The Knot","Mar 13, 2027","fake","Certified check, pay the florist from it · outside your area","My client will send a certified check for the full amount plus the florist's fee and you can pay the florist from it."],
+ [14,"Jordan Lee","WeddingWire","May 29, 2027","real","No warning signs","An elopement-style ceremony at Schiller Park with about 80 people. Do you do half-day coverage?"],
+ [15,"Amanda Wilson","The Knot","Jun 5, 2027","fake","Same text as 5 others",HP],
+ [16,"Brianna Castillo","The Knot","Aug 14, 2027","real","Uses your name · says who referred them","A friend of ours (Lauren, married at Hayes Hall last year) recommended you."],
+ [17,"Nicole Martin","WeddingWire","Sep 4, 2027","fake","Throwaway inbox · \"reply me\" · very short","I need photographer for wedding. What is price? Reply me fast please."],
+ [18,"Courtney Evans","The Knot","Jul 19, 2026","check","Date already passed, maybe a typo","Hi! We are getting married July 19 and still need a photographer. Is that date open?"],
+ [19,"Danielle Thompson","The Knot","Oct 16, 2027","check","Form says October, message says April","Our wedding is in April. Please send details."],
+ [20,"Olivia Grant","WeddingWire","Apr 24, 2027","real","Names the venue · all basics filled in","We'd want two photographers since it's a big bridal party. Do you offer albums as well?"],
+ [21,"Stephanie Clark","The Knot","May 22, 2027","fake","Same text as 5 others",HP],
+ [22,"Kelsey Wright","The Knot","Nov 6, 2027","real","Uses your name","Hi Dana, we're just starting to look. Do you have a pricing guide you can share?"],
+ [23,"Vanessa Reed","WeddingWire","Feb 27, 2027","fake","Asks for catering and florals · pays everything up front","We need photography, florals, catering and the venue. We can pay everything up front."],
+ [24,"Lauren Patel","The Knot","Sep 25, 2027","real","Uses your name · saw your Instagram","Saw your Ohio Statehouse wedding on Instagram. Do you include a sneak peek gallery?"],
+ [25,"Melissa Young","WeddingWire","Jun 19, 2027","fake","No email and no phone · \"kindly\"","Hello, are you available? Kindly respond."],
+ [26,"Erin Walsh","The Knot","Mar 20, 2027","real","All basics filled in","Is 2,000 realistic for 4 hours with you, or should we adjust?"],
+ [27,"Amber Collins","The Knot","May 8, 2027","fake","Same text as 5 others",HP],
+ [28,"Chris and Alex Romero","WeddingWire","Oct 2, 2027","real","Mentions your site · all basics filled in","Your site mentions you love small, intimate weddings, which is exactly us."],
+ [29,"Tiffany Morgan","The Knot","Jun 12, 2027","fake","Wants to move to WhatsApp","Hello, how much is your service for wedding? Please send me your WhatsApp number so we can talk there."],
+ [30,"Rebecca Foster","The Knot","Jul 10, 2027","real","No warning signs","Our wedding is in Cincinnati July 10, 2027. Do you travel that far? Do you shoot film?"]
+];
+const V={real:"Looks real",check:"Unclear",fake:"Likely fake"};
+const short=n=>{const p=n.split(' ');return p.length>2?n.replace(/ and /,' & ').split(' ').slice(0,3).join(' '):p[0]+' '+p[1][0]+'.'};
+const pad=n=>String(n).padStart(2,'0');
+const DRAFT=["Hi Megan,","Congratulations to you both. June 12 at Franklin Park Conservatory is still open on my calendar, and it's one of my favorite places to shoot.","For about 140 guests, my eight-hour collection fits well, and a spring engagement session can be added to it.","Would a 15 minute call this week suit you? I'm free Tuesday at 11 or Thursday at 4.","Talk soon,<br>Dana"];
+const SAMPLE_NOTE="Sample report. Every inquiry, name, email and phone number is invented to show what an audit looks like. The vendor, Dana Reyes Photography, is fictional.";
+const FINE="This is a screening score built from public warning signs. It is not proof that any inquiry is fake, and a real couple can trip a sign. If you ask a platform for credit, describe the problem in the platform's own terms (duplicate, unreachable contact, wrong service, outside your area).";
+
+/* ---------------- A marks (hand-drawn china marker) ---------------- */
+const RING=`<svg class="a-mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 40 C 8 18, 36 5, 60 6 C 86 8, 98 24, 94 42 C 89 60, 56 68, 30 63 C 10 58, 3 44, 10 28 C 14 20, 22 14, 30 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+const CROSS=`<svg class="a-mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M10 8 C 35 26, 62 46, 92 64 M 90 6 C 62 26, 36 46, 8 63" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+const QM=`<svg class="a-mark" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M78 20 C 78 10, 94 8, 94 19 C 94 27, 86 28, 86 35 M 86 43 L 86 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+const markFor=v=>v==='real'?RING:v==='fake'?CROSS:QM;
+const ICON={real:`<svg viewBox="0 0 26 22" aria-hidden="true"><ellipse cx="13" cy="11" rx="11" ry="8.5" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-8 13 11)"/></svg>`,
+ check:`<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M8 7 C 8 2, 18 1, 18 7 C 18 11, 13 11, 13 15 M13 19.5 L13 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ fake:`<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M4 3 L 22 19 M 22 3 L 4 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`};
+const STRIKE=`<svg class="a-strike" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 30 9, 60 7, 98 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+const LOGORING=`<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 8, 40 3, 64 4 C 88 6, 98 14, 94 26 C 88 36, 50 39, 24 35 C 8 32, 4 24, 12 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+
+function aFrame(q,extra){
+  const [id,name,src,date,v,,msg]=q;
+  return `<div class="a-fr"><div class="who"><span>${src}</span><span>${date}</span></div><div class="msg">${msg}</div>${markFor(v)}<span class="no">${id}A</span>${extra||''}</div>`;
+}
+function aLanding(){
+  const pick=[1,2,9,16,5,7].map(i=>Q[i-1]);
+  return `
+  <header class="a-nav"><span class="a-logo">Cull${LOGORING}</span><nav class="a-links"><span>The problem</span><span>Free audit</span><span>Founding members</span><span>FAQ</span></nav><a class="a-btn sm">Free audit</a></header>
+  <section class="a-hero">
+    <div>
+      <p class="a-eye">For wedding photographers, venues, DJs and planners</p>
+      <h1 class="a-h1">How many of last month's wedding inquiries were <span class="ring">real?${LOGORING}</span></h1>
+      <p class="a-sub">${S.sub}</p>
+      <p class="a-sub2">${S.sub2}</p>
+      <div class="a-ctas"><a class="a-btn">${S.cta}</a><a class="a-btn ghost">${S.cta2}</a></div>
+      <p class="a-ind">${S.ind}</p>
+    </div>
+    <div class="a-sheetwrap">
+      <div class="a-strip">
+        <div class="a-edge t"><span>Cull 30 · sample roll</span><span>Dana Reyes Photography (fictional)</span><span>▸ 1A</span></div>
+        <div class="a-grid">${pick.map(q=>aFrame(q)).join('')}</div>
+        <div class="a-edge b" style="margin-top:20px"><span>Circled: looks real</span><span>?: unclear</span><span>Crossed: likely fake</span></div>
+      </div>
+      <span class="a-note" style="left:2%;top:-6px">real!</span>
+      <span class="a-note" style="right:4%;bottom:-2px">same words ×6</span>
+    </div>
+  </section>
+  <section class="a-sec">
+    <p class="a-kick">How the free audit works · 1A to 3A</p>
+    <h2 class="a-h2">Thirty frames in. Every one marked.</h2>
+    <div class="a-steps">${S.steps.map((s,i)=>`<div class="a-step"><span class="n">${i+1}A</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+    <div class="a-rules">${S.rules.map(r=>`<span class="a-chip"><b>+</b> ${r}</span>`).join('')}<span class="a-chip"><b>−</b> Uses your name</span><span class="a-chip"><b>−</b> Names their venue</span></div>
+  </section>
+  <section class="a-sec">
+    <p class="a-kick">Founding members</p>
+    <h2 class="a-h2">${S.member.title}</h2>
+    <div class="a-env">
+      <div class="a-envcard"><div class="flap"><span>Order envelope</span><span>Plan 01</span></div>
+        <div class="body">
+          <div class="a-price"><b>${S.member.price}</b><span>${S.member.per} · every platform</span></div>
+          <ul class="a-tick">${S.member.items.map(t=>`<li><i></i><span>${t}</span></li>`).join('')}</ul>
+          <a class="a-btn">${S.cta2}</a>
+        </div></div>
+      <div class="a-terms"><p>${S.member.lede}</p>${S.member.terms.map(t=>`<p><b>${t[0]}</b>${t[1]}</p>`).join('')}
+        <div class="a-field" style="margin-top:18px"><label for="ae">Or start with the free audit</label><input id="ae" value="dana@your-studio.com" aria-label="Email"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="a-foot"><span>Cull · lead audits for wedding pros</span><span>Privacy · Terms</span></footer>`;
+}
+function aAudit(){
+  const c={real:13,check:4,fake:13};
+  const notes=[Q[8],Q[1],Q[12]];
+  return `<div class="a-au">
+   <div class="a-auhead"><span>Roll 30 · sample lead audit</span><span>Dana Reyes Photography (fictional) · photographer · OH</span><span>17 Sep to 16 Oct 2026</span></div>
+   <p class="a-sample">${SAMPLE_NOTE}</p>
+   <div class="a-big">
+     <div class="a-num"><span class="k">What the platforms quote</span><span class="v dim">$19.30${STRIKE}</span><span class="s">per inquiry: $579 ÷ 30</span></div>
+     <div class="a-num"><span class="k">What a real lead cost you</span><span class="v">$44.54${RING.replace('class="a-mark"','class="a-mark" style="left:-30px;top:-14px;width:calc(100% + 52px);height:calc(100% + 28px)"')}</span><span class="s">per real lead: $579 ÷ 13 ($34.06 if every unclear one is real)</span></div>
+     <div class="a-count">
+       <div>${ICON.real}<b>${c.real}</b><span>looks real</span></div>
+       <div>${ICON.check}<b>${c.check}</b><span>unclear, worth a quick check</span></div>
+       <div>${ICON.fake}<b>${c.fake}</b><span>likely fake</span></div>
+     </div>
+   </div>
+   <div class="a-contact a-strip">
+     <div class="a-edge t"><span>Contact sheet · all 30 inquiries in the order they arrived</span><span>Cull 30</span></div>
+     <div class="a-grid">${Q.map(q=>`<div class="a-fr"><div class="who"><span>${q[2]==='The Knot'?'Knot':'WW'}</span></div><span class="nm">${short(q[1])}</span><span class="dt">${q[3]}</span>${markFor(q[4])}<span class="no">${q[0]}A</span></div>`).join('')}</div>
+     <div class="a-edge b" style="margin-top:22px"><span>○ looks real</span><span>? unclear</span><span>✕ likely fake</span></div>
+   </div>
+   <table class="a-plat"><thead><tr><th>Platform</th><th class="r">Inquiries</th><th class="r">Real</th><th class="r hide">Unclear</th><th class="r hide">Likely fake</th><th class="r hide">Spend</th><th class="r hide">Per inquiry</th><th class="r">Per real lead</th></tr></thead>
+   <tbody><tr><td>The Knot</td><td class="r">20</td><td class="r">9</td><td class="r hide">3</td><td class="r hide">8</td><td class="r hide">$450.00</td><td class="r hide">$22.50</td><td class="r"><b>$50.00</b></td></tr>
+   <tr><td>WeddingWire</td><td class="r">10</td><td class="r">4</td><td class="r hide">1</td><td class="r hide">5</td><td class="r hide">$129.00</td><td class="r hide">$12.90</td><td class="r"><b>$32.25</b></td></tr></tbody></table>
+   <div class="a-notes">${notes.map(q=>`<div class="a-nt"><div class="h"><span>${q[0]}A · ${q[1]}</span><b>✕ ${V[q[4]]}</b></div><q>${q[6]}</q><ul>${q[5].split(' · ').map(r=>`<li><b>+</b> ${r[0].toUpperCase()+r.slice(1)}</li>`).join('')}</ul></div>`).join('')}</div>
+   <div class="a-draft">
+     <div><p class="a-kick">First reply, ready for 1A</p><h3 class="a-h2" style="font-size:26px">Megan wrote at 9:14. Your draft was waiting at 9:15.</h3><p style="color:var(--ink2);font-size:14.5px;margin:0 0 14px">Drafted from your packages and the way you write. Nothing goes to a couple until you send it.</p><a class="a-btn sm">Copy draft</a></div>
+     <div class="a-mailbox"><div class="meta"><span>To Megan Alvarez · via The Knot</span><span>Draft</span></div>${DRAFT.map(p=>`<p>${p}</p>`).join('')}</div>
+   </div>
+   <p class="a-fine">${FINE}</p>
+  </div>`;
+}
+
+/* ---------------- B ---------------- */
+const SEAL=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 C 60 4, 64 9, 72 9 C 82 11, 86 19, 91 26 C 97 35, 95 42, 97 51 C 98 61, 93 66, 90 74 C 86 84, 77 87, 69 92 C 60 97, 53 95, 45 97 C 35 97, 30 92, 22 88 C 13 83, 10 75, 6 67 C 2 58, 4 51, 3 43 C 4 33, 10 28, 14 20 C 20 11, 28 9, 36 6 C 42 4, 45 3, 50 3 Z" fill="currentColor"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/><text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="38" fill="rgba(255,255,255,.82)">C</text></svg>`;
+function bMain(){
+  return `<div class="b-card main"><div class="in">
+    <div class="b-caps">The lead audit</div>
+    <div class="ttl">prepared for Dana Reyes Photography</div>
+    <p class="for">17 September to 16 October 2026 · sample, fictional vendor</p>
+    <div class="num">$44<small>.54</small></div>
+    <p class="per">for each real couple</p>
+    <p class="vs">The platforms' arithmetic says $19.30 an inquiry.</p>
+    <div class="b-three"><div><b class="real-c">13</b><span>Looks real</span></div><div><b class="check-c">4</b><span>Unclear</span></div><div><b class="fake-c">13</b><span>Regrets</span></div></div>
+  </div></div>`;
+}
+function bLanding(){
+  return `
+  <header class="b-nav"><nav class="l b-caps"><span>The problem</span><span>Free audit</span><span>FAQ</span></nav><div class="b-logo">Cull</div><div class="r"><a class="b-btn sm">Free audit</a></div></header>
+  <section class="b-hero">
+    <div>
+      <div class="b-rule b-caps">For photographers, venues, DJs and planners</div>
+      <h1 class="b-h1">How many of last month's wedding inquiries were <em>real?</em></h1>
+      <p class="b-sub">${S.sub}</p>
+      <p class="b-sub2">${S.sub2}</p>
+      <div class="b-ctas"><a class="b-btn">${S.cta}</a><a class="b-btn ghost">${S.cta2}</a></div>
+      <p class="b-ind">${S.ind}</p>
+    </div>
+    <div class="b-lay">
+      <div class="b-card env"></div>
+      ${bMain()}
+      <div class="b-card reply"><div class="in">
+        <div class="b-caps" style="font-size:10px">Kindly reply by 17 October</div>
+        <div class="b-line">Ashley Brown</div>
+        <div style="font-size:11.5px;color:var(--ink2)">The Knot · no wedding date given</div>
+        <div class="b-rc"><div><span class="b-box"></span><span>Looks real</span></div><div><span class="b-box"></span><span>Unclear</span></div><div><span class="b-box on"></span><span><b style="font-weight:500" class="fake-c">Regrets</b>: same words as five others</span></div></div>
+      </div></div>
+      <span class="b-seal b-seal-hero">${SEAL}</span>
+    </div>
+  </section>
+  <section class="b-sec">
+    <div class="b-caps" style="margin-bottom:12px">The order of events</div>
+    <h2 class="b-h2">How the free audit <em>works</em></h2>
+    <p class="b-lede">The rules are published, so you can judge them yourself.</p>
+    <div class="b-prog">${S.steps.map((s,i)=>`<div><span class="rn">${['i','ii','iii'][i]}.</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+  </section>
+  <section class="b-sec">
+    <div class="b-caps" style="margin-bottom:12px">Founding members</div>
+    <h2 class="b-h2">${S.member.title}</h2>
+    <p class="b-lede">${S.member.lede}</p>
+    <div class="b-menu"><div class="in">
+      <div class="b-caps">Every platform you use</div>
+      <div class="pr">${S.member.price} <small>${S.member.per}</small></div>
+      <ul>${S.member.items.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <a class="b-btn">${S.cta2}</a>
+      <p class="t">Month to month, no contract. Full refund within your first 30 days if it wasn't worth it. Twenty places, because the founding period is checked by hand.</p>
+      <div class="b-field" style="margin-top:22px"><label for="be">Or start with the free audit</label><input id="be" value="dana@your-studio.com" aria-label="Email"></div>
+    </div></div>
+  </section>
+  <footer class="b-foot">Cull · an independent lead audit for wedding professionals · Privacy · Terms</footer>`;
+}
+function bAudit(){
+  const show=[1,16,7,19,9,13].map(i=>Q[i-1]);
+  const dot=v=>`<span class="b-dot ${v}"></span>`;
+  return `<div class="b-au">
+    <p class="b-sampleline">${SAMPLE_NOTE}</p>
+    <div style="position:relative">${bMain()}<span class="b-seal" style="right:calc(50% - 340px);top:-22px;width:86px;height:86px">${SEAL}</span></div>
+    <table class="b-plat"><caption>By platform</caption><thead><tr><th>Platform</th><th>Inquiries</th><th>Real</th><th class="hide">Unclear</th><th class="hide">Regrets</th><th class="hide">Spend</th><th>Per real lead</th></tr></thead>
+      <tbody><tr><td>The Knot</td><td>20</td><td>9</td><td class="hide">3</td><td class="hide">8</td><td class="hide">$450</td><td><b>$50.00</b></td></tr><tr><td>WeddingWire</td><td>10</td><td>4</td><td class="hide">1</td><td class="hide">5</td><td class="hide">$129</td><td><b>$32.25</b></td></tr></tbody></table>
+    <div style="text-align:center"><div class="b-caps">Reply cards</div><h3 class="b-h2" style="font-size:34px;margin-top:6px">Six of the thirty, <em>and why</em></h3></div>
+    <div class="b-replies">${show.map(q=>`<div class="b-rcard"><div class="in"><div class="stamp ${q[4]}-c">${dot(q[4])}${q[4]==='fake'?'Regrets · likely fake':V[q[4]]}</div><div class="nm">${q[1]}</div><div class="dt">${q[2]} · ${q[3]}</div><q>“${q[6]}”</q><div class="why">${q[5]}</div></div></div>`).join('')}</div>
+    <div style="text-align:center"><div class="b-caps">The guest list</div><h3 class="b-h2" style="font-size:34px;margin-top:6px">All thirty, <em>in order of arrival</em></h3></div>
+    <div class="b-guest">${Q.map(q=>`<div><span class="n">${q[0]}</span><span class="g ${q[4]==='fake'?'fk':''}">${q[1]}</span><span class="v ${q[4]}-c">${dot(q[4])} ${q[4]==='fake'?'Regrets':V[q[4]]}</span></div>`).join('')}</div>
+    <div class="b-note"><div class="in"><div class="b-caps" style="margin-bottom:12px">A first reply for Megan Alvarez, waiting for your approval</div>${DRAFT.map(p=>`<p>${p}</p>`).join('')}<div style="margin-top:14px"><a class="b-btn sm">Copy draft</a></div></div></div>
+    <p class="b-fine">${FINE}</p>
+  </div>`;
+}
+
+/* ---------------- C ---------------- */
+function cCover(){
+  const names=["Ashley Brown · The Knot","Jennifer Smith · The Knot","Emily Johnson · WeddingWire","Amanda Wilson · The Knot","Stephanie Clark · The Knot","Amber Collins · The Knot"];
+  return `<div class="c-cover">
+    <div class="m">Cull</div>
+    <div class="iss"><span>The lead audit</span><span>Sample issue · Oct 2026</span></div>
+    <div class="img">${names.map(n=>`<p><s>“Hello Photographer, We are getting married…”</s><span>${n}</span></p>`).join('')}<span class="x6">×6</span></div>
+    <div class="lines"><div class="ln acc"><b>$44.54</b><span>The true cost of one real lead</span></div><div class="ln"><b>13 of 30</b><span>Real couples, and who they were</span></div></div>
+  </div>`;
+}
+function cLanding(){
+  return `
+  <div class="c-folio"><span>The lead audit for wedding professionals</span><span>Independent of every lead platform</span><span>No. 30</span></div>
+  <header class="c-nav"><span class="c-mast">Cull</span><nav class="c-links"><span>The problem</span><span>Free audit</span><span>Founding members</span><span>FAQ</span></nav><a class="c-btn sm">Free audit</a></header>
+  <section class="c-hero">
+    <div>
+      <p class="c-kick">For photographers, venues, DJs and planners</p>
+      <h1 class="c-h1">How many of last month's wedding inquiries were <i>real?</i></h1>
+      <p class="c-deck">${S.sub}</p>
+      <p class="c-sub2">${S.sub2}</p>
+      <div class="c-ctas"><a class="c-btn">${S.cta}</a><a class="c-link">${S.cta2}</a></div>
+      <p class="c-ind">${S.ind}</p>
+    </div>
+    <div>${cCover()}<p class="c-cap">On the cover: six inquiries from one sample month, word for word the same under six names. All sample data is invented.</p></div>
+  </section>
+  <section class="c-sec">
+    <div class="c-sechead"><h2 class="c-h2">In this <i>issue</i></h2><p class="c-drop" style="margin:0;color:var(--ink2);line-height:1.6">The rules are published so you can judge them yourself. Each warning sign adds points and each sign of a genuine couple takes points away.</p></div>
+    <div class="c-contents">${S.steps.map((s,i)=>`<div class="c-row"><span class="pg">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+  </section>
+  <section class="c-sec">
+    <div class="c-sechead"><h2 class="c-h2">Become a <i>founding member</i></h2><p style="margin:0;color:var(--ink2);line-height:1.6">${S.member.lede}</p></div>
+    <div class="c-sub">
+      <div><p class="c-kick" style="margin:0">Every platform you use</p><div class="pr">${S.member.price}<small> ${S.member.per}</small></div><ul>${S.member.items.map(t=>`<li>${t}</li>`).join('')}</ul><a class="c-btn">${S.cta2}</a></div>
+      <div class="terms">${S.member.terms.map(t=>`<p><b>${t[0]}</b>${t[1]}</p>`).join('')}<div class="c-field" style="margin-top:18px"><label for="ce">Or start with the free audit</label><input id="ce" value="dana@your-studio.com" aria-label="Email"></div></div>
+    </div>
+  </section>
+  <footer class="c-foot"><span>Cull</span><span>Privacy · Terms</span></footer>`;
+}
+function cAudit(){
+  const real=Q.filter(q=>q[4]==='real').slice(0,5), oth=[Q[8],Q[12],Q[28],Q[6]];
+  return `
+  <div class="c-folio"><span>Cull · the lead audit</span><span>Dana Reyes Photography (fictional)</span><span>17 Sep to 16 Oct 2026</span></div>
+  <div class="c-au"><div class="c-spread">
+    <div>
+      <p class="c-kick" style="margin-top:6px">Sample report · cover story</p>
+      <h2 class="c-h2" style="font-size:clamp(30px,4.4cqi,50px)">What one <i>real</i> lead cost</h2>
+      <div class="c-big">$44.54</div>
+      <p class="c-deck" style="font-size:19px">Dana paid $579 for 30 inquiries in a month. Thirteen were real couples. The platforms' own arithmetic says $19.30 each.</p>
+      <div class="c-stat"><div><b>13</b><span>Looks real</span></div><div><b>4</b><span>Unclear</span></div><div><b style="color:var(--accent)">13</b><span>Likely fake</span></div></div>
+      <table class="c-plat"><thead><tr><th>Platform</th><th>Inquiries</th><th>Real</th><th class="hide">Spend</th><th>Per real lead</th></tr></thead><tbody><tr><td>The Knot</td><td>20</td><td>9</td><td class="hide">$450</td><td><b>$50.00</b></td></tr><tr><td>WeddingWire</td><td>10</td><td>4</td><td class="hide">$129</td><td><b>$32.25</b></td></tr></tbody></table>
+      <p class="c-pull">“Hello Photographer, We are getting married and we need your service for our wedding.”<small>Arrived six times, under six names, between 17 Sep and 11 Oct</small></p>
+    </div>
+    <div class="c-list">
+      <p class="c-fine" style="margin:0 0 18px;border:0;padding:0">${SAMPLE_NOTE}</p>
+      <h4><span>The real ones</span><span>13</span></h4>
+      ${real.map(q=>`<div class="c-it"><span class="n">${q[0]}</span><div><span class="nm">${q[1]}</span><span class="q">“${q[6]}”</span></div><span class="w">${q[3]}</span></div>`).join('')}
+      <div class="c-it"><span class="n"></span><div><span class="nm" style="color:var(--ink2);font-weight:500">and eight more, listed in full</span></div><span class="w"></span></div>
+      <h4 style="margin-top:20px"><span>The others</span><span>4 unclear · 13 likely fake</span></h4>
+      ${oth.map(q=>`<div class="c-it ${q[4]==='fake'?'fk':''}"><span class="n">${q[0]}</span><div><span class="nm">${q[1]}</span><span class="q">“${q[6]}”</span><span class="why" style="${q[4]==='fake'?'':'color:var(--ink2)'}">${q[5]}</span></div><span class="w" style="color:${q[4]==='fake'?'var(--accent)':'var(--ink)'}">${V[q[4]]}</span></div>`).join('')}
+      <div class="c-it"><span class="n"></span><div><span class="nm" style="color:var(--ink2);font-weight:500">and thirteen more, each with its reasons</span></div><span class="w"></span></div>
+      <div class="c-letter"><div class="h"><span>First reply · to Megan Alvarez</span><span>Draft, waiting for you</span></div>${DRAFT.map(p=>`<p>${p}</p>`).join('')}<a class="c-btn sm">Copy draft</a></div>
+      <p class="c-fine">${FINE}</p>
+    </div>
+  </div></div>`;
+}
+
+/* ---------------- emails (table layout, inline CSS, web-safe fonts) ---------------- */
+const MAIL={
+  subject:"Your last 30 Knot inquiries, checked for free",
+  paras:[
+    "Hi Dana,",
+    "I came across Dana Reyes Photography on The Knot while looking at Columbus photographers.",
+    "You've probably seen the vendor reviews this year saying most Knot and WeddingWire inquiries read like bots: \"Hello Photographer\", phone numbers written out in words, no date.",
+    "I've built a checker for exactly that. Forward me your last 30 inquiries and within 24 hours I'll send back which look real, which look fake and why, and what each real lead actually cost you. It's free, there's no card, and you keep the report.",
+    "Would you like me to run yours?"
+  ],
+  sign:"Subomi"
+};
+function email(d,dark){
+  const ink=dark?'#E8E6E3':'#1F1F1F', ink2=dark?'#A9A6A1':'#5F6368', rule=dark?'#3A3A3C':'#DDDAD3';
+  const P=(t,st)=>`<p style="margin:0 0 14px;${st}">${t}</p>`;
+  let body='',box='',sig='';
+  if(d==='A'){
+    const red=dark?'#FF6B50':'#B8301C';
+    const f="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:"+ink;
+    body=MAIL.paras.map(p=>P(p,f)).join('');
+    box=`<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:4px 0 18px"><tr><td style="border:1px solid ${rule};border-left:3px solid ${red};padding:12px 14px">
+      <div style="font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${ink2}">Sample audit · 30 invented inquiries</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:${ink};margin-top:6px">13 look real · 4 unclear · 13 likely fake<br><b>$44.54 per real lead</b> against $19.30 per inquiry</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;margin-top:6px"><a href="#" style="color:${red}">See the full sample report</a></div></td></tr></table>`;
+    sig=`<p style="${f};margin:0">${MAIL.sign}</p><p style="font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${ink2};margin:4px 0 0">Cull · independent lead audits for wedding pros</p>`;
+  } else if(d==='B'){
+    const foil=dark?'#CDAE78':'#9A7B48';
+    const f="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6;color:"+ink;
+    body=MAIL.paras.map(p=>P(p,f)).join('');
+    box=`<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:4px 0 20px"><tr><td align="center" style="border-top:1px solid ${foil};border-bottom:1px solid ${foil};padding:14px 10px">
+      <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${ink2}">A sample audit, from invented inquiries</div>
+      <div style="font-family:Georgia,serif;font-style:italic;font-size:30px;line-height:1.2;color:${ink};margin-top:6px">$44.54 for each real couple</div>
+      <div style="font-family:Georgia,serif;font-size:14px;color:${ink2};margin-top:4px">13 real · 4 unclear · 13 regrets &nbsp;·&nbsp; <a href="#" style="color:${ink}">see it in full</a></div></td></tr></table>`;
+    sig=`<p style="${f};margin:0;font-style:italic">${MAIL.sign}</p><p style="font-family:Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${ink2};margin:6px 0 0">Cull</p>`;
+  } else {
+    const acc=dark?'#FF7A9A':'#B0183F';
+    const f="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:"+ink;
+    body=P(MAIL.paras[0],f)+P(MAIL.paras[1],f)+P(MAIL.paras[2],"font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;line-height:1.45;color:"+ink)+MAIL.paras.slice(3).map(p=>P(p,f)).join('');
+    box=`<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:4px 0 20px"><tr><td style="border-top:3px solid ${ink};padding:12px 0 0">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" style="font-family:Georgia,'Times New Roman',serif;font-size:40px;line-height:1;color:${acc};padding-right:14px">$44.54</td>
+      <td valign="top" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:${ink2}">per real lead in a sample month of 30 invented inquiries (13 real). <a href="#" style="color:${ink};font-weight:bold">Read the sample report</a></td></tr></table></td></tr></table>`;
+    sig=`<p style="${f};margin:0">${MAIL.sign}</p><p style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${ink2};margin:4px 0 0">Cull · the lead audit</p>`;
+  }
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;max-width:560px"><tr><td style="padding:0">${body.replace(MAIL.paras[4],'')}${box}${P(MAIL.paras[4],d==='B'?"font-family:Georgia,serif;font-size:16px;line-height:1.6;color:"+ink:"font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:"+ink)}${sig}</td></tr></table>`.replace(/<p style="[^"]*"><\/p>/,'');
+}
+function mailDesk(d){
+  return `<div class="mail"><div class="side">
+    <div class="it on"><b>Subomi</b>${MAIL.subject}</div>
+    <div class="it"><b>Hollis Print Lab</b>Your album proofs are ready</div>
+    <div class="it"><b>Megan Alvarez</b>Re: June 12 at Franklin Park</div>
+    <div class="it"><b>Calendar</b>Saturday: Statehouse, 3:30 call time</div>
+    <div class="it"><b>Second shooter</b>Files from Sunday uploaded</div></div>
+    <div class="pane"><h4 class="subj">${MAIL.subject}</h4>
+    <div class="from"><span class="av">S</span><div><b>Subomi</b> <small>&lt;subomi@trycull.com&gt;</small><br><small>to Dana</small></div><small>9:02 AM</small></div>
+    ${email(d,false)}</div></div>`;
+}
+function mailPhone(d){
+  return `<div class="mphone"><div class="bar"><span>‹ Inbox</span><span>9:02</span></div>
+    <div class="subj">${MAIL.subject}</div>
+    <div class="from"><span class="av">S</span><div>Subomi<small>to Dana · 9:02 AM</small></div></div>
+    ${email(d,true)}</div>`;
+}
+
+/* ---------------- spec cards ---------------- */
+const SPEC={
+ A:{type:[["Archivo, 112% wide, 800","Headlines and numbers"],["Archivo 400","Body, 16 to 18 px"],["DM Mono 500","Labels, edge print, frame numbers"],["Permanent Marker","Margin notes only, never body"]],
+    fall:"Fallbacks: system-ui / ui-monospace / cursive",
+    scale:[["Display","66 / 0.98 / -2.5%"],["H2","40 / 1.04"],["Lead","18 / 1.55"],["Body","16 / 1.55"],["Label","12 mono caps +8%"],["Edge","9.5 mono caps +12%"]],
+    sig:"The china-marker cull: hand-drawn red circles around real inquiries, crosses through likely fakes, a question mark on unclear ones, all over numbered frames on a black film rebate with amber edge print (\"Cull 30 · sample roll · ▸ 1A\").",
+    img:"No photos of people. The imagery is the vendor's own inquiries set as frames on a contact sheet, and the audit itself. Dark mode is the darkroom: frames lit like a lightbox on black.",
+    layout:"12-column grid, 56 px margins, tight 8 to 10 px gutters inside sheets. Frames keep a 3:2 film ratio. Sections divided by hairlines, never cards with shadows.",
+    btn:`<a class="a-btn">Get a free lead audit</a> <a class="a-btn ghost" style="margin-left:6px">Sample</a><div class="a-field" style="margin-top:14px"><label>Your email</label><input value="dana@your-studio.com" aria-label="Email"></div>`,
+    btntxt:"Square 2 px corners, mono caps, solid ink. Inputs are lab-order fields: hard 1.5 px ink border.",
+    mail:"Plain Arial, no logo, no header image. One proof box with a red left rule carrying the sample numbers, and a Courier caps sign-off line."},
+ B:{type:[["Cormorant Garamond 500 / italic","Headlines, names, the big number"],["Jost 400 / 500","Body and facts"],["Jost 500 caps, +18%","Labels, buttons"]],
+    fall:"Fallbacks: Garamond, Times New Roman / system-ui",
+    scale:[["Display","72 / 1.02"],["Number","96 / 0.95, lining"],["H2","48 / 1.08"],["Body","16.5 / 1.65"],["Label","11.5 caps +20%"]],
+    sig:"A reply card for every inquiry, with \"Looks real / Unclear / Regrets\" in place of \"accepts / declines\", sealed with a wax C. The guest list strikes through the regrets.",
+    img:"The suite as a flat lay: envelope, main card, reply card, seal, built in CSS from the real audit numbers. No florals, no rings, no couples.",
+    layout:"Centred, symmetrical, generous. Cards inside double foil rules (letterpress border). Max text width 56 ch. On phones everything stacks to one centred column.",
+    btn:`<a class="b-btn">Get a free lead audit</a><div class="b-field" style="margin-top:16px"><label>Your email</label><input value="dana@your-studio.com" aria-label="Email"></div>`,
+    btntxt:"Rectangular with an offset second outline, like an engraved border. Inputs are a single underline with the entry in Cormorant italic, as if written on a reply card.",
+    mail:"Georgia throughout, like a personal note. The sample number sits between two thin foil rules in italic. Signature in italic, small caps wordmark under it."},
+ C:{type:[["Bodoni Moda 500 / italic","Headlines, numbers, decks"],["Libre Franklin 400 to 700","Body, captions, labels"]],
+    fall:"Fallbacks: Didot, Bodoni 72, Georgia / system-ui",
+    scale:[["Display","86 / 0.95 / -2.5%"],["Big number","150 / 0.85"],["H2","60 / 0.98"],["Deck","23 italic / 1.45"],["Body","15.5 / 1.6"],["Folio","10.5 caps +16%"]],
+    sig:"The cover: masthead, issue line, the bot message set six times under six names and struck through in lipstick, \"×6\" as the cover image, and \"$44.54\" as the cover line.",
+    img:"Type is the image. Inquiries become pull quotes and cover lines; the struck-through text carries the verdict. No photography at all.",
+    layout:"12-column magazine grid, 7/5 and 5/7 spreads. 3 px black rules between sections, hairlines inside, a folio line at the top of every page.",
+    btn:`<a class="c-btn">Get a free lead audit</a> <a class="c-link" style="margin-left:10px">Sample</a><div class="c-field" style="margin-top:16px"><label>Your email</label><input value="dana@your-studio.com" aria-label="Email"></div>`,
+    btntxt:"Black block buttons with heavy caps; secondary action is a text link underlined in the accent. Inputs have a 2 px ink border, square.",
+    mail:"Arial body with one Georgia italic line as the deck. The sample number set big in Georgia in the accent colour under a 3 px black rule."}
+};
+function specHTML(d){
+  const s=SPEC[d], t=T[d];
+  const sw=o=>`<div class="sw-row">${Object.entries(o).map(([k,v])=>`<div class="sw"><i style="background:${v}"></i>${k}<br>${v}</div>`).join('')}</div>`;
+  return `
+   <div class="box wide"><h3>Palette tokens</h3><div class="pal"><div class="sw-l">Light</div>${sw(t.light)}</div><div class="pal"><div class="sw-l">Dark</div>${sw(t.dark)}</div></div>
+   <div class="box"><h3>Type (Google Fonts)</h3><div class="mk d${d}" style="background:transparent;color:var(--pg-ink)">${s.type.map(x=>`<p><b>${x[0]}</b><br><span style="color:var(--pg-ink2)">${x[1]}</span></p>`).join('')}</div><p style="color:var(--pg-ink2)">${s.fall}</p><div class="scale">${s.scale.map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div></div>
+   <div class="box"><h3>Signature detail</h3><p>${s.sig}</p><h3 style="margin-top:14px">Imagery</h3><p>${s.img}</p><h3 style="margin-top:14px">Layout</h3><p>${s.layout}</p></div>
+   <div class="box"><h3>Buttons and forms</h3><div class="mk d${d}" style="padding:14px;margin-bottom:10px;border:1px solid var(--pg-rule)">${s.btn}</div><p>${s.btntxt}</p><h3 style="margin-top:14px">Email</h3><p>${s.mail}</p></div>`;
+}
+
+/* ---------------- mount ---------------- */
+const VIEWS={dA:{landing:aLanding,audit:aAudit},dB:{landing:bLanding,audit:bAudit},dC:{landing:cLanding,audit:cAudit}};
+document.querySelectorAll('.mk[data-view]').forEach(el=>{
+  const d=['dA','dB','dC'].find(c=>el.classList.contains(c));
+  el.innerHTML=VIEWS[d][el.dataset.view]();
+});
+document.querySelectorAll('[data-spec]').forEach(el=>{el.innerHTML=specHTML(el.dataset.spec)});
+document.querySelectorAll('.mailmount').forEach(el=>{el.innerHTML=mailDesk(el.dataset.dir)});
+document.querySelectorAll('.mphonemount').forEach(el=>{el.innerHTML=mailPhone(el.dataset.dir)});
+</script>
+</body>
+</html>

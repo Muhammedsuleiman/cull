@@ -1,0 +1,22 @@
+Received: 2026-10-01 09:12
+Source: The Knot
+Name: Megan Alvarez
+Email: megan.alvarez@example.com
+Wedding date: 2027-06-12
+Location: Franklin Park Conservatory, Columbus, OH
+Guests: 140
+Budget: $4,000
+Message: Hi Dana! We loved your Franklin Park gallery.
+We're there June 12, 2027. What do your packages look like?
+---
+Received: 2026-10-02 03:10
+Source: WeddingWire
+Name: Ashley Brown
+Email: ashley.b@yopmail.com
+Message: Hello Photographer, We are getting married and we need your service for our wedding. Kindly get back to me with your price.
+---
+Received: 2026-10-02 03:14
+Source: The Knot
+Name: Jen Smith
+Email: jen.s@example.com
+Message: Hello Photographer, We are getting married and need your service for our wedding. Kindly get back to me with your price.

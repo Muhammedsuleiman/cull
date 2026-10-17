@@ -1,0 +1,9 @@
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:32px 0 0}
+.quote{margin:0;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--mark);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.quote p{margin:0;font-weight:600;font-stretch:104%;font-size:18px;line-height:1.35}
+.quote footer{font:400 12px/1.5 var(--mono);color:var(--ink2);margin-top:auto}
+.press{list-style:none;margin:28px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.press li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.d{font:500 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.h3{font-weight:700;font-stretch:108%;font-size:22px;line-height:1.2;margin:40px 0 8px}
+@media (max-width:480px){.press li{grid-template-columns:minmax(0,1fr);gap:2px}}

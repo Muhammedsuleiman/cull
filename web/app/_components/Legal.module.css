@@ -1,0 +1,5 @@
+.legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.legal ul{padding-left:18px;margin:0;font-size:15px;color:var(--ink2)}
+.legal li{margin-bottom:10px}
+.legal li b{color:var(--ink)}
+@media (max-width:900px){.legal{grid-template-columns:minmax(0,1fr)}}
